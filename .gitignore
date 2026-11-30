@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets & Credentials (嚴禁將 API Key 或 OAuth 憑證提交進版控)
+.env
+.env.*
+*.key
+*.pem
+client_secret*.json
+credentials*.json
+
+# Temporary / Build artifacts
+tmp/
+*.tmp
+*.bak
