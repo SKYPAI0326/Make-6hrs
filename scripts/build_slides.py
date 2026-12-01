@@ -1069,6 +1069,10 @@ def build():
     .stage {{
       width: 1920px;
       height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      aspect-ratio: 16 / 9;
       position: relative;
       transform-origin: center center;
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
