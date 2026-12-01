@@ -7,7 +7,9 @@ Output: web/Make-6hrs-學員講義.pdf
 """
 
 import html
+import re
 import tempfile
+import unicodedata
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -413,17 +415,19 @@ html, body {
 """
 
 
-def build_print_html() -> str:
+def build_print_html(toc_pages: dict | None = None):
     src = SRC_HTML.read_text(encoding="utf-8")
     soup = BeautifulSoup(src, "html.parser")
 
     # Collect TOC entries from nav buttons
     toc_items = []
     for btn in soup.select(".nav-btn"):
+        sec_id = btn.get("data-target", "")
         badge = btn.select_one(".nav-badge")
         title = btn.select_one(".nav-text")
         dur = btn.select_one(".nav-dur")
         toc_items.append((
+            sec_id,
             badge.get_text(strip=True) if badge else "",
             title.get_text(strip=True) if title else "",
             dur.get_text(strip=True) if dur else "",
@@ -469,8 +473,9 @@ def build_print_html() -> str:
 
     toc_li_html = "".join(
         f'<li><span><span class="cov-toc-badge">{html.escape(b)}</span>{html.escape(t)}</span>'
-        f'<span class="cov-toc-dur">{html.escape(d)}</span></li>'
-        for b, t, d in toc_items
+        f'<span class="cov-toc-dur">{html.escape(d)}'
+        f'{f"　·　<strong>p.{toc_pages[sid]}</strong>" if toc_pages and sid in toc_pages else ""}</span></li>'
+        for sid, b, t, d in toc_items
     )
 
     cover_html = f"""
@@ -515,37 +520,98 @@ def build_print_html() -> str:
 </html>
 """
 
-    body_doc = f"""<!DOCTYPE html>
+    combined_doc = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <title>Make 6 小時實戰班：完整學員講義內文</title>
-  <style>{PRINT_CSS}</style>
+  <title>Make 6 小時實戰班：完整學員講義</title>
+  <style>{PRINT_CSS}
+  .pdf-cover {{
+    width: 100%;
+    height: 250mm;
+    page-break-after: always;
+    break-after: page;
+  }}
+  </style>
 </head>
 <body>
+  {cover_html}
   {"".join(panels_html)}
 </body>
 </html>
 """
-    return cover_doc, body_doc
+    return cover_doc, combined_doc
+
+
+def detect_section_start_pages(pdf_path: Path) -> dict:
+    """Scan generated PDF to find the exact 1-based physical page number for each section."""
+    r = PdfReader(str(pdf_path))
+    markers = {
+        "unit-1": "單元 1：工作流架構解析",
+        "unit-2": "單元 2：資料契約與欄位設計",
+        "unit-3": "單元 3：實作範例流程",
+        "unit-4": "單元 4：AI 協同設計",
+        "unit-5": "單元 5：JSON 修改與除錯",
+        "unit-6": "單元 6：流程變體與交接",
+        "appendix": "附錄：課前準備與補充速查",
+    }
+    found = {}
+    for pno, pg in enumerate(r.pages, start=1):
+        if pno == 1:
+            continue
+        txt = re.sub(r"\s+", "", unicodedata.normalize("NFKC", pg.extract_text() or ""))
+        for sid, marker in markers.items():
+            norm_m = re.sub(r"\s+", "", unicodedata.normalize("NFKC", marker))
+            if sid not in found and norm_m in txt:
+                found[sid] = pno
+    return found
 
 
 def main():
-    cover_doc, body_doc = build_print_html()
+    _, combined_doc = build_print_html()
     with tempfile.TemporaryDirectory() as td:
         tdir = Path(td)
         cov_html = tdir / "cover.html"
-        bod_html = tdir / "body.html"
+        all_html = tdir / "combined.html"
         cov_pdf = tdir / "cover.pdf"
-        bod_pdf = tdir / "body.pdf"
-        cov_html.write_text(cover_doc, encoding="utf-8")
-        bod_html.write_text(body_doc, encoding="utf-8")
+        all_pdf = tdir / "combined.pdf"
+        all_html.write_text(combined_doc, encoding="utf-8")
+
+        header_tpl = """
+        <div style="width:100%; font-size:7.5pt; color:#78716C; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
+          <span>Make 6 小時實戰班｜AI 行政自動化工作流學員講義</span>
+          <span>Make × Gemini 3.5 Flash-Lite × Google Workspace</span>
+        </div>
+        """
+        footer_tpl = """
+        <div style="width:100%; font-size:7.5pt; color:#78716C; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
+          <span>免費版練習・商用上線綁 Paid Tier・機密個資不亂餵</span>
+          <span>第 <span class="pageNumber"></span> 頁 / 共 <span class="totalPages"></span> 頁</span>
+        </div>
+        """
 
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page()
 
-            # 1. Render full-bleed Cover Page without running header/footer
+            # 1. Render combined PDF so page numbers match exact physical PDF pages (2..N)
+            page.goto(all_html.as_uri(), wait_until="networkidle")
+            page.emulate_media(media="print")
+            page.pdf(
+                path=str(all_pdf),
+                format="A4",
+                print_background=True,
+                display_header_footer=True,
+                header_template=header_tpl,
+                footer_template=footer_tpl,
+                margin={"top": "18mm", "bottom": "18mm", "left": "14mm", "right": "14mm"},
+            )
+
+            # 2. Detect exact starting physical page for each section & render clean Cover Page with TOC page numbers
+            toc_pages = detect_section_start_pages(all_pdf)
+            cover_doc, _ = build_print_html(toc_pages=toc_pages)
+            cov_html.write_text(cover_doc, encoding="utf-8")
+
             page.goto(cov_html.as_uri(), wait_until="networkidle")
             page.emulate_media(media="print")
             page.pdf(
@@ -555,48 +621,22 @@ def main():
                 display_header_footer=False,
                 margin={"top": "0mm", "bottom": "0mm", "left": "0mm", "right": "0mm"},
             )
-
-            # 2. Render full Body with running header/footer
-            page.goto(bod_html.as_uri(), wait_until="networkidle")
-            page.emulate_media(media="print")
-
-            header_tpl = """
-            <div style="width:100%; font-size:7.5pt; color:#78716C; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
-              <span>Make 6 小時實戰班｜AI 行政自動化工作流學員講義</span>
-              <span>Make × Gemini 3.5 Flash-Lite × Google Workspace</span>
-            </div>
-            """
-            footer_tpl = """
-            <div style="width:100%; font-size:7.5pt; color:#78716C; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
-              <span>免費版練習・商用上線綁 Paid Tier・機密個資不亂餵</span>
-              <span>正文第 <span class="pageNumber"></span> 頁 / 共 <span class="totalPages"></span> 頁</span>
-            </div>
-            """
-
-            page.pdf(
-                path=str(bod_pdf),
-                format="A4",
-                print_background=True,
-                display_header_footer=True,
-                header_template=header_tpl,
-                footer_template=footer_tpl,
-                margin={"top": "18mm", "bottom": "18mm", "left": "14mm", "right": "14mm"},
-            )
             browser.close()
 
-        # Merge cover + body into final PDF
+        # Merge clean Cover (page 1) + numbered Body pages (pages 2..N)
         writer = PdfWriter()
-        for src_p in (cov_pdf, bod_pdf):
-            r = PdfReader(str(src_p))
-            for pg in r.pages:
-                writer.add_page(pg)
+        cov_reader = PdfReader(str(cov_pdf))
+        all_reader = PdfReader(str(all_pdf))
+        writer.add_page(cov_reader.pages[0])
+        for pg in all_reader.pages[1:]:
+            writer.add_page(pg)
 
         OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
         with open(OUT_PDF, "wb") as fh:
             writer.write(fh)
 
     reader = PdfReader(str(OUT_PDF))
-    print(f"Built {OUT_PDF} ({OUT_PDF.stat().st_size:,} bytes, {len(reader.pages)} pages)")
+    print(f"Built {OUT_PDF} ({OUT_PDF.stat().st_size:,} bytes, {len(reader.pages)} pages, TOC={toc_pages})")
 
 
 if __name__ == "__main__":

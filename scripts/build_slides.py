@@ -901,6 +901,40 @@ SLIDES = [
 ]
 
 
+# Exact mapping from 1-indexed slide number to (display range, target physical PDF page)
+# Verified directly against web/Make-6hrs-學員講義.pdf (53 pages: p.1 Cover, p.2-53 Body).
+PDF_REFS = {
+    1:  ("p.1", 1),
+    2:  ("p.1（目錄）", 1),
+    3:  ("p.50–51", 50),
+    4:  ("p.2–7", 2),
+    5:  ("p.2–3", 2),
+    6:  ("p.4", 4),
+    7:  ("p.4–7", 4),
+    8:  ("p.8–15", 8),
+    9:  ("p.8–9", 8),
+    10: ("p.9–11", 9),
+    11: ("p.11–15", 11),
+    12: ("p.16–26", 16),
+    13: ("p.16", 16),
+    14: ("p.17–19", 17),
+    15: ("p.19–22", 19),
+    16: ("p.23–26", 23),
+    17: ("p.27–32", 27),
+    18: ("p.27–28", 27),
+    19: ("p.28–30", 28),
+    20: ("p.30–32", 30),
+    21: ("p.33–41", 33),
+    22: ("p.33–34", 33),
+    23: ("p.34", 34),
+    24: ("p.35–41", 35),
+    25: ("p.42–49", 42),
+    26: ("p.42–46", 42),
+    27: ("p.46–47、53", 46),
+    28: ("p.47–50", 47),
+}
+
+
 def build():
     total = len(SLIDES)
     slide_html = []
@@ -911,15 +945,20 @@ def build():
         if s["unit"] not in seen_units:
             seen_units.add(s["unit"])
             unit_starts.append((s["unit"], idx))
+        pdf_label, pdf_page = PDF_REFS[idx]
+        pdf_href = f"./Make-6hrs-學員講義.pdf#page={pdf_page}"
         slide_html.append(
-            f'''<section class="slide kind-{s["kind"]}{" active" if idx == 1 else ""}" data-index="{idx}" data-unit="{html.escape(s["unit"])}" data-screen-label="{html.escape(s["label"])}" data-notes="{html.escape(s["notes"])}">
+            f'''<section class="slide kind-{s["kind"]}{" active" if idx == 1 else ""}" data-index="{idx}" data-unit="{html.escape(s["unit"])}" data-screen-label="{html.escape(s["label"])}" data-notes="{html.escape(s["notes"])}" data-pdf-label="{html.escape(pdf_label)}" data-pdf-page="{pdf_page}">
   <div class="slide-inner">
     {s["body"]}
   </div>
   <footer class="slide-foot">
     <span class="foot-brand">Make 6 小時實戰班 · AI 行政自動化工作流</span>
     <span class="foot-label">{html.escape(s["label"])}</span>
-    <span class="foot-page">{idx:02d} / {total:02d}</span>
+    <span class="foot-right">
+      <a class="foot-pdf" href="{pdf_href}" target="_blank" rel="noopener" title="開啟完整列印版 PDF 對應頁碼">對應 PDF 講義：{html.escape(pdf_label)}</a>
+      <span class="foot-page">{idx:02d} / {total:02d}</span>
+    </span>
   </footer>
 </section>'''
         )
@@ -931,7 +970,7 @@ def build():
 
     grid_cards = "".join(
         f'''<button type="button" class="ov-card" data-jump="{idx}">
-  <span class="ov-num">{idx:02d}</span>
+  <div class="ov-top"><span class="ov-num">{idx:02d}</span><span class="ov-pdf">PDF {html.escape(PDF_REFS[idx][0])}</span></div>
   <span class="ov-unit">{html.escape(s["unit"])}</span>
   <span class="ov-title">{html.escape(s["label"].split(" ", 1)[1] if " " in s["label"] else s["label"])}</span>
 </button>'''
@@ -1174,7 +1213,9 @@ def build():
     }}
     .ov-card:hover {{ border-color: #A78BFA; background: #2F2A3A; }}
     .ov-card.current {{ border-color: var(--violet); background: #332654; }}
+    .ov-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }}
     .ov-num {{ font-family: var(--font-mono); font-size: 12px; color: #C4B5FD; font-weight: 700; }}
+    .ov-pdf {{ font-family: var(--font-mono); font-size: 11px; color: #FDE68A; background: rgba(251,191,36,0.14); padding: 2px 7px; border-radius: 999px; font-weight: 700; }}
     .ov-unit {{ font-size: 11.5px; color: #5EEAD4; font-weight: 700; }}
     .ov-title {{ font-size: 15px; font-weight: 700; line-height: 1.4; }}
 
@@ -1214,6 +1255,37 @@ def build():
     .slide.kind-section .slide-foot {{
       color: #A7A2C2;
       border-top-color: rgba(255,255,255,0.14);
+    }}
+    .foot-right {{
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }}
+    .foot-pdf {{
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--violet-dark);
+      background: var(--violet-soft);
+      border: 1.5px solid #DDD6FE;
+      padding: 4px 16px;
+      border-radius: 999px;
+      transition: background .15s, color .15s;
+    }}
+    .foot-pdf:hover {{
+      background: var(--violet);
+      color: #FFFFFF;
+      border-color: var(--violet);
+    }}
+    .slide.kind-section .foot-pdf {{
+      color: #CCFBF1;
+      background: rgba(15, 118, 110, 0.35);
+      border-color: rgba(94, 234, 212, 0.45);
+    }}
+    .slide.kind-section .foot-pdf:hover {{
+      background: var(--teal);
+      color: #FFFFFF;
     }}
     .foot-page {{ font-family: var(--font-mono); font-weight: 700; }}
 
@@ -1995,6 +2067,7 @@ def build():
   <header class="deck-chrome">
     <div class="chrome-left">
       <a class="chrome-link" href="./index.html">← 回學員網頁講義</a>
+      <a class="chrome-link" id="chromePdfLink" href="./Make-6hrs-學員講義.pdf#page=1" target="_blank" rel="noopener">對應 PDF：p.1</a>
     </div>
     <nav class="chrome-center" aria-label="單元快速跳轉">
       {unit_btns}
@@ -2049,6 +2122,7 @@ def build():
       const pageIndicator = document.getElementById("pageIndicator");
       const notesBar = document.getElementById("notesBar");
       const notesText = document.getElementById("notesText");
+      const chromePdfLink = document.getElementById("chromePdfLink");
       const notesBtn = document.getElementById("notesBtn");
       const gridBtn = document.getElementById("gridBtn");
       const closeGridBtn = document.getElementById("closeGridBtn");
@@ -2074,6 +2148,12 @@ def build():
         progressFill.style.width = `${{(current / total) * 100}}%`;
         pageIndicator.textContent = `${{String(current).padStart(2, "0")}} / ${{String(total).padStart(2, "0")}}`;
         notesText.textContent = activeSlide.dataset.notes || "";
+        if (chromePdfLink) {{
+          const pl = activeSlide.dataset.pdfLabel || "p.1";
+          const pp = activeSlide.dataset.pdfPage || "1";
+          chromePdfLink.textContent = `對應 PDF：${{pl}}`;
+          chromePdfLink.href = `./Make-6hrs-學員講義.pdf#page=${{pp}}`;
+        }}
         try {{ localStorage.setItem(STORAGE_KEY, String(current)); }} catch (e) {{}}
         history.replaceState(null, "", `#s=${{current}}`);
       }}
