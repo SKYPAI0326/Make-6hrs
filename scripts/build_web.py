@@ -1271,6 +1271,7 @@ def build():
     <div class="topbar-right">
       <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / {total_tasks}</span>
       <a class="top-action" href="./slides.html">課堂簡報</a>
+      <a class="top-action" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
       <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
       <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖</button>
       <button type="button" class="top-action" id="printBtn">🖨 列印</button>

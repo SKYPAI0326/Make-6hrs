@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_SLIDES = ROOT / "web" / "slides.html"
+OUT_INSTRUCTOR_SLIDES = ROOT / "docs" / "slides-instructor.html"
 
 
 SLIDES = [
@@ -935,7 +936,7 @@ PDF_REFS = {
 }
 
 
-def build():
+def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     total = len(SLIDES)
     slide_html = []
     unit_starts = []
@@ -946,9 +947,10 @@ def build():
             seen_units.add(s["unit"])
             unit_starts.append((s["unit"], idx))
         pdf_label, pdf_page = PDF_REFS[idx]
-        pdf_href = f"./Make-6hrs-學員講義.pdf#page={pdf_page}"
+        pdf_href = f"{asset_prefix}/Make-6hrs-學員講義.pdf#page={pdf_page}"
+        notes_attr = f' data-notes="{html.escape(s["notes"])}"' if include_notes else ""
         slide_html.append(
-            f'''<section class="slide kind-{s["kind"]}{" active" if idx == 1 else ""}" data-index="{idx}" data-unit="{html.escape(s["unit"])}" data-screen-label="{html.escape(s["label"])}" data-notes="{html.escape(s["notes"])}" data-pdf-label="{html.escape(pdf_label)}" data-pdf-page="{pdf_page}">
+            f'''<section class="slide kind-{s["kind"]}{" active" if idx == 1 else ""}" data-index="{idx}" data-unit="{html.escape(s["unit"])}" data-screen-label="{html.escape(s["label"])}"{notes_attr} data-pdf-label="{html.escape(pdf_label)}" data-pdf-page="{pdf_page}">
   <div class="slide-inner">
     {s["body"]}
   </div>
@@ -977,13 +979,34 @@ def build():
         for idx, s in enumerate(SLIDES, start=1)
     )
 
+    deck_title = "Make 6 小時實戰班：講師專用簡報（含備忘錄，28 頁）" if include_notes else "Make 6 小時實戰班：課堂互動簡報（28 頁）"
+    deck_desc = (
+        "Make 6 小時實戰班全套 6 單元 16:9 講師專用簡報，含講師備忘錄、章節跳轉、網格總覽與列印模式。"
+        if include_notes
+        else "Make 6 小時實戰班全套 6 單元 16:9 課堂投影片，含章節跳轉、對應 PDF 頁碼、網格總覽與全螢幕模式。"
+    )
+    notes_btn_html = '<button type="button" class="ctrl-btn" id="notesBtn" title="切換講師備忘錄 (N)">講師備忘 (N)</button>\n      ' if include_notes else ""
+    notes_bar_html = (
+        '\n  <aside class="notes-bar" id="notesBar" aria-label="講師備忘錄">\n'
+        '    <div class="notes-tag">INSTRUCTOR SPEAKER NOTES</div>\n'
+        '    <p class="notes-text" id="notesText"></p>\n'
+        '  </aside>\n'
+        if include_notes
+        else ""
+    )
+    shortcut_hint = (
+        "快捷鍵：<code>←</code> <code>→</code> / <code>Space</code> 換頁・<code>G</code> 總覽・<code>N</code> 講師備忘・<code>F</code> 全螢幕"
+        if include_notes
+        else "快捷鍵：<code>←</code> <code>→</code> / <code>Space</code> 換頁・<code>G</code> 總覽・<code>F</code> 全螢幕"
+    )
+
     doc = f'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Make 6 小時實戰班：課堂互動簡報（28 頁）</title>
-  <meta name="description" content="Make 6 小時實戰班全套 6 單元 16:9 課堂投影片，含講師備忘錄、章節跳轉、網格總覽與列印模式。">
+  <title>{deck_title}</title>
+  <meta name="description" content="{deck_desc}">
   <style>
     :root {{
       --stage-bg: #161412;
@@ -2066,15 +2089,14 @@ def build():
 <body>
   <header class="deck-chrome">
     <div class="chrome-left">
-      <a class="chrome-link" href="./index.html">← 回學員網頁講義</a>
-      <a class="chrome-link" id="chromePdfLink" href="./Make-6hrs-學員講義.pdf#page=1" target="_blank" rel="noopener">對應 PDF：p.1</a>
+      <a class="chrome-link" href="{asset_prefix}/index.html">← 回學員網頁講義</a>
+      <a class="chrome-link" id="chromePdfLink" href="{asset_prefix}/Make-6hrs-學員講義.pdf#page=1" target="_blank" rel="noopener">對應 PDF：p.1</a>
     </div>
     <nav class="chrome-center" aria-label="單元快速跳轉">
       {unit_btns}
     </nav>
     <div class="chrome-right">
-      <button type="button" class="ctrl-btn" id="notesBtn" title="切換講師備忘錄 (N)">講師備忘 (N)</button>
-      <button type="button" class="ctrl-btn" id="gridBtn" title="全頁總覽 (G)">總覽 (G)</button>
+      {notes_btn_html}<button type="button" class="ctrl-btn" id="gridBtn" title="全頁總覽 (G)">總覽 (G)</button>
       <button type="button" class="ctrl-btn" id="fsBtn" title="全螢幕簡報 (F)">全螢幕 (F)</button>
     </div>
   </header>
@@ -2084,12 +2106,7 @@ def build():
       {"".join(slide_html)}
     </div>
   </main>
-
-  <aside class="notes-bar" id="notesBar" aria-label="講師備忘錄">
-    <div class="notes-tag">INSTRUCTOR SPEAKER NOTES</div>
-    <p class="notes-text" id="notesText"></p>
-  </aside>
-
+{notes_bar_html}
   <section class="overview-modal" id="overviewModal" aria-label="投影片總覽">
     <div class="ov-header">
       <h2>全課 28 頁投影片總覽（點選直接跳轉，按 Esc 關閉）</h2>
@@ -2102,7 +2119,7 @@ def build():
 
   <footer class="deck-footer">
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div>快捷鍵：<code>←</code> <code>→</code> / <code>Space</code> 換頁・<code>G</code> 總覽・<code>N</code> 講師備忘・<code>F</code> 全螢幕</div>
+    <div>{shortcut_hint}</div>
     <div class="nav-arrows">
       <button type="button" class="ctrl-btn" id="prevBtn">← 上一頁</button>
       <span class="page-indicator" id="pageIndicator">01 / {total:02d}</span>
@@ -2113,6 +2130,7 @@ def build():
   <script>
     (function() {{
       const STORAGE_KEY = "make6hrs_slide_idx_v1";
+      const ASSET_PREFIX = "{asset_prefix}";
       const slides = Array.from(document.querySelectorAll(".slide"));
       const unitPills = Array.from(document.querySelectorAll(".unit-pill"));
       const ovCards = Array.from(document.querySelectorAll(".ov-card"));
@@ -2147,18 +2165,21 @@ def build():
         ovCards.forEach(c => c.classList.toggle("current", Number(c.dataset.jump) === current));
         progressFill.style.width = `${{(current / total) * 100}}%`;
         pageIndicator.textContent = `${{String(current).padStart(2, "0")}} / ${{String(total).padStart(2, "0")}}`;
-        notesText.textContent = activeSlide.dataset.notes || "";
+        if (notesText) {{
+          notesText.textContent = activeSlide.dataset.notes || "";
+        }}
         if (chromePdfLink) {{
           const pl = activeSlide.dataset.pdfLabel || "p.1";
           const pp = activeSlide.dataset.pdfPage || "1";
           chromePdfLink.textContent = `對應 PDF：${{pl}}`;
-          chromePdfLink.href = `./Make-6hrs-學員講義.pdf#page=${{pp}}`;
+          chromePdfLink.href = `${{ASSET_PREFIX}}/Make-6hrs-學員講義.pdf#page=${{pp}}`;
         }}
         try {{ localStorage.setItem(STORAGE_KEY, String(current)); }} catch (e) {{}}
         history.replaceState(null, "", `#s=${{current}}`);
       }}
 
       function toggleNotes() {{
+        if (!notesBar || !notesBtn) return;
         const open = notesBar.classList.toggle("open");
         viewport.classList.toggle("notes-open", open);
         notesBtn.classList.toggle("on", open);
@@ -2182,7 +2203,7 @@ def build():
 
       document.getElementById("prevBtn").addEventListener("click", () => goTo(current - 1));
       document.getElementById("nextBtn").addEventListener("click", () => goTo(current + 1));
-      notesBtn.addEventListener("click", toggleNotes);
+      if (notesBtn) notesBtn.addEventListener("click", toggleNotes);
       gridBtn.addEventListener("click", () => toggleGrid());
       closeGridBtn.addEventListener("click", () => toggleGrid(false));
       fsBtn.addEventListener("click", toggleFullscreen);
@@ -2210,7 +2231,7 @@ def build():
           e.preventDefault(); goTo(total);
         }} else if (e.key === "g" || e.key === "G") {{
           toggleGrid();
-        }} else if (e.key === "n" || e.key === "N") {{
+        }} else if ((e.key === "n" || e.key === "N") && notesBar) {{
           toggleNotes();
         }} else if (e.key === "f" || e.key === "F") {{
           toggleFullscreen();
@@ -2242,10 +2263,18 @@ def build():
 </body>
 </html>
 '''
+    return doc
 
+
+def build() -> None:
+    total = len(SLIDES)
     OUT_SLIDES.parent.mkdir(parents=True, exist_ok=True)
-    OUT_SLIDES.write_text(doc, encoding="utf-8")
-    print(f"Built {OUT_SLIDES} ({OUT_SLIDES.stat().st_size:,} bytes, {total} slides)")
+    OUT_SLIDES.write_text(render_deck(include_notes=False, asset_prefix="."), encoding="utf-8")
+    print(f"Built {OUT_SLIDES} ({OUT_SLIDES.stat().st_size:,} bytes, {total} slides, student edition)")
+
+    OUT_INSTRUCTOR_SLIDES.parent.mkdir(parents=True, exist_ok=True)
+    OUT_INSTRUCTOR_SLIDES.write_text(render_deck(include_notes=True, asset_prefix="../web"), encoding="utf-8")
+    print(f"Built {OUT_INSTRUCTOR_SLIDES} ({OUT_INSTRUCTOR_SLIDES.stat().st_size:,} bytes, {total} slides, instructor edition)")
 
 
 if __name__ == "__main__":
