@@ -497,7 +497,7 @@
             "version": 1,
             "parameters": {},
             "mapper": {
-                "model": "gemini-2.5-flash-lite",
+                "model": "gemini-3.5-flash-lite",
                 "contents": [
                     {
                         "role": "user",
@@ -532,7 +532,7 @@
                     "expect": {
                         "model": {
                             "mode": "chose",
-                            "label": "Gemini 2.5 Flash-Lite"
+                            "label": "Gemini 3.5 Flash-Lite"
                         },
                         "contents": {
                             "mode": "chose",

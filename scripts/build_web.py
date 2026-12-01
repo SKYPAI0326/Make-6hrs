@@ -9,6 +9,7 @@ Output: web/index.html (self-contained, zero external JS deps, one-click Copy bu
 import html
 import os
 import re
+import shutil
 from pathlib import Path
 from markdown_it import MarkdownIt
 
@@ -198,7 +199,7 @@ def enhance_html(raw_html: str, sec_id: str):
 def render_blueprint_cards():
     cards = []
     for bp in BLUEPRINTS:
-        href = f'../blueprints/{bp["file"]}'
+        href = f'./blueprints/{bp["file"]}'
         cards.append(
             f'''<div class="bp-card">
   <div class="bp-tag">{html.escape(bp["tag"])}</div>
@@ -218,6 +219,17 @@ def render_blueprint_cards():
         f'<div class="bp-grid">{"".join(cards)}</div>'
         '</section>'
     )
+
+
+def sync_blueprints():
+    src_dir = ROOT / "blueprints"
+    dst_dir = OUT_HTML.parent / "blueprints"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for bp in BLUEPRINTS:
+        src = src_dir / bp["file"]
+        dst = dst_dir / bp["file"]
+        if src.exists():
+            shutil.copy2(src, dst)
 
 
 def build():
@@ -404,6 +416,9 @@ def build():
       border-radius: 999px;
     }}
     .top-action {{
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
@@ -916,8 +931,10 @@ def build():
     </div>
     <div class="topbar-right">
       <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / {total_tasks}</span>
-      <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖下載</button>
-      <button type="button" class="top-action" id="printBtn">🖨 列印／存 PDF</button>
+      <a class="top-action" href="./slides.html">課堂簡報</a>
+      <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
+      <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖</button>
+      <button type="button" class="top-action" id="printBtn">🖨 列印</button>
     </div>
   </header>
 
@@ -1086,8 +1103,9 @@ def build():
 '''
 
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
+    sync_blueprints()
     OUT_HTML.write_text(page, encoding="utf-8")
-    print(f"Built {OUT_HTML} ({OUT_HTML.stat().st_size:,} bytes, {total_tasks} checklist items)")
+    print(f"Built {OUT_HTML} ({OUT_HTML.stat().st_size:,} bytes, {total_tasks} checklist items, synced {len(BLUEPRINTS)} blueprints)")
 
 
 if __name__ == "__main__":

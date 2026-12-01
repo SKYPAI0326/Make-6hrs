@@ -107,7 +107,7 @@
 
 > **用途**：Make.com 與 Google AI Studio 介面與模型名稱會不定期微調。建議講師於每梯次開課前，用自己的個人 Gmail 測試帳號快速走查以下 8 項，確保課堂全程絲滑無卡點：
 
-- [ ] **1. 4 份藍圖實機匯入與模型 ID 對齊**：將 `blueprints/` 內的 `01`、`02`、`03`、`04` 至少實測匯入 `01` 與 `03` 各一次，確認 `#2`／`#3` Gemini 下拉選單的預設模型（`gemini-2.5-flash-lite`）與當週最新 Flash Lite 名稱一致、不會跳 `404 Model Not Found`；若有新版型號，開課前口頭同步全班統一選取。
+- [ ] **1. 4 份藍圖實機匯入與模型 ID 對齊**：將 `blueprints/` 內的 `01`、`02`、`03`、`04` 至少實測匯入 `01` 與 `03` 各一次，確認 `#2`／`#3` Gemini 下拉選單的預設模型（已全面對齊最新官方 **`gemini-3.5-flash-lite`**／`Gemini 3.5 Flash-Lite`）與當週 Make 下拉一致、不會跳 `404 Model Not Found`；若個別帳號的 Make 下拉選單尚未滾動至 3.5，開課前可口頭同步全班改選同系列穩定版 **`gemini-3.1-flash-lite`** 或 **`gemini-2.5-flash-lite`**（切勿選已退場之 2.5 Pro／標準 2.5 Flash）。
 - [ ] **2. `System Instructions → Prompts` 顯示確認**：匯入 `01_行政信件處理中樞_母版.blueprint.json` 後，點開 `#2 Gemini` 確認 `System Instructions → Prompts` 裡的 8 欄位系統提示詞已正確展開顯示。
 - [ ] **3. Gmail（V4）模組欄位顯示名稱**：點開 `#1 Gmail: Search Emails` 後方的映射面板，確認畫面上顯示的標籤名是原始欄位名（`subject`、`fullTextBody`、`fromName`、`fromEmail`、`id`），還是友善顯示名稱（例如 `Subject`、`Text content`），必要時上課口頭對照提醒學員。
 - [ ] **4. Google Docs `Content` 欄換行實測**：實測將含有 `\n` 的 `doc_content` 寫入 `#7 Google Docs: Create a Document`，打開雲端硬碟確認文件是否正常換行；若現行版本將 `Content` 視為 HTML 導致 `\n` 合併成同一段，可在單元 2／3 提示詞中微調為「換行請用 `<br>`」。
