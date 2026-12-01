@@ -12,7 +12,7 @@
 
 | 步驟 | 準備項目 | 操作方式與網址 | 避雷提醒 |
 | :---: | :--- | :--- | :--- |
-| **1** | **準備 1 組個人 Gmail 帳號** | 建議使用個人 **`@gmail.com`** 信箱（並確認記得密碼與手機雙重驗證能正常收碼） | ⚠️ **不要使用公司管制信箱**（許多企業信箱封鎖第三方工具登入，上課會無法授權）。 |
+| **1** | **準備 1 組個人 Gmail 帳號** | 建議使用個人 **`@gmail.com`** 信箱（並確認記得密碼與手機雙重驗證能正常收碼） | ⚠️ **不要使用公司或學校（如 `.edu.tw`）管制信箱**（許多企業與學校帳號會封鎖第三方存取 Google Drive／Sheets／Docs，上課會無法授權）。 |
 | **2** | **安裝最新版 Chrome / Edge** | 在瀏覽器先登入你準備好的個人 Gmail 帳號 | 建議全課 4 個網頁（Make、Gmail、Sheets、AI Studio）都開在**同一個瀏覽器視窗的分頁**，最不容易登錯帳號。 |
 | **3** | **註冊 Make 免費帳號** | 前往 `https://www.make.com` → 點 **Get started free** → 建議直接點 **`Sign up with Google`** 用同一個個人 Gmail 登入 | 免費方案每月含 **1,000 次 Operations**，完全足夠本課 6 小時與課後練習。 |
 | **4** | **確認登入 Google AI Studio** | 前往 `https://aistudio.google.com` → 用同一個個人 Gmail 登入並同意服務條款 | 確認畫面能正常進入 Chat 介面，且左側看得到 **`Get API key`**。 |
@@ -41,7 +41,7 @@
 
 > **兩個實務小提醒**：
 > 1. **確認使用新版 Gmail（V4）**：Make 新版 Gmail App 已全面簡化個人帳號授權，直接按 `Sign in with Google` 即可連線（網路上舊教學提到要建 Google Cloud 專案與 OAuth 憑證，是針對早期舊版 Legacy Gmail 模組，本課不需要做）。
-> 2. **個人帳號 6 個月重授權規則**：依 Google 安全政策，個人 `@gmail.com` 帳號的 Gmail 連線每 **6 個月**會需要重新確認一次權限。屆時只要點 Make 左側 **Connections** → 找到 Gmail 連線按 **`Reauthorize`** 再登入確認一次即可繼續運作。
+> 2. **個人帳號 6 個月重授權規則**：依 Google 安全政策，個人 `@gmail.com` 帳號的 Gmail 連線每 **6 個月**會需要重新確認一次權限。屆時只要點 Make 左側 **Credentials → Connections** → 找到 Gmail 連線按 **`Reauthorize`** 再登入確認一次即可繼續運作。
 
 ### 2. Google Gemini AI（API Key 連線，單元 3 建立一次即可全課共用）
 1. 打開 **Google AI Studio**（`https://aistudio.google.com`）→ 點左下角 **`Get API key`** → **`Create API key`**。
@@ -70,7 +70,7 @@
 | **手動測試跑一次** | 左下角紫色 **`▶ Run once`** | 開發除錯必用 |
 | **檢查執行資料** | 點擊圓球右上角 **白色數字氣泡（如 `1`）** | 展開 `Input` / `Output` 看實際內容 |
 | **匯出／匯入藍圖** | 底部工具列 **`...`（More）** → `Export / Import Blueprint` | 製作母版與套用 AI 改裝檔入口 |
-| **開啟定時自動跑** | 左下角 **時鐘排程區** ＋ **`Scheduling (ON/OFF)`** | 開 ON 前必查單元 6 三大防呆！ |
+| **開啟定時自動跑** | 右上角 **時鐘排程區（`Every 15 minutes`）** ＋ **`Inactive / Active` 開關** *(舊介面在左下角)* | 開啟前必查單元 6 三大防呆！ |
 
 ### 3. 全課完成之資產與雙母版清單
 | 資產類別 | 檔名／名稱 | 對應用途 | 所在單元 |
@@ -107,10 +107,10 @@
 
 > **用途**：Make.com 與 Google AI Studio 介面與模型名稱會不定期微調。建議講師於每梯次開課前，用自己的個人 Gmail 測試帳號快速走查以下 8 項，確保課堂全程絲滑無卡點：
 
-- [ ] **1. 4 份藍圖實機匯入與模型 ID 對齊**：將 `blueprints/` 內的 `01`、`02`、`03`、`04` 至少實測匯入 `01` 與 `03` 各一次，確認 `#2`／`#3` Gemini 下拉選單的預設模型（已全面對齊最新官方 **`gemini-3.5-flash-lite`**／`Gemini 3.5 Flash-Lite`）與當週 Make 下拉一致、不會跳 `404 Model Not Found`；若個別帳號的 Make 下拉選單尚未滾動至 3.5，開課前可口頭同步全班改選同系列穩定版 **`gemini-3.1-flash-lite`** 或 **`gemini-2.5-flash-lite`**（切勿選已退場之 2.5 Pro／標準 2.5 Flash）。
+- [ ] **1. 4 份藍圖實機匯入與模型 ID 對齊**：將 `blueprints/` 內的 `01`、`02`、`03`、`04` 至少實測匯入 `01` 與 `03` 各一次，確認 `#2`／`#3` Gemini 下拉選單的預設模型（已實機驗證 **`gemini-3.5-flash-lite`**／`Gemini 3.5 Flash Lite` 正常運作）與當週 Make 下拉一致、不會跳 `404 Model Not Found`；若個別帳號的 Make 下拉選單尚未滾動至 3.5，開課前可口頭同步全班改選同系列現役穩定版 **`gemini-3.1-flash-lite`**（`Gemini 3.1 Flash Lite`）或 **`gemini-flash-lite-latest`**（切勿選已於 2026-10-16 退場之 Gemini 2.5 全系列）。
 - [ ] **2. `System Instructions → Prompts` 顯示確認**：匯入 `01_行政信件處理中樞_母版.blueprint.json` 後，點開 `#2 Gemini` 確認 `System Instructions → Prompts` 裡的 8 欄位系統提示詞已正確展開顯示。
-- [ ] **3. Gmail（V4）模組欄位顯示名稱**：點開 `#1 Gmail: Search Emails` 後方的映射面板，確認畫面上顯示的標籤名是原始欄位名（`subject`、`fullTextBody`、`fromName`、`fromEmail`、`id`），還是友善顯示名稱（例如 `Subject`、`Text content`），必要時上課口頭對照提醒學員。
-- [ ] **4. Google Docs `Content` 欄換行實測**：實測將含有 `\n` 的 `doc_content` 寫入 `#7 Google Docs: Create a Document`，打開雲端硬碟確認文件是否正常換行；若現行版本將 `Content` 視為 HTML 導致 `\n` 合併成同一段，可在單元 2／3 提示詞中微調為「換行請用 `<br>`」。
+- [ ] **3. Gmail（V4）模組欄位顯示名稱**：點開 `#1 Gmail: Search emails` 後方的映射面板，確認畫面上友善顯示名稱對應關係（`Subject`、`Full text body`、`From (name)`、`From (email)`、`Message ID`），必要時上課口頭對照提醒學員。
+- [ ] **4. Google Docs `Content` 欄換行實測**：已實測驗證含 `\n` 的 `doc_content` 寫入 `#7 Google Docs: Create a Document` 後可正常換行，不需改寫 `<br>`（開課前仍可抽測一次確認新版無異動）。
 - [ ] **5. `Subject = 【` 避開 Google 安全通知信實測**：確認測試信箱在完成 Sheets/Docs 授權收到 Google 安全性快訊後，`Subject = 【` 確實只撈出課程測試信，不會誤抓安全快訊。
 - [ ] **6. 單元 6 `Gmail: Send an Email` HTML 呈現實測**：實測 `#4 Gmail` 選 `Raw HTML` 寄出日報後，收件匣能正確顯示彩色標題與項目符號，沒有露出現成的 `<h2>` 原始碼。
 - [ ] **7. 備妥「午休救援包」（4 份 `.blueprint.json` 下載連結）**：將 `blueprints/` 內 4 份已去敏藍圖放到課堂雲端共享連結（附短網址／QR Code）——萬一有學員上午單元 3 沒來得及跑完，午休一鍵匯入 `01_行政信件處理中樞_母版.blueprint.json`，下午單元 4～6 全班立刻重回同一起跑線！

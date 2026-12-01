@@ -583,7 +583,7 @@
                     "expect": {
                         "model": {
                             "mode": "chose",
-                            "label": "Gemini 3.5 Flash-Lite"
+                            "label": "Gemini 3.5 Flash Lite"
                         },
                         "contents": {
                             "mode": "chose",

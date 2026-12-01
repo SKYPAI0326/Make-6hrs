@@ -20,10 +20,10 @@
 由於所有藍圖均已清除個人憑證與私密設定，在 Make 空白畫布點底部 **`... → Import Blueprint`** 匯入後，請依序完成以下 4 步即可直接 `▶ Run once` 跑通：
 
 1. **補綁個人連線（Connection）**：點開畫布上出現驚嘆號的圓球（Gmail、Gemini AI、Google Sheets、Google Docs），在上方 **Connection** 選回自己帳號的連線（Gmail V4／Sheets／Docs 皆採 `Sign in with Google` 直接登入；Gemini 貼 AI Studio API Key）。
-2. **確認 AI 模型名稱**：點開 Gemini 模組檢查 **AI Model**（4 份藍圖均已預設對齊最新官方 **`gemini-3.5-flash-lite`**／`Gemini 3.5 Flash-Lite`；若你的 Make 下拉選單尚未出現 3.5，直接改選同系列穩定版 `gemini-3.1-flash-lite` 或 `gemini-2.5-flash-lite` 即可）。
+2. **確認 AI 模型名稱**：點開 Gemini 模組檢查 **AI Model**（4 份藍圖均已實機驗證對齊 **`gemini-3.5-flash-lite`**／`Gemini 3.5 Flash Lite`；若你的 Make 下拉選單尚未出現 3.5，改選同系列現役穩定版 `gemini-3.1-flash-lite` 或 `gemini-flash-lite-latest` 即可）。
 3. **指定收件信箱與試算表**：
-   - 在 `Gmail: Send an Email` 將 `To` 預設值 `your-email@gmail.com` 改為你自己的個人 Gmail。
-   - 在 `Google Sheets: Add a Row`（`01`、`02`、`04`）下拉選取你建立的 **`01_行政信件追蹤總表`** 與對應分頁（`信件紀錄` 或 `報修紀錄`）。
+   - 在 `Gmail: Send an email` 將 `To` 預設項目 **`your-email@gmail.com` 整個刪除**，再填入你自己的個人 Gmail（切勿殘留預設項目，否則會觸發退信）。
+   - 在 `Google Sheets: Add a Row`（`01`、`02`、`04`）下拉選取你建立的 **`01_行政信件追蹤總表`** 與對應分頁（`信件紀錄` 或 `報修紀錄`）——實測驗證選表後既有 11／12 欄映射皆會完整保留。
 4. **（選做，編輯映射標籤用）綁定 `Parse JSON` Data structure**：若需在畫布上點選彩色欄位標籤，可點開 `Parse JSON` 按 `Add → Generator` 貼上對應講義的 8 欄／9 欄／批次 `items` 範例 JSON 儲存（不綁定時既有的 `{{3.xxx}}` 映射仍可直接執行）。
 
 ---

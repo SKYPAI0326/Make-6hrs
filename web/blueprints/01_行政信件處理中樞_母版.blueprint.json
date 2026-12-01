@@ -1,1975 +1,1881 @@
 {
-    "name": "01_行政信件處理中樞",
-    "flow": [
-        {
-            "id": 1,
-            "module": "google-email:executeEmailSearchQuery",
-            "version": 4,
-            "parameters": {},
-            "mapper": {
-                "date": {},
-                "size": {
-                    "unit": "M",
-                    "criteria": "larger"
-                },
-                "limit": "1",
-                "folder": "INBOX",
-                "format": "full",
-                "subject": "【",
-                "criteria": "all",
-                "filterType": "simpleSearch",
-                "hasAttachment": false,
-                "includeHtmlBody": false
-            },
-            "metadata": {
-                "designer": {
-                    "x": 0,
-                    "y": 0
-                },
-                "restore": {
-                    "expect": {
-                        "size": {
-                            "nested": {
-                                "unit": {
-                                    "mode": "chose",
-                                    "label": "MB (megabytes)"
-                                },
-                                "criteria": {
-                                    "mode": "chose",
-                                    "label": "Greater than"
-                                }
-                            }
-                        },
-                        "folder": {
-                            "mode": "chose",
-                            "label": "Inbox"
-                        },
-                        "format": {
-                            "mode": "chose",
-                            "label": "Full content"
-                        },
-                        "criteria": {
-                            "mode": "chose",
-                            "label": "All messages"
-                        },
-                        "labelIds": {
-                            "mode": "chose"
-                        },
-                        "filterType": {
-                            "mode": "chose",
-                            "label": "Simple filter"
-                        },
-                        "hasAttachment": {
-                            "mode": "chose"
-                        },
-                        "includeHtmlBody": {
-                            "mode": "chose"
-                        }
-                    },
-                    "parameters": {
-                        "__IMTCONN__": {
-                            "data": {
-                                "scoped": "true",
-                                "connection": "google-email"
-                            },
-                            "label": "My Gmail connection"
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "__IMTCONN__",
-                        "type": "account:google-email",
-                        "label": "Connection",
-                        "required": true
-                    }
-                ],
-                "expect": [
-                    {
-                        "name": "filterType",
-                        "type": "select",
-                        "label": "Filter type",
-                        "required": true,
-                        "validate": {
-                            "enum": [
-                                "simpleSearch",
-                                "gmailSearch"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "format",
-                        "type": "select",
-                        "label": "Content format",
-                        "validate": {
-                            "enum": [
-                                "full",
-                                "raw",
-                                "metadata",
-                                "minimal"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "folder",
-                        "type": "select",
-                        "label": "Folder",
-                        "required": true
-                    },
-                    {
-                        "name": "labelIds",
-                        "type": "select",
-                        "label": "Label"
-                    },
-                    {
-                        "name": "criteria",
-                        "type": "select",
-                        "label": "Criteria",
-                        "required": true,
-                        "validate": {
-                            "enum": [
-                                "all",
-                                "is:read",
-                                "is:unread"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "type": "uinteger",
-                        "label": "Limit",
-                        "required": true,
-                        "validate": {
-                            "max": 500
-                        }
-                    },
-                    {
-                        "name": "from",
-                        "type": "email",
-                        "label": "Sender email address"
-                    },
-                    {
-                        "name": "subject",
-                        "type": "text",
-                        "label": "Subject"
-                    },
-                    {
-                        "name": "includeWords",
-                        "type": "text",
-                        "label": "Has the words"
-                    },
-                    {
-                        "name": "excludeWords",
-                        "type": "text",
-                        "label": "Doesn't have"
-                    },
-                    {
-                        "name": "size",
-                        "spec": [
-                            {
-                                "name": "criteria",
-                                "type": "select",
-                                "label": "Criteria",
-                                "validate": {
-                                    "enum": [
-                                        "larger",
-                                        "smaller"
-                                    ]
-                                }
-                            },
-                            {
-                                "name": "amount",
-                                "type": "integer",
-                                "label": "Size",
-                                "validate": {
-                                    "min": 0
-                                }
-                            },
-                            {
-                                "name": "unit",
-                                "type": "select",
-                                "label": "Size unit",
-                                "validate": {
-                                    "enum": [
-                                        "M",
-                                        "K",
-                                        "bytes"
-                                    ]
-                                }
-                            }
-                        ],
-                        "type": "collection",
-                        "label": "Email size"
-                    },
-                    {
-                        "name": "date",
-                        "spec": [
-                            {
-                                "name": "from",
-                                "time": false,
-                                "type": "date",
-                                "label": "From"
-                            },
-                            {
-                                "name": "to",
-                                "time": false,
-                                "type": "date",
-                                "label": "To"
-                            }
-                        ],
-                        "type": "collection",
-                        "label": "Date"
-                    },
-                    {
-                        "name": "hasAttachment",
-                        "type": "boolean",
-                        "label": "Only emails with attachments/media",
-                        "required": true
-                    },
-                    {
-                        "name": "includeHtmlBody",
-                        "type": "boolean",
-                        "label": "Include HTML body",
-                        "required": true
-                    }
-                ],
-                "interface": [
-                    {
-                        "name": "__IMTLENGTH__",
-                        "type": "uinteger",
-                        "label": "Total number of bundles"
-                    },
-                    {
-                        "name": "__IMTINDEX__",
-                        "type": "uinteger",
-                        "label": "Bundle order position"
-                    },
-                    {
-                        "name": "id",
-                        "type": "text",
-                        "label": "Message ID"
-                    },
-                    {
-                        "name": "threadId",
-                        "type": "text",
-                        "label": "Thread ID"
-                    },
-                    {
-                        "name": "internalDate",
-                        "type": "date",
-                        "label": "Date"
-                    },
-                    {
-                        "name": "subject",
-                        "type": "text",
-                        "label": "Subject",
-                        "condition": true
-                    },
-                    {
-                        "name": "fromName",
-                        "type": "text",
-                        "label": "From (name)",
-                        "condition": true
-                    },
-                    {
-                        "name": "fromEmail",
-                        "type": "text",
-                        "label": "From (email)",
-                        "condition": true
-                    },
-                    {
-                        "name": "to",
-                        "spec": {
-                            "spec": [
-                                {
-                                    "name": "name",
-                                    "type": "text",
-                                    "label": "Name"
-                                },
-                                {
-                                    "name": "email",
-                                    "type": "text",
-                                    "label": "Email"
-                                }
-                            ],
-                            "type": "collection"
-                        },
-                        "type": "array",
-                        "label": "To",
-                        "condition": true
-                    },
-                    {
-                        "name": "cc",
-                        "spec": [
-                            {
-                                "name": "email",
-                                "type": "email",
-                                "label": "Email"
-                            },
-                            {
-                                "name": "name",
-                                "type": "text",
-                                "label": "Name"
-                            }
-                        ],
-                        "type": "array",
-                        "label": "CC",
-                        "condition": true
-                    },
-                    {
-                        "name": "bcc",
-                        "spec": [
-                            {
-                                "name": "email",
-                                "type": "email",
-                                "label": "Email"
-                            },
-                            {
-                                "name": "name",
-                                "type": "text",
-                                "label": "Name"
-                            }
-                        ],
-                        "type": "array",
-                        "label": "BCC",
-                        "condition": true
-                    },
-                    {
-                        "name": "snippet",
-                        "type": "text",
-                        "label": "Snippet"
-                    },
-                    {
-                        "name": "fullTextBody",
-                        "type": "text",
-                        "label": "Full text body",
-                        "condition": true
-                    },
-                    {
-                        "name": "htmlBody",
-                        "type": "text",
-                        "label": "HTML body",
-                        "condition": true
-                    },
-                    {
-                        "name": "hasAttachment",
-                        "type": "boolean",
-                        "label": "Has attachment",
-                        "condition": true
-                    },
-                    {
-                        "name": "hasMedia",
-                        "type": "boolean",
-                        "label": "Has media",
-                        "condition": true
-                    },
-                    {
-                        "name": "sysFolders",
-                        "spec": [
-                            {
-                                "name": "id",
-                                "type": "text",
-                                "label": "System folder ID"
-                            },
-                            {
-                                "name": "name",
-                                "type": "text",
-                                "label": "System folder name"
-                            }
-                        ],
-                        "type": "array",
-                        "label": "System folders"
-                    },
-                    {
-                        "name": "categoryFolders",
-                        "spec": [
-                            {
-                                "name": "id",
-                                "type": "text",
-                                "label": "Category folder ID"
-                            },
-                            {
-                                "name": "name",
-                                "type": "text",
-                                "label": "Category folder name"
-                            }
-                        ],
-                        "type": "array",
-                        "label": "Category folders"
-                    },
-                    {
-                        "name": "userLabelFolders",
-                        "spec": [
-                            {
-                                "name": "id",
-                                "type": "text",
-                                "label": "User label folder ID"
-                            },
-                            {
-                                "name": "name",
-                                "type": "text",
-                                "label": "User label folder name"
-                            }
-                        ],
-                        "type": "array",
-                        "label": "User label folders"
-                    },
-                    {
-                        "name": "labelIds",
-                        "spec": {
-                            "type": "text"
-                        },
-                        "type": "array",
-                        "label": "Message folder IDs"
-                    },
-                    {
-                        "name": "headers",
-                        "spec": [
-                            {
-                                "name": "Delivered-To",
-                                "type": "text",
-                                "label": "Delivered-To"
-                            },
-                            {
-                                "name": "Received",
-                                "type": "text",
-                                "label": "Received"
-                            },
-                            {
-                                "name": "Date",
-                                "type": "text",
-                                "label": "Date (header)"
-                            },
-                            {
-                                "name": "X-Original-Sender",
-                                "type": "text"
-                            },
-                            {
-                                "name": "Reply-To",
-                                "type": "text"
-                            },
-                            {
-                                "name": "Subject",
-                                "type": "text",
-                                "label": "Subject"
-                            },
-                            {
-                                "name": "From",
-                                "type": "text",
-                                "label": "From"
-                            },
-                            {
-                                "name": "To",
-                                "type": "text",
-                                "label": "To"
-                            },
-                            {
-                                "name": "Message-ID",
-                                "type": "text",
-                                "label": "Message-ID"
-                            },
-                            {
-                                "name": "In-Reply-To",
-                                "type": "text",
-                                "label": "In-Reply-To"
-                            }
-                        ],
-                        "type": "collection",
-                        "label": "Headers",
-                        "condition": true
-                    },
-                    {
-                        "name": "sizeEstimate",
-                        "type": "number",
-                        "label": "Size estimate"
-                    },
-                    {
-                        "name": "historyId",
-                        "type": "text",
-                        "label": "History ID"
-                    }
-                ]
-            }
+  "name": "01_行政信件處理中樞",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-email:executeEmailSearchQuery",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "date": {},
+        "size": {
+          "unit": "M",
+          "criteria": "larger"
         },
-        {
-            "id": 2,
-            "module": "gemini-ai:createACompletionGeminiPro",
-            "version": 1,
-            "parameters": {},
-            "mapper": {
-                "model": "gemini-3.5-flash-lite",
-                "contents": [
-                    {
-                        "role": "user",
-                        "parts": [
-                            {
-                                "text": "請分析以下信件並輸出純 JSON：\n寄件人：{{1.fromName}} <{{1.fromEmail}}>\n主旨：{{1.subject}}\n內文：\n{{1.fullTextBody}}",
-                                "type": "text"
-                            }
-                        ]
-                    }
-                ],
-                "generationConfig": {
-                    "temperature": 0.1,
-                    "imageConfig": {},
-                    "thinkingConfig": {},
-                    "responseMimeType": "application/json"
-                },
-                "system_instruction": {
-                    "parts": [
-                        {
-                            "text": "你是一位嚴謹的行政信件分類與摘要助理。你會收到一封電子郵件的寄件人、主旨與內文，請根據內容完成判斷，並「只輸出一個合法的純 JSON 物件」。\n\n【判斷標準】\n1. need_notify（布林值 true/false）：\n   - 僅當信件屬於「今日或 24 小時內需處理的緊急事項、臨時會議改期、重要客戶或主管急件」時填 true。\n   - 一般會議紀錄、日常資訊公告、廣告促銷信一律填 false。\n2. need_doc（布林值 true/false）：\n   - 當信件包含「正式決議、會議紀錄、時程異動、辦法公告或後續需追蹤的公務資訊」時填 true。\n   - 廣告促銷信、無實質內容的系統通知或單純寒暄信填 false。\n3. category（字串，只能從以下 4 個詞選 1 個）：\n   - \"緊急處理\"、\"需回覆\"、\"資訊歸檔\"、\"忽略\"\n4. priority（字串，只能從以下 3 個詞選 1 個）：\n   - \"高\"、\"中\"、\"低\"\n5. summary（字串）：\n   - 用繁體中文寫出 50 字以內的重點摘要。\n6. next_action（字串）：\n   - 用繁體中文寫出具體建議的下一步行動；若為廣告或不需處理的信件，填 \"無須處理\"。\n7. notify_body（字串）：\n   - 當 need_notify 為 true 時，寫一段 80 字內、可直接寄出的簡短緊急通報內文。\n   - 當 need_notify 為 false 時，必須填寫空字串 \"\"，不可省略此欄位。\n8. doc_content（字串）：\n   - 當 need_doc 為 true 時，整理成條列式正式存檔內容（包含事件、重點與關鍵時間/待辦），換行請用 \\n。\n   - 當 need_doc 為 false 時，必須填寫空字串 \"\"，不可省略此欄位。\n\n【嚴格輸出格式規範】\n- 只能輸出純 JSON，第一個字元必須是 {，最後一個字元必須是 }。\n- 禁止在前後加上 ```json、``` 或任何解釋、問候文字。\n- 必須完整包含以上 8 個欄位，欄位英文名稱不可更改、不可增減。\n- need_notify 與 need_doc 必須是布林值 true 或 false，絕不可加上雙引號。"
-                        }
-                    ]
-                }
-            },
-            "metadata": {
-                "designer": {
-                    "x": 300,
-                    "y": 0
-                },
-                "restore": {
-                    "expect": {
-                        "model": {
-                            "mode": "chose",
-                            "label": "Gemini 3.5 Flash-Lite"
-                        },
-                        "contents": {
-                            "mode": "chose",
-                            "items": [
-                                {
-                                    "role": {
-                                        "mode": "chose",
-                                        "label": "User"
-                                    },
-                                    "parts": {
-                                        "mode": "chose",
-                                        "items": [
-                                            {
-                                                "type": {
-                                                    "mode": "chose",
-                                                    "label": "Text"
-                                                }
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        "url_context": {
-                            "mode": "chose"
-                        },
-                        "code_execution": {
-                            "mode": "chose"
-                        },
-                        "safetySettings": {
-                            "mode": "chose"
-                        },
-                        "generationConfig": {
-                            "nested": {
-                                "imageConfig": {
-                                    "nested": {
-                                        "imageSize": {
-                                            "mode": "chose",
-                                            "label": "Empty"
-                                        }
-                                    }
-                                },
-                                "stopSequences": {
-                                    "mode": "chose"
-                                },
-                                "thinkingConfig": {
-                                    "nested": {
-                                        "thinking_level": {
-                                            "mode": "chose",
-                                            "label": "Empty"
-                                        },
-                                        "include_thoughts": {
-                                            "mode": "chose"
-                                        }
-                                    }
-                                },
-                                "mediaResolution": {
-                                    "mode": "chose",
-                                    "label": "Empty"
-                                },
-                                "responseMimeType": {
-                                    "mode": "chose",
-                                    "label": "JSON"
-                                },
-                                "responseModalities": {
-                                    "mode": "chose"
-                                }
-                            }
-                        },
-                        "system_instruction": {
-                            "nested": {
-                                "parts": {
-                                    "mode": "chose",
-                                    "items": [
-                                        null
-                                    ]
-                                }
-                            }
-                        },
-                        "google_maps_context": {
-                            "mode": "chose"
-                        },
-                        "google_search_context": {
-                            "mode": "chose"
-                        },
-                        "file_search_store_context": {
-                            "mode": "chose"
-                        },
-                        "function_declarations_context": {
-                            "mode": "chose"
-                        }
-                    },
-                    "parameters": {
-                        "__IMTCONN__": {
-                            "data": {
-                                "scoped": "true",
-                                "connection": "gemini-ai-q9zyjp"
-                            },
-                            "label": "My Gemini AI connection"
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "__IMTCONN__",
-                        "type": "account:gemini-ai-q9zyjp",
-                        "label": "Connection",
-                        "required": true
-                    }
-                ],
-                "expect": [
-                    {
-                        "name": "model",
-                        "type": "select",
-                        "label": "AI Model",
-                        "required": true
-                    },
-                    {
-                        "name": "contents",
-                        "spec": [
-                            {
-                                "name": "role",
-                                "type": "select",
-                                "label": "Role",
-                                "options": [
-                                    {
-                                        "label": "User",
-                                        "value": "user"
-                                    },
-                                    {
-                                        "label": "Model",
-                                        "value": "model"
-                                    }
-                                ]
-                            },
-                            {
-                                "name": "parts",
-                                "spec": [
-                                    {
-                                        "name": "type",
-                                        "type": "select",
-                                        "label": "Message Type",
-                                        "options": [
-                                            {
-                                                "label": "Text",
-                                                "value": "text",
-                                                "nested": [
-                                                    {
-                                                        "name": "text",
-                                                        "type": "text",
-                                                        "label": "Text",
-                                                        "required": false
-                                                    }
-                                                ]
-                                            },
-                                            {
-                                                "label": "File",
-                                                "value": "file",
-                                                "nested": [
-                                                    {
-                                                        "name": "file_data",
-                                                        "spec": [
-                                                            {
-                                                                "name": "mime_type",
-                                                                "type": "text",
-                                                                "label": "Mime Type",
-                                                                "required": false
-                                                            },
-                                                            {
-                                                                "help": "You can use public or signed URLs as input by using the URLs.",
-                                                                "name": "file_uri",
-                                                                "type": "text",
-                                                                "label": "File URI",
-                                                                "required": false
-                                                            }
-                                                        ],
-                                                        "type": "collection",
-                                                        "label": "File Data",
-                                                        "required": false
-                                                    }
-                                                ]
-                                            },
-                                            {
-                                                "label": "Function Call",
-                                                "value": "functionCall",
-                                                "nested": [
-                                                    {
-                                                        "name": "functionCall",
-                                                        "spec": [
-                                                            {
-                                                                "help": "The name of the function to call.",
-                                                                "name": "name",
-                                                                "type": "text",
-                                                                "label": "Name",
-                                                                "required": true,
-                                                                "validate": {
-                                                                    "max": 64
-                                                                }
-                                                            },
-                                                            {
-                                                                "help": "The function parameters and values in JSON object format.",
-                                                                "name": "args",
-                                                                "type": "json",
-                                                                "label": "Arguments"
-                                                            },
-                                                            {
-                                                                "help": "The unique ID of the function call.",
-                                                                "name": "id",
-                                                                "type": "text",
-                                                                "label": "Function Call ID"
-                                                            }
-                                                        ],
-                                                        "type": "collection",
-                                                        "label": "Function Call"
-                                                    }
-                                                ]
-                                            },
-                                            {
-                                                "label": "Function Response",
-                                                "value": "functionResponse",
-                                                "nested": [
-                                                    {
-                                                        "name": "functionResponse",
-                                                        "spec": [
-                                                            {
-                                                                "help": "The name of the function to call.",
-                                                                "name": "name",
-                                                                "type": "text",
-                                                                "label": "Name",
-                                                                "required": true,
-                                                                "validate": {
-                                                                    "max": 64
-                                                                }
-                                                            },
-                                                            {
-                                                                "help": "The function response in JSON object format.",
-                                                                "name": "response",
-                                                                "type": "json",
-                                                                "label": "Response",
-                                                                "required": true
-                                                            }
-                                                        ],
-                                                        "type": "collection",
-                                                        "label": "Function Response"
-                                                    }
-                                                ]
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "name": "thoughtSignature",
-                                        "type": "text",
-                                        "label": "Thought Signature"
-                                    }
-                                ],
-                                "type": "array",
-                                "label": "Parts"
-                            }
-                        ],
-                        "type": "array",
-                        "label": "Messages",
-                        "required": true
-                    },
-                    {
-                        "name": "system_instruction",
-                        "spec": [
-                            {
-                                "name": "parts",
-                                "spec": {
-                                    "name": "value",
-                                    "spec": [
-                                        {
-                                            "name": "text",
-                                            "type": "text",
-                                            "label": "Value"
-                                        }
-                                    ],
-                                    "type": "collection",
-                                    "label": "Prompt"
-                                },
-                                "type": "array",
-                                "label": "Prompts"
-                            }
-                        ],
-                        "type": "collection",
-                        "label": "System Instructions"
-                    },
-                    {
-                        "name": "safetySettings",
-                        "spec": [
-                            {
-                                "name": "category",
-                                "type": "select",
-                                "label": "Category",
-                                "options": [
-                                    {
-                                        "label": "Harassment content",
-                                        "value": "HARM_CATEGORY_HARASSMENT"
-                                    },
-                                    {
-                                        "label": "Hate speech and content",
-                                        "value": "HARM_CATEGORY_HATE_SPEECH"
-                                    },
-                                    {
-                                        "label": "Sexually explicit content.",
-                                        "value": "HARM_CATEGORY_SEXUALLY_EXPLICIT"
-                                    },
-                                    {
-                                        "label": "Dangerous content:",
-                                        "value": "HARM_CATEGORY_DANGEROUS_CONTENT"
-                                    }
-                                ]
-                            },
-                            {
-                                "name": "threshold",
-                                "type": "select",
-                                "label": "Threshold",
-                                "options": [
-                                    {
-                                        "label": "Block low and above.",
-                                        "value": "BLOCK_LOW_AND_ABOVE"
-                                    },
-                                    {
-                                        "label": "Block medium and above.",
-                                        "value": "BLOCK_MEDIUM_AND_ABOVE"
-                                    },
-                                    {
-                                        "label": "Block only high.",
-                                        "value": "BLOCK_ONLY_HIGH"
-                                    },
-                                    {
-                                        "label": "Block none.",
-                                        "value": "BLOCK_NONE"
-                                    }
-                                ]
-                            }
-                        ],
-                        "type": "array",
-                        "label": "Safety Settings"
-                    },
-                    {
-                        "name": "generationConfig",
-                        "spec": [
-                            {
-                                "name": "stopSequences",
-                                "spec": {
-                                    "name": "value",
-                                    "type": "text",
-                                    "label": "Stop Sequence"
-                                },
-                                "type": "array",
-                                "label": "Stop Sequences"
-                            },
-                            {
-                                "name": "responseModalities",
-                                "type": "select",
-                                "label": "Response Modalities",
-                                "multiple": true,
-                                "validate": {
-                                    "enum": [
-                                        "text",
-                                        "image"
-                                    ]
-                                }
-                            },
-                            {
-                                "name": "maxOutputTokens",
-                                "type": "number",
-                                "label": "Max Output Tokens"
-                            },
-                            {
-                                "name": "temperature",
-                                "type": "number",
-                                "label": "Temperature",
-                                "validate": {
-                                    "max": 1,
-                                    "min": 0
-                                }
-                            },
-                            {
-                                "name": "topP",
-                                "type": "number",
-                                "label": "Top P",
-                                "validate": {
-                                    "max": 1,
-                                    "min": 0
-                                }
-                            },
-                            {
-                                "name": "topK",
-                                "type": "number",
-                                "label": "Top K"
-                            },
-                            {
-                                "name": "thinkingConfig",
-                                "spec": [
-                                    {
-                                        "name": "thinkingBudget",
-                                        "type": "number",
-                                        "label": "Thinking Budget"
-                                    },
-                                    {
-                                        "name": "include_thoughts",
-                                        "type": "boolean",
-                                        "label": "Include Thoughts"
-                                    },
-                                    {
-                                        "name": "thinking_level",
-                                        "type": "select",
-                                        "label": "Thinking Level",
-                                        "validate": {
-                                            "enum": [
-                                                "low",
-                                                "high"
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "type": "collection",
-                                "label": "Thinking Config"
-                            },
-                            {
-                                "name": "mediaResolution",
-                                "type": "select",
-                                "label": "Media Resolution",
-                                "validate": {
-                                    "enum": [
-                                        "media_resolution_low",
-                                        "media_resolution_medium",
-                                        "media_resolution_high"
-                                    ]
-                                }
-                            },
-                            {
-                                "name": "imageConfig",
-                                "spec": [
-                                    {
-                                        "name": "imageSize",
-                                        "type": "select",
-                                        "label": "Image Size",
-                                        "validate": {
-                                            "enum": [
-                                                "1K",
-                                                "2K",
-                                                "4K"
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "type": "collection",
-                                "label": "Image Configuration"
-                            },
-                            {
-                                "name": "responseMimeType",
-                                "type": "select",
-                                "label": "Response Format"
-                            }
-                        ],
-                        "type": "collection",
-                        "label": "Generation configurations"
-                    },
-                    {
-                        "name": "tools",
-                        "type": "any",
-                        "label": "Tools"
-                    },
-                    {
-                        "name": "tool_config",
-                        "type": "any",
-                        "label": "Tool Config"
-                    },
-                    {
-                        "name": "function_declarations_context",
-                        "type": "boolean",
-                        "label": "Function Declarations Grounding"
-                    },
-                    {
-                        "name": "url_context",
-                        "type": "boolean",
-                        "label": "URL Context"
-                    },
-                    {
-                        "name": "google_search_context",
-                        "type": "boolean",
-                        "label": "Google Search Grounding"
-                    },
-                    {
-                        "name": "code_execution",
-                        "type": "boolean",
-                        "label": "Code Execution"
-                    },
-                    {
-                        "name": "google_maps_context",
-                        "type": "boolean",
-                        "label": "Google Maps Grounding"
-                    },
-                    {
-                        "name": "file_search_store_context",
-                        "type": "boolean",
-                        "label": "File Search Store Context"
-                    }
-                ]
-            }
-        },
-        {
-            "id": 3,
-            "module": "json:ParseJSON",
-            "version": 1,
-            "parameters": {
-                "type": ""
-            },
-            "mapper": {
-                "json": "{{2.candidates[].content.parts[].text}}"
-            },
-            "metadata": {
-                "designer": {
-                    "x": 600,
-                    "y": 0
-                },
-                "restore": {
-                    "parameters": {
-                        "type": {
-                            "label": "Choose a data structure"
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "type",
-                        "type": "udt",
-                        "label": "Data structure"
-                    }
-                ],
-                "expect": [
-                    {
-                        "name": "json",
-                        "type": "text",
-                        "label": "JSON string",
-                        "required": true
-                    }
-                ]
-            }
-        },
-        {
-            "id": 4,
-            "module": "builtin:BasicRouter",
-            "version": 1,
-            "mapper": null,
-            "metadata": {
-                "designer": {
-                    "x": 900,
-                    "y": 0
-                }
-            },
-            "routes": [
-                {
-                    "flow": [
-                        {
-                            "id": 5,
-                            "module": "google-sheets:addRow",
-                            "version": 2,
-                            "parameters": {},
-                            "mapper": {
-                                "from": "drive",
-                                "mode": "select",
-                                "values": {
-                                    "0": "{{now}}",
-                                    "1": "{{1.fromName}} <{{1.fromEmail}}>",
-                                    "2": "{{1.subject}}",
-                                    "3": "{{3.category}}",
-                                    "4": "{{3.priority}}",
-                                    "5": "{{3.summary}}",
-                                    "6": "{{3.next_action}}",
-                                    "7": "{{3.need_notify}}",
-                                    "8": "{{3.need_doc}}",
-                                    "9": "https://mail.google.com/mail/u/0/#all/{{1.id}}",
-                                    "10": ""
-                                },
-                                "sheetId": "信件紀錄",
-                                "spreadsheetId": "",
-                                "includesHeaders": true,
-                                "insertDataOption": "INSERT_ROWS",
-                                "useColumnHeaders": false,
-                                "valueInputOption": "USER_ENTERED",
-                                "insertUnformatted": false
-                            },
-                            "metadata": {
-                                "designer": {
-                                    "x": 1200,
-                                    "y": -300
-                                },
-                                "restore": {
-                                    "expect": {
-                                        "from": {
-                                            "label": "My Drive"
-                                        },
-                                        "mode": {
-                                            "label": "Search by path"
-                                        },
-                                        "sheetId": {
-                                            "label": "信件紀錄"
-                                        },
-                                        "spreadsheetId": {
-                                            "path": [
-                                                "01_行政信件追蹤總表"
-                                            ]
-                                        },
-                                        "includesHeaders": {
-                                            "label": "Yes"
-                                        },
-                                        "insertDataOption": {
-                                            "mode": "chose",
-                                            "label": "Insert rows"
-                                        },
-                                        "useColumnHeaders": {
-                                            "label": "No",
-                                            "nested": [
-                                                {
-                                                    "name": "values",
-                                                    "spec": [
-                                                        {
-                                                            "name": "0",
-                                                            "type": "text",
-                                                            "label": "處理時間 (A)"
-                                                        },
-                                                        {
-                                                            "name": "1",
-                                                            "type": "text",
-                                                            "label": "寄件人 (B)"
-                                                        },
-                                                        {
-                                                            "name": "2",
-                                                            "type": "text",
-                                                            "label": "信件主旨 (C)"
-                                                        },
-                                                        {
-                                                            "name": "3",
-                                                            "type": "text",
-                                                            "label": "分類 (D)"
-                                                        },
-                                                        {
-                                                            "name": "4",
-                                                            "type": "text",
-                                                            "label": "優先度 (E)"
-                                                        },
-                                                        {
-                                                            "name": "5",
-                                                            "type": "text",
-                                                            "label": "摘要 (F)"
-                                                        },
-                                                        {
-                                                            "name": "6",
-                                                            "type": "text",
-                                                            "label": "建議下一步 (G)"
-                                                        },
-                                                        {
-                                                            "name": "7",
-                                                            "type": "text",
-                                                            "label": "需通報(AI判) (H)"
-                                                        },
-                                                        {
-                                                            "name": "8",
-                                                            "type": "text",
-                                                            "label": "需歸檔(AI判) (I)"
-                                                        },
-                                                        {
-                                                            "name": "9",
-                                                            "type": "text",
-                                                            "label": "原信直達連結 (J)"
-                                                        },
-                                                        {
-                                                            "name": "10",
-                                                            "type": "text",
-                                                            "label": "人工覆核備註 (K)"
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        },
-                                        "valueInputOption": {
-                                            "mode": "chose",
-                                            "label": "User entered"
-                                        },
-                                        "insertUnformatted": {
-                                            "mode": "chose"
-                                        }
-                                    },
-                                    "parameters": {
-                                        "__IMTCONN__": {
-                                            "data": {
-                                                "scoped": "true",
-                                                "connection": "google"
-                                            },
-                                            "label": "My Google connection"
-                                        }
-                                    }
-                                },
-                                "parameters": [
-                                    {
-                                        "name": "__IMTCONN__",
-                                        "type": "account:google",
-                                        "label": "Connection",
-                                        "required": true
-                                    }
-                                ],
-                                "expect": [
-                                    {
-                                        "name": "mode",
-                                        "type": "select",
-                                        "label": "Search Method",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "select",
-                                                "fromAll",
-                                                "map"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "insertUnformatted",
-                                        "type": "boolean",
-                                        "label": "Unformatted",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "valueInputOption",
-                                        "type": "select",
-                                        "label": "Value input option",
-                                        "validate": {
-                                            "enum": [
-                                                "USER_ENTERED",
-                                                "RAW"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "insertDataOption",
-                                        "type": "select",
-                                        "label": "Insert data option",
-                                        "validate": {
-                                            "enum": [
-                                                "INSERT_ROWS",
-                                                "OVERWRITE"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "from",
-                                        "type": "select",
-                                        "label": "Drive",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "drive",
-                                                "share",
-                                                "team"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "spreadsheetId",
-                                        "type": "file",
-                                        "label": "Spreadsheet Name",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "mode",
-                                        "type": "select",
-                                        "label": "Search Method",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "select",
-                                                "fromAll",
-                                                "map"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "insertUnformatted",
-                                        "type": "boolean",
-                                        "label": "Unformatted",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "valueInputOption",
-                                        "type": "select",
-                                        "label": "Value input option",
-                                        "validate": {
-                                            "enum": [
-                                                "USER_ENTERED",
-                                                "RAW"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "insertDataOption",
-                                        "type": "select",
-                                        "label": "Insert data option",
-                                        "validate": {
-                                            "enum": [
-                                                "INSERT_ROWS",
-                                                "OVERWRITE"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "from",
-                                        "type": "select",
-                                        "label": "Drive",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "drive",
-                                                "share",
-                                                "team"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "spreadsheetId",
-                                        "type": "file",
-                                        "label": "Spreadsheet Name",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "sheetId",
-                                        "type": "select",
-                                        "label": "Sheet Name",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "includesHeaders",
-                                        "type": "select",
-                                        "label": "Table contains headers",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                true,
-                                                false
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "useColumnHeaders",
-                                        "type": "select",
-                                        "label": "Use column headers as IDs of the columns",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                true,
-                                                false
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "values",
-                                        "spec": [
-                                            {
-                                                "name": "0",
-                                                "type": "text",
-                                                "label": "會議主題 (A)"
-                                            },
-                                            {
-                                                "name": "1",
-                                                "type": "text",
-                                                "label": "處理時間 (B)"
-                                            },
-                                            {
-                                                "name": "2",
-                                                "type": "text",
-                                                "label": "(C)"
-                                            },
-                                            {
-                                                "name": "3",
-                                                "type": "text",
-                                                "label": "(D)"
-                                            },
-                                            {
-                                                "name": "4",
-                                                "type": "text",
-                                                "label": "(E)"
-                                            },
-                                            {
-                                                "name": "5",
-                                                "type": "text",
-                                                "label": "(F)"
-                                            },
-                                            {
-                                                "name": "6",
-                                                "type": "text",
-                                                "label": "(G)"
-                                            },
-                                            {
-                                                "name": "7",
-                                                "type": "text",
-                                                "label": "(H)"
-                                            },
-                                            {
-                                                "name": "8",
-                                                "type": "text",
-                                                "label": "(I)"
-                                            },
-                                            {
-                                                "name": "9",
-                                                "type": "text",
-                                                "label": "(J)"
-                                            },
-                                            {
-                                                "name": "10",
-                                                "type": "text",
-                                                "label": "(K)"
-                                            },
-                                            {
-                                                "name": "11",
-                                                "type": "text",
-                                                "label": "(L)"
-                                            },
-                                            {
-                                                "name": "12",
-                                                "type": "text",
-                                                "label": "(M)"
-                                            },
-                                            {
-                                                "name": "13",
-                                                "type": "text",
-                                                "label": "(N)"
-                                            },
-                                            {
-                                                "name": "14",
-                                                "type": "text",
-                                                "label": "(O)"
-                                            },
-                                            {
-                                                "name": "15",
-                                                "type": "text",
-                                                "label": "(P)"
-                                            },
-                                            {
-                                                "name": "16",
-                                                "type": "text",
-                                                "label": "(Q)"
-                                            },
-                                            {
-                                                "name": "17",
-                                                "type": "text",
-                                                "label": "(R)"
-                                            },
-                                            {
-                                                "name": "18",
-                                                "type": "text",
-                                                "label": "(S)"
-                                            },
-                                            {
-                                                "name": "19",
-                                                "type": "text",
-                                                "label": "(T)"
-                                            },
-                                            {
-                                                "name": "20",
-                                                "type": "text",
-                                                "label": "(U)"
-                                            },
-                                            {
-                                                "name": "21",
-                                                "type": "text",
-                                                "label": "(V)"
-                                            },
-                                            {
-                                                "name": "22",
-                                                "type": "text",
-                                                "label": "(W)"
-                                            },
-                                            {
-                                                "name": "23",
-                                                "type": "text",
-                                                "label": "(X)"
-                                            },
-                                            {
-                                                "name": "24",
-                                                "type": "text",
-                                                "label": "(Y)"
-                                            },
-                                            {
-                                                "name": "25",
-                                                "type": "text",
-                                                "label": "(Z)"
-                                            }
-                                        ],
-                                        "type": "collection",
-                                        "label": "Values in columns",
-                                        "metadata": [
-                                            [
-                                                [
-                                                    "會議主題",
-                                                    "處理時間"
-                                                ]
-                                            ]
-                                        ]
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "flow": [
-                        {
-                            "id": 6,
-                            "module": "google-email:sendAnEmail",
-                            "version": 4,
-                            "parameters": {},
-                            "mapper": {
-                                "to": [
-                                    "your-email@gmail.com"
-                                ],
-                                "subject": "【緊急通報】{{1.subject}}",
-                                "bodyType": "collection",
-                                "contents": [
-                                    {
-                                        "text": "{{3.notify_body}}\n\n原信直達連結：https://mail.google.com/mail/u/0/#all/{{1.id}}",
-                                        "image": {}
-                                    }
-                                ]
-                            },
-                            "metadata": {
-                                "designer": {
-                                    "x": 1200,
-                                    "y": 0
-                                },
-                                "restore": {
-                                    "expect": {
-                                        "cc": {
-                                            "mode": "chose"
-                                        },
-                                        "to": {
-                                            "mode": "chose",
-                                            "items": [
-                                                null
-                                            ]
-                                        },
-                                        "bcc": {
-                                            "mode": "chose"
-                                        },
-                                        "from": {
-                                            "mode": "chose",
-                                            "label": "Empty"
-                                        },
-                                        "bodyType": {
-                                            "label": "Collection of contents (text, images, etc.)"
-                                        },
-                                        "contents": {
-                                            "mode": "chose",
-                                            "items": [
-                                                null
-                                            ]
-                                        },
-                                        "signature": {
-                                            "mode": "chose",
-                                            "label": "Empty"
-                                        },
-                                        "attachments": {
-                                            "mode": "chose"
-                                        },
-                                        "emailHeaders": {
-                                            "mode": "chose"
-                                        }
-                                    },
-                                    "parameters": {
-                                        "__IMTCONN__": {
-                                            "data": {
-                                                "scoped": "true",
-                                                "connection": "google-email"
-                                            },
-                                            "label": "My Gmail connection"
-                                        }
-                                    }
-                                },
-                                "parameters": [
-                                    {
-                                        "name": "__IMTCONN__",
-                                        "type": "account:google-email",
-                                        "label": "Connection",
-                                        "required": true
-                                    }
-                                ],
-                                "expect": [
-                                    {
-                                        "name": "to",
-                                        "spec": {
-                                            "name": "value",
-                                            "type": "email",
-                                            "label": "Recipient email address",
-                                            "required": true,
-                                            "validate": true
-                                        },
-                                        "type": "array",
-                                        "label": "To",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "subject",
-                                        "type": "text",
-                                        "label": "Subject"
-                                    },
-                                    {
-                                        "name": "bodyType",
-                                        "type": "select",
-                                        "label": "Body type",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "rawHtml",
-                                                "collection"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "attachments",
-                                        "spec": {
-                                            "name": "value",
-                                            "spec": [
-                                                {
-                                                    "name": "filename",
-                                                    "type": "filename",
-                                                    "label": "File name",
-                                                    "required": true,
-                                                    "semantic": "file:name"
-                                                },
-                                                {
-                                                    "name": "data",
-                                                    "type": "buffer",
-                                                    "label": "Data",
-                                                    "required": true,
-                                                    "semantic": "file:data"
-                                                }
-                                            ],
-                                            "type": "collection",
-                                            "label": "Attachment"
-                                        },
-                                        "type": "array",
-                                        "label": "Attachments"
-                                    },
-                                    {
-                                        "name": "from",
-                                        "type": "select",
-                                        "label": "From"
-                                    },
-                                    {
-                                        "name": "cc",
-                                        "spec": {
-                                            "name": "value",
-                                            "type": "email",
-                                            "label": "Recipient email address"
-                                        },
-                                        "type": "array",
-                                        "label": "CC recipients"
-                                    },
-                                    {
-                                        "name": "bcc",
-                                        "spec": {
-                                            "name": "value",
-                                            "type": "email",
-                                            "label": "Recipient email address"
-                                        },
-                                        "type": "array",
-                                        "label": "BCC recipients"
-                                    },
-                                    {
-                                        "name": "emailHeaders",
-                                        "spec": {
-                                            "name": "value",
-                                            "spec": [
-                                                {
-                                                    "name": "key",
-                                                    "type": "text",
-                                                    "label": "Key",
-                                                    "required": true
-                                                },
-                                                {
-                                                    "name": "value",
-                                                    "type": "text",
-                                                    "label": "Value"
-                                                }
-                                            ],
-                                            "type": "collection",
-                                            "label": "Email header"
-                                        },
-                                        "type": "array",
-                                        "label": "Additional email headers"
-                                    },
-                                    {
-                                        "name": "contents",
-                                        "spec": {
-                                            "name": "value",
-                                            "spec": [
-                                                {
-                                                    "name": "text",
-                                                    "type": "text",
-                                                    "label": "Text"
-                                                },
-                                                {
-                                                    "name": "image",
-                                                    "spec": [
-                                                        {
-                                                            "name": "filename",
-                                                            "type": "filename",
-                                                            "label": "File name",
-                                                            "semantic": "file:name"
-                                                        },
-                                                        {
-                                                            "name": "data",
-                                                            "type": "buffer",
-                                                            "label": "Data",
-                                                            "semantic": "file:data"
-                                                        },
-                                                        {
-                                                            "name": "width",
-                                                            "type": "uinteger",
-                                                            "label": "Width"
-                                                        },
-                                                        {
-                                                            "name": "height",
-                                                            "type": "uinteger",
-                                                            "label": "Height"
-                                                        }
-                                                    ],
-                                                    "type": "collection",
-                                                    "label": "Image"
-                                                }
-                                            ],
-                                            "type": "collection",
-                                            "label": "Content"
-                                        },
-                                        "type": "array",
-                                        "label": "Body contents"
-                                    },
-                                    {
-                                        "name": "signature",
-                                        "type": "select",
-                                        "label": "Signature content"
-                                    }
-                                ]
-                            },
-                            "filter": {
-                                "name": "需要緊急通報",
-                                "conditions": [
-                                    [
-                                        {
-                                            "a": "{{3.need_notify}}",
-                                            "b": "{{true}}",
-                                            "o": "boolean:equal"
-                                        }
-                                    ]
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "flow": [
-                        {
-                            "id": 7,
-                            "module": "google-docs:createADocument",
-                            "version": 1,
-                            "parameters": {},
-                            "mapper": {
-                                "name": "【信件歸檔】{{1.subject}}",
-                                "footer": false,
-                                "header": false,
-                                "content": "{{3.doc_content}}",
-                                "folderId": "/",
-                                "destination": "drive"
-                            },
-                            "metadata": {
-                                "designer": {
-                                    "x": 1200,
-                                    "y": 300
-                                },
-                                "restore": {
-                                    "expect": {
-                                        "folderId": {
-                                            "mode": "chose",
-                                            "path": [
-                                                "/"
-                                            ]
-                                        },
-                                        "destination": {
-                                            "label": "My Drive"
-                                        }
-                                    },
-                                    "parameters": {
-                                        "__IMTCONN__": {
-                                            "data": {
-                                                "scoped": "true",
-                                                "connection": "google"
-                                            },
-                                            "label": "My Google connection"
-                                        }
-                                    }
-                                },
-                                "parameters": [
-                                    {
-                                        "name": "__IMTCONN__",
-                                        "type": "account:google",
-                                        "label": "Connection",
-                                        "required": true
-                                    }
-                                ],
-                                "expect": [
-                                    {
-                                        "name": "name",
-                                        "type": "text",
-                                        "label": "Name",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "content",
-                                        "type": "text",
-                                        "label": "Content",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "destination",
-                                        "type": "select",
-                                        "label": "Choose a Drive",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "drive",
-                                                "share",
-                                                "team"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "header",
-                                        "type": "boolean",
-                                        "label": "Insert a Header",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "footer",
-                                        "type": "boolean",
-                                        "label": "Insert a Footer",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "folderId",
-                                        "type": "folder",
-                                        "label": "New Document's Location",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "name",
-                                        "type": "text",
-                                        "label": "Name",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "content",
-                                        "type": "text",
-                                        "label": "Content",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "destination",
-                                        "type": "select",
-                                        "label": "Choose a Drive",
-                                        "required": true,
-                                        "validate": {
-                                            "enum": [
-                                                "drive",
-                                                "share",
-                                                "team"
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "name": "header",
-                                        "type": "boolean",
-                                        "label": "Insert a Header",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "footer",
-                                        "type": "boolean",
-                                        "label": "Insert a Footer",
-                                        "required": true
-                                    },
-                                    {
-                                        "name": "folderId",
-                                        "type": "folder",
-                                        "label": "New Document's Location",
-                                        "required": true
-                                    }
-                                ]
-                            },
-                            "filter": {
-                                "name": "需要正式歸檔",
-                                "conditions": [
-                                    [
-                                        {
-                                            "a": "{{3.need_doc}}",
-                                            "b": "{{true}}",
-                                            "o": "boolean:equal"
-                                        }
-                                    ]
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-            "parameters": null
-        }
-    ],
-    "metadata": {
-        "instant": false,
-        "version": 1,
-        "scenario": {
-            "roundtrips": 1,
-            "maxErrors": 3,
-            "autoCommit": true,
-            "autoCommitTriggerLast": true,
-            "sequential": false,
-            "slots": null,
-            "confidential": false,
-            "dataloss": false,
-            "dlq": false,
-            "freshVariables": false
-        },
+        "limit": "1",
+        "folder": "INBOX",
+        "format": "full",
+        "subject": "【",
+        "criteria": "all",
+        "filterType": "simpleSearch",
+        "hasAttachment": false,
+        "includeHtmlBody": false
+      },
+      "metadata": {
         "designer": {
-            "orphans": []
+          "x": 0,
+          "y": 0
         },
-        "zone": "us1.make.com",
-        "notes": []
+        "restore": {
+          "expect": {
+            "size": {
+              "nested": {
+                "unit": {
+                  "mode": "chose",
+                  "label": "MB (megabytes)"
+                },
+                "criteria": {
+                  "mode": "chose",
+                  "label": "Greater than"
+                }
+              }
+            },
+            "folder": {
+              "mode": "chose",
+              "label": "Inbox"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "Full content"
+            },
+            "criteria": {
+              "mode": "chose",
+              "label": "All messages"
+            },
+            "labelIds": {
+              "mode": "chose"
+            },
+            "filterType": {
+              "mode": "chose",
+              "label": "Simple filter"
+            },
+            "hasAttachment": {
+              "mode": "chose"
+            },
+            "includeHtmlBody": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google-email"
+              },
+              "label": "My Gmail connection"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-email",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "filterType",
+            "type": "select",
+            "label": "Filter type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "simpleSearch",
+                "gmailSearch"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "type": "select",
+            "label": "Content format",
+            "validate": {
+              "enum": [
+                "full",
+                "raw",
+                "metadata",
+                "minimal"
+              ]
+            }
+          },
+          {
+            "name": "folder",
+            "type": "select",
+            "label": "Folder",
+            "required": true
+          },
+          {
+            "name": "labelIds",
+            "type": "select",
+            "label": "Label"
+          },
+          {
+            "name": "criteria",
+            "type": "select",
+            "label": "Criteria",
+            "required": true,
+            "validate": {
+              "enum": [
+                "all",
+                "is:read",
+                "is:unread"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit",
+            "required": true,
+            "validate": {
+              "max": 500
+            }
+          },
+          {
+            "name": "from",
+            "type": "email",
+            "label": "Sender email address"
+          },
+          {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject"
+          },
+          {
+            "name": "includeWords",
+            "type": "text",
+            "label": "Has the words"
+          },
+          {
+            "name": "excludeWords",
+            "type": "text",
+            "label": "Doesn't have"
+          },
+          {
+            "name": "size",
+            "spec": [
+              {
+                "name": "criteria",
+                "type": "select",
+                "label": "Criteria",
+                "validate": {
+                  "enum": [
+                    "larger",
+                    "smaller"
+                  ]
+                }
+              },
+              {
+                "name": "amount",
+                "type": "integer",
+                "label": "Size",
+                "validate": {
+                  "min": 0
+                }
+              },
+              {
+                "name": "unit",
+                "type": "select",
+                "label": "Size unit",
+                "validate": {
+                  "enum": [
+                    "M",
+                    "K",
+                    "bytes"
+                  ]
+                }
+              }
+            ],
+            "type": "collection",
+            "label": "Email size"
+          },
+          {
+            "name": "date",
+            "spec": [
+              {
+                "name": "from",
+                "time": false,
+                "type": "date",
+                "label": "From"
+              },
+              {
+                "name": "to",
+                "time": false,
+                "type": "date",
+                "label": "To"
+              }
+            ],
+            "type": "collection",
+            "label": "Date"
+          },
+          {
+            "name": "hasAttachment",
+            "type": "boolean",
+            "label": "Only emails with attachments/media",
+            "required": true
+          },
+          {
+            "name": "includeHtmlBody",
+            "type": "boolean",
+            "label": "Include HTML body",
+            "required": true
+          }
+        ],
+        "interface": [
+          {
+            "name": "__IMTLENGTH__",
+            "type": "uinteger",
+            "label": "Total number of bundles"
+          },
+          {
+            "name": "__IMTINDEX__",
+            "type": "uinteger",
+            "label": "Bundle order position"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "label": "Message ID"
+          },
+          {
+            "name": "threadId",
+            "type": "text",
+            "label": "Thread ID"
+          },
+          {
+            "name": "internalDate",
+            "type": "date",
+            "label": "Date"
+          },
+          {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject",
+            "condition": true
+          },
+          {
+            "name": "fromName",
+            "type": "text",
+            "label": "From (name)",
+            "condition": true
+          },
+          {
+            "name": "fromEmail",
+            "type": "text",
+            "label": "From (email)",
+            "condition": true
+          },
+          {
+            "name": "to",
+            "spec": {
+              "spec": [
+                {
+                  "name": "name",
+                  "type": "text",
+                  "label": "Name"
+                },
+                {
+                  "name": "email",
+                  "type": "text",
+                  "label": "Email"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "To",
+            "condition": true
+          },
+          {
+            "name": "cc",
+            "spec": [
+              {
+                "name": "email",
+                "type": "email",
+                "label": "Email"
+              },
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+              }
+            ],
+            "type": "array",
+            "label": "CC",
+            "condition": true
+          },
+          {
+            "name": "bcc",
+            "spec": [
+              {
+                "name": "email",
+                "type": "email",
+                "label": "Email"
+              },
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+              }
+            ],
+            "type": "array",
+            "label": "BCC",
+            "condition": true
+          },
+          {
+            "name": "snippet",
+            "type": "text",
+            "label": "Snippet"
+          },
+          {
+            "name": "fullTextBody",
+            "type": "text",
+            "label": "Full text body",
+            "condition": true
+          },
+          {
+            "name": "htmlBody",
+            "type": "text",
+            "label": "HTML body",
+            "condition": true
+          },
+          {
+            "name": "hasAttachment",
+            "type": "boolean",
+            "label": "Has attachment",
+            "condition": true
+          },
+          {
+            "name": "hasMedia",
+            "type": "boolean",
+            "label": "Has media",
+            "condition": true
+          },
+          {
+            "name": "sysFolders",
+            "spec": [
+              {
+                "name": "id",
+                "type": "text",
+                "label": "System folder ID"
+              },
+              {
+                "name": "name",
+                "type": "text",
+                "label": "System folder name"
+              }
+            ],
+            "type": "array",
+            "label": "System folders"
+          },
+          {
+            "name": "categoryFolders",
+            "spec": [
+              {
+                "name": "id",
+                "type": "text",
+                "label": "Category folder ID"
+              },
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Category folder name"
+              }
+            ],
+            "type": "array",
+            "label": "Category folders"
+          },
+          {
+            "name": "userLabelFolders",
+            "spec": [
+              {
+                "name": "id",
+                "type": "text",
+                "label": "User label folder ID"
+              },
+              {
+                "name": "name",
+                "type": "text",
+                "label": "User label folder name"
+              }
+            ],
+            "type": "array",
+            "label": "User label folders"
+          },
+          {
+            "name": "labelIds",
+            "spec": {
+              "type": "text"
+            },
+            "type": "array",
+            "label": "Message folder IDs"
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "Delivered-To",
+                "type": "text",
+                "label": "Delivered-To"
+              },
+              {
+                "name": "Received",
+                "type": "text",
+                "label": "Received"
+              },
+              {
+                "name": "Date",
+                "type": "text",
+                "label": "Date (header)"
+              },
+              {
+                "name": "X-Original-Sender",
+                "type": "text"
+              },
+              {
+                "name": "Reply-To",
+                "type": "text"
+              },
+              {
+                "name": "Subject",
+                "type": "text",
+                "label": "Subject"
+              },
+              {
+                "name": "From",
+                "type": "text",
+                "label": "From"
+              },
+              {
+                "name": "To",
+                "type": "text",
+                "label": "To"
+              },
+              {
+                "name": "Message-ID",
+                "type": "text",
+                "label": "Message-ID"
+              },
+              {
+                "name": "In-Reply-To",
+                "type": "text",
+                "label": "In-Reply-To"
+              }
+            ],
+            "type": "collection",
+            "label": "Headers",
+            "condition": true
+          },
+          {
+            "name": "sizeEstimate",
+            "type": "number",
+            "label": "Size estimate"
+          },
+          {
+            "name": "historyId",
+            "type": "text",
+            "label": "History ID"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "gemini-ai:createACompletionGeminiPro",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "model": "gemini-3.5-flash-lite",
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "請分析以下信件並輸出純 JSON：\n寄件人：{{1.fromName}} <{{1.fromEmail}}>\n主旨：{{1.subject}}\n內文：\n{{1.fullTextBody}}",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0.1,
+          "imageConfig": {},
+          "thinkingConfig": {},
+          "responseMimeType": "application/json"
+        },
+        "system_instruction": {
+          "parts": [
+            {
+              "text": "你是一位嚴謹的行政信件分類與摘要助理。你會收到一封電子郵件的寄件人、主旨與內文，請根據內容完成判斷，並「只輸出一個合法的純 JSON 物件」。\n\n【判斷標準】\n1. need_notify（布林值 true/false）：\n   - 僅當信件屬於「今日或 24 小時內需處理的緊急事項、臨時會議改期、重要客戶或主管急件」時填 true。\n   - 一般會議紀錄、日常資訊公告、廣告促銷信一律填 false。\n2. need_doc（布林值 true/false）：\n   - 當信件包含「正式決議、會議紀錄、時程異動、辦法公告或後續需追蹤的公務資訊」時填 true。\n   - 廣告促銷信、無實質內容的系統通知或單純寒暄信填 false。\n3. category（字串，只能從以下 4 個詞選 1 個）：\n   - \"緊急處理\"、\"需回覆\"、\"資訊歸檔\"、\"忽略\"\n4. priority（字串，只能從以下 3 個詞選 1 個）：\n   - \"高\"、\"中\"、\"低\"\n5. summary（字串）：\n   - 用繁體中文寫出 50 字以內的重點摘要。\n6. next_action（字串）：\n   - 用繁體中文寫出具體建議的下一步行動；若為廣告或不需處理的信件，填 \"無須處理\"。\n7. notify_body（字串）：\n   - 當 need_notify 為 true 時，寫一段 80 字內、可直接寄出的簡短緊急通報內文。\n   - 當 need_notify 為 false 時，必須填寫空字串 \"\"，不可省略此欄位。\n8. doc_content（字串）：\n   - 當 need_doc 為 true 時，整理成條列式正式存檔內容（包含事件、重點與關鍵時間/待辦），換行請用 \\n。\n   - 當 need_doc 為 false 時，必須填寫空字串 \"\"，不可省略此欄位。\n\n【嚴格輸出格式規範】\n- 只能輸出純 JSON，第一個字元必須是 {，最後一個字元必須是 }。\n- 禁止在前後加上 ```json、``` 或任何解釋、問候文字。\n- 必須完整包含以上 8 個欄位，欄位英文名稱不可更改、不可增減。\n- need_notify 與 need_doc 必須是布林值 true 或 false，絕不可加上雙引號。"
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "model": {
+              "mode": "chose",
+              "label": "Gemini 3.5 Flash Lite"
+            },
+            "contents": {
+              "mode": "chose",
+              "items": [
+                {
+                  "role": {
+                    "mode": "chose",
+                    "label": "User"
+                  },
+                  "parts": {
+                    "mode": "chose",
+                    "items": [
+                      {
+                        "type": {
+                          "mode": "chose",
+                          "label": "Text"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "url_context": {
+              "mode": "chose"
+            },
+            "code_execution": {
+              "mode": "chose"
+            },
+            "safetySettings": {
+              "mode": "chose"
+            },
+            "generationConfig": {
+              "nested": {
+                "imageConfig": {
+                  "nested": {
+                    "imageSize": {
+                      "mode": "chose",
+                      "label": "Empty"
+                    }
+                  }
+                },
+                "stopSequences": {
+                  "mode": "chose"
+                },
+                "thinkingConfig": {
+                  "nested": {
+                    "thinking_level": {
+                      "mode": "chose",
+                      "label": "Empty"
+                    },
+                    "include_thoughts": {
+                      "mode": "chose"
+                    }
+                  }
+                },
+                "mediaResolution": {
+                  "mode": "chose",
+                  "label": "Empty"
+                },
+                "responseMimeType": {
+                  "mode": "chose",
+                  "label": "JSON"
+                },
+                "responseModalities": {
+                  "mode": "chose"
+                }
+              }
+            },
+            "system_instruction": {
+              "nested": {
+                "parts": {
+                  "mode": "chose",
+                  "items": [
+                    null
+                  ]
+                }
+              }
+            },
+            "google_maps_context": {
+              "mode": "chose"
+            },
+            "google_search_context": {
+              "mode": "chose"
+            },
+            "file_search_store_context": {
+              "mode": "chose"
+            },
+            "function_declarations_context": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "gemini-ai-q9zyjp"
+              },
+              "label": "My Gemini AI connection"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:gemini-ai-q9zyjp",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "model",
+            "type": "select",
+            "label": "AI Model",
+            "required": true
+          },
+          {
+            "name": "contents",
+            "spec": [
+              {
+                "name": "role",
+                "type": "select",
+                "label": "Role",
+                "options": [
+                  {
+                    "label": "User",
+                    "value": "user"
+                  },
+                  {
+                    "label": "Model",
+                    "value": "model"
+                  }
+                ]
+              },
+              {
+                "name": "parts",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "select",
+                    "label": "Message Type",
+                    "options": [
+                      {
+                        "label": "Text",
+                        "value": "text",
+                        "nested": [
+                          {
+                            "name": "text",
+                            "type": "text",
+                            "label": "Text",
+                            "required": false
+                          }
+                        ]
+                      },
+                      {
+                        "label": "File",
+                        "value": "file",
+                        "nested": [
+                          {
+                            "name": "file_data",
+                            "spec": [
+                              {
+                                "name": "mime_type",
+                                "type": "text",
+                                "label": "Mime Type",
+                                "required": false
+                              },
+                              {
+                                "help": "You can use public or signed URLs as input by using the URLs.",
+                                "name": "file_uri",
+                                "type": "text",
+                                "label": "File URI",
+                                "required": false
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "File Data",
+                            "required": false
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Function Call",
+                        "value": "functionCall",
+                        "nested": [
+                          {
+                            "name": "functionCall",
+                            "spec": [
+                              {
+                                "help": "The name of the function to call.",
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true,
+                                "validate": {
+                                  "max": 64
+                                }
+                              },
+                              {
+                                "help": "The function parameters and values in JSON object format.",
+                                "name": "args",
+                                "type": "json",
+                                "label": "Arguments"
+                              },
+                              {
+                                "help": "The unique ID of the function call.",
+                                "name": "id",
+                                "type": "text",
+                                "label": "Function Call ID"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Function Call"
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Function Response",
+                        "value": "functionResponse",
+                        "nested": [
+                          {
+                            "name": "functionResponse",
+                            "spec": [
+                              {
+                                "help": "The name of the function to call.",
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true,
+                                "validate": {
+                                  "max": 64
+                                }
+                              },
+                              {
+                                "help": "The function response in JSON object format.",
+                                "name": "response",
+                                "type": "json",
+                                "label": "Response",
+                                "required": true
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Function Response"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "thoughtSignature",
+                    "type": "text",
+                    "label": "Thought Signature"
+                  }
+                ],
+                "type": "array",
+                "label": "Parts"
+              }
+            ],
+            "type": "array",
+            "label": "Messages",
+            "required": true
+          },
+          {
+            "name": "system_instruction",
+            "spec": [
+              {
+                "name": "parts",
+                "spec": {
+                  "name": "value",
+                  "spec": [
+                    {
+                      "name": "text",
+                      "type": "text",
+                      "label": "Value"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Prompt"
+                },
+                "type": "array",
+                "label": "Prompts"
+              }
+            ],
+            "type": "collection",
+            "label": "System Instructions"
+          },
+          {
+            "name": "safetySettings",
+            "spec": [
+              {
+                "name": "category",
+                "type": "select",
+                "label": "Category",
+                "options": [
+                  {
+                    "label": "Harassment content",
+                    "value": "HARM_CATEGORY_HARASSMENT"
+                  },
+                  {
+                    "label": "Hate speech and content",
+                    "value": "HARM_CATEGORY_HATE_SPEECH"
+                  },
+                  {
+                    "label": "Sexually explicit content.",
+                    "value": "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+                  },
+                  {
+                    "label": "Dangerous content:",
+                    "value": "HARM_CATEGORY_DANGEROUS_CONTENT"
+                  }
+                ]
+              },
+              {
+                "name": "threshold",
+                "type": "select",
+                "label": "Threshold",
+                "options": [
+                  {
+                    "label": "Block low and above.",
+                    "value": "BLOCK_LOW_AND_ABOVE"
+                  },
+                  {
+                    "label": "Block medium and above.",
+                    "value": "BLOCK_MEDIUM_AND_ABOVE"
+                  },
+                  {
+                    "label": "Block only high.",
+                    "value": "BLOCK_ONLY_HIGH"
+                  },
+                  {
+                    "label": "Block none.",
+                    "value": "BLOCK_NONE"
+                  }
+                ]
+              }
+            ],
+            "type": "array",
+            "label": "Safety Settings"
+          },
+          {
+            "name": "generationConfig",
+            "spec": [
+              {
+                "name": "stopSequences",
+                "spec": {
+                  "name": "value",
+                  "type": "text",
+                  "label": "Stop Sequence"
+                },
+                "type": "array",
+                "label": "Stop Sequences"
+              },
+              {
+                "name": "responseModalities",
+                "type": "select",
+                "label": "Response Modalities",
+                "multiple": true,
+                "validate": {
+                  "enum": [
+                    "text",
+                    "image"
+                  ]
+                }
+              },
+              {
+                "name": "maxOutputTokens",
+                "type": "number",
+                "label": "Max Output Tokens"
+              },
+              {
+                "name": "temperature",
+                "type": "number",
+                "label": "Temperature",
+                "validate": {
+                  "max": 1,
+                  "min": 0
+                }
+              },
+              {
+                "name": "topP",
+                "type": "number",
+                "label": "Top P",
+                "validate": {
+                  "max": 1,
+                  "min": 0
+                }
+              },
+              {
+                "name": "topK",
+                "type": "number",
+                "label": "Top K"
+              },
+              {
+                "name": "thinkingConfig",
+                "spec": [
+                  {
+                    "name": "thinkingBudget",
+                    "type": "number",
+                    "label": "Thinking Budget"
+                  },
+                  {
+                    "name": "include_thoughts",
+                    "type": "boolean",
+                    "label": "Include Thoughts"
+                  },
+                  {
+                    "name": "thinking_level",
+                    "type": "select",
+                    "label": "Thinking Level",
+                    "validate": {
+                      "enum": [
+                        "low",
+                        "high"
+                      ]
+                    }
+                  }
+                ],
+                "type": "collection",
+                "label": "Thinking Config"
+              },
+              {
+                "name": "mediaResolution",
+                "type": "select",
+                "label": "Media Resolution",
+                "validate": {
+                  "enum": [
+                    "media_resolution_low",
+                    "media_resolution_medium",
+                    "media_resolution_high"
+                  ]
+                }
+              },
+              {
+                "name": "imageConfig",
+                "spec": [
+                  {
+                    "name": "imageSize",
+                    "type": "select",
+                    "label": "Image Size",
+                    "validate": {
+                      "enum": [
+                        "1K",
+                        "2K",
+                        "4K"
+                      ]
+                    }
+                  }
+                ],
+                "type": "collection",
+                "label": "Image Configuration"
+              },
+              {
+                "name": "responseMimeType",
+                "type": "select",
+                "label": "Response Format"
+              }
+            ],
+            "type": "collection",
+            "label": "Generation configurations"
+          },
+          {
+            "name": "tools",
+            "type": "any",
+            "label": "Tools"
+          },
+          {
+            "name": "tool_config",
+            "type": "any",
+            "label": "Tool Config"
+          },
+          {
+            "name": "function_declarations_context",
+            "type": "boolean",
+            "label": "Function Declarations Grounding"
+          },
+          {
+            "name": "url_context",
+            "type": "boolean",
+            "label": "URL Context"
+          },
+          {
+            "name": "google_search_context",
+            "type": "boolean",
+            "label": "Google Search Grounding"
+          },
+          {
+            "name": "code_execution",
+            "type": "boolean",
+            "label": "Code Execution"
+          },
+          {
+            "name": "google_maps_context",
+            "type": "boolean",
+            "label": "Google Maps Grounding"
+          },
+          {
+            "name": "file_search_store_context",
+            "type": "boolean",
+            "label": "File Search Store Context"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {
+        "type": ""
+      },
+      "mapper": {
+        "json": "{{2.candidates[].content.parts[].text}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {
+          "parameters": {
+            "type": {
+              "label": "Choose a data structure"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "type": "udt",
+            "label": "Data structure"
+          }
+        ],
+        "expect": [
+          {
+            "name": "json",
+            "type": "text",
+            "label": "JSON string",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {},
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "values": {
+                  "0": "{{now}}",
+                  "1": "{{1.fromName}} <{{1.fromEmail}}>",
+                  "2": "{{1.subject}}",
+                  "3": "{{3.category}}",
+                  "4": "{{3.priority}}",
+                  "5": "{{3.summary}}",
+                  "6": "{{3.next_action}}",
+                  "7": "{{3.need_notify}}",
+                  "8": "{{3.need_doc}}",
+                  "9": "https://mail.google.com/mail/u/0/#all/{{1.id}}",
+                  "10": ""
+                },
+                "sheetId": "信件紀錄",
+                "spreadsheetId": "",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "useColumnHeaders": false,
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": -300
+                },
+                "restore": {
+                  "expect": {
+                    "from": {
+                      "label": "My Drive"
+                    },
+                    "mode": {
+                      "label": "Search by path"
+                    },
+                    "sheetId": {
+                      "label": "信件紀錄"
+                    },
+                    "spreadsheetId": {
+                      "path": [
+                        "01_行政信件追蹤總表"
+                      ]
+                    },
+                    "includesHeaders": {
+                      "label": "Yes"
+                    },
+                    "insertDataOption": {
+                      "mode": "chose",
+                      "label": "Insert rows"
+                    },
+                    "useColumnHeaders": {
+                      "label": "No",
+                      "nested": [
+                        {
+                          "name": "values",
+                          "spec": [
+                            {
+                              "name": "0",
+                              "type": "text",
+                              "label": "處理時間 (A)"
+                            },
+                            {
+                              "name": "1",
+                              "type": "text",
+                              "label": "寄件人 (B)"
+                            },
+                            {
+                              "name": "2",
+                              "type": "text",
+                              "label": "信件主旨 (C)"
+                            },
+                            {
+                              "name": "3",
+                              "type": "text",
+                              "label": "分類 (D)"
+                            },
+                            {
+                              "name": "4",
+                              "type": "text",
+                              "label": "優先度 (E)"
+                            },
+                            {
+                              "name": "5",
+                              "type": "text",
+                              "label": "摘要 (F)"
+                            },
+                            {
+                              "name": "6",
+                              "type": "text",
+                              "label": "建議下一步 (G)"
+                            },
+                            {
+                              "name": "7",
+                              "type": "text",
+                              "label": "需通報(AI判) (H)"
+                            },
+                            {
+                              "name": "8",
+                              "type": "text",
+                              "label": "需歸檔(AI判) (I)"
+                            },
+                            {
+                              "name": "9",
+                              "type": "text",
+                              "label": "原信直達連結 (J)"
+                            },
+                            {
+                              "name": "10",
+                              "type": "text",
+                              "label": "人工覆核備註 (K)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "valueInputOption": {
+                      "mode": "chose",
+                      "label": "User entered"
+                    },
+                    "insertUnformatted": {
+                      "mode": "chose"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "google"
+                      },
+                      "label": "My Google connection"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:google",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "mode",
+                    "type": "select",
+                    "label": "Search Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "select",
+                        "fromAll",
+                        "map"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "insertUnformatted",
+                    "type": "boolean",
+                    "label": "Unformatted",
+                    "required": true
+                  },
+                  {
+                    "name": "valueInputOption",
+                    "type": "select",
+                    "label": "Value input option",
+                    "validate": {
+                      "enum": [
+                        "USER_ENTERED",
+                        "RAW"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "insertDataOption",
+                    "type": "select",
+                    "label": "Insert data option",
+                    "validate": {
+                      "enum": [
+                        "INSERT_ROWS",
+                        "OVERWRITE"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "from",
+                    "type": "select",
+                    "label": "Drive",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "drive",
+                        "share",
+                        "team"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "spreadsheetId",
+                    "type": "file",
+                    "label": "Spreadsheet Name",
+                    "required": true
+                  },
+                  {
+                    "name": "sheetId",
+                    "type": "select",
+                    "label": "Sheet Name",
+                    "required": true
+                  },
+                  {
+                    "name": "includesHeaders",
+                    "type": "select",
+                    "label": "Table contains headers",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "name": "useColumnHeaders",
+                    "type": "select",
+                    "label": "Use column headers as IDs of the columns",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "name": "values",
+                    "spec": [
+                      {
+                        "name": "0",
+                        "type": "text",
+                        "label": "處理時間 (A)"
+                      },
+                      {
+                        "name": "1",
+                        "type": "text",
+                        "label": "寄件人 (B)"
+                      },
+                      {
+                        "name": "2",
+                        "type": "text",
+                        "label": "信件主旨 (C)"
+                      },
+                      {
+                        "name": "3",
+                        "type": "text",
+                        "label": "分類 (D)"
+                      },
+                      {
+                        "name": "4",
+                        "type": "text",
+                        "label": "優先度 (E)"
+                      },
+                      {
+                        "name": "5",
+                        "type": "text",
+                        "label": "摘要 (F)"
+                      },
+                      {
+                        "name": "6",
+                        "type": "text",
+                        "label": "建議下一步 (G)"
+                      },
+                      {
+                        "name": "7",
+                        "type": "text",
+                        "label": "需通報(AI判) (H)"
+                      },
+                      {
+                        "name": "8",
+                        "type": "text",
+                        "label": "需歸檔(AI判) (I)"
+                      },
+                      {
+                        "name": "9",
+                        "type": "text",
+                        "label": "原信直達連結 (J)"
+                      },
+                      {
+                        "name": "10",
+                        "type": "text",
+                        "label": "人工覆核備註 (K)"
+                      },
+                      {
+                        "name": "11",
+                        "type": "text",
+                        "label": "(L)"
+                      },
+                      {
+                        "name": "12",
+                        "type": "text",
+                        "label": "(M)"
+                      },
+                      {
+                        "name": "13",
+                        "type": "text",
+                        "label": "(N)"
+                      },
+                      {
+                        "name": "14",
+                        "type": "text",
+                        "label": "(O)"
+                      },
+                      {
+                        "name": "15",
+                        "type": "text",
+                        "label": "(P)"
+                      },
+                      {
+                        "name": "16",
+                        "type": "text",
+                        "label": "(Q)"
+                      },
+                      {
+                        "name": "17",
+                        "type": "text",
+                        "label": "(R)"
+                      },
+                      {
+                        "name": "18",
+                        "type": "text",
+                        "label": "(S)"
+                      },
+                      {
+                        "name": "19",
+                        "type": "text",
+                        "label": "(T)"
+                      },
+                      {
+                        "name": "20",
+                        "type": "text",
+                        "label": "(U)"
+                      },
+                      {
+                        "name": "21",
+                        "type": "text",
+                        "label": "(V)"
+                      },
+                      {
+                        "name": "22",
+                        "type": "text",
+                        "label": "(W)"
+                      },
+                      {
+                        "name": "23",
+                        "type": "text",
+                        "label": "(X)"
+                      },
+                      {
+                        "name": "24",
+                        "type": "text",
+                        "label": "(Y)"
+                      },
+                      {
+                        "name": "25",
+                        "type": "text",
+                        "label": "(Z)"
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Values in columns",
+                    "metadata": [
+                      [
+                        [
+                          "處理時間",
+                          "寄件人",
+                          "信件主旨",
+                          "分類",
+                          "優先度",
+                          "摘要",
+                          "建議下一步",
+                          "需通報(AI判)",
+                          "需歸檔(AI判)",
+                          "原信直達連結",
+                          "人工覆核備註"
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {},
+              "mapper": {
+                "to": [
+                  "your-email@gmail.com"
+                ],
+                "subject": "【緊急通報】{{1.subject}}",
+                "bodyType": "collection",
+                "contents": [
+                  {
+                    "text": "{{3.notify_body}}\n\n原信直達連結：https://mail.google.com/mail/u/0/#all/{{1.id}}",
+                    "image": {}
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {
+                    "cc": {
+                      "mode": "chose"
+                    },
+                    "to": {
+                      "mode": "chose",
+                      "items": [
+                        null
+                      ]
+                    },
+                    "bcc": {
+                      "mode": "chose"
+                    },
+                    "from": {
+                      "mode": "chose",
+                      "label": "Empty"
+                    },
+                    "bodyType": {
+                      "label": "Collection of contents (text, images, etc.)"
+                    },
+                    "contents": {
+                      "mode": "chose",
+                      "items": [
+                        null
+                      ]
+                    },
+                    "signature": {
+                      "mode": "chose",
+                      "label": "Empty"
+                    },
+                    "attachments": {
+                      "mode": "chose"
+                    },
+                    "emailHeaders": {
+                      "mode": "chose"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "google-email"
+                      },
+                      "label": "My Gmail connection"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:google-email",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "to",
+                    "spec": {
+                      "name": "value",
+                      "type": "email",
+                      "label": "Recipient email address",
+                      "required": true,
+                      "validate": true
+                    },
+                    "type": "array",
+                    "label": "To",
+                    "required": true
+                  },
+                  {
+                    "name": "subject",
+                    "type": "text",
+                    "label": "Subject"
+                  },
+                  {
+                    "name": "bodyType",
+                    "type": "select",
+                    "label": "Body type",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "rawHtml",
+                        "collection"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "attachments",
+                    "spec": {
+                      "name": "value",
+                      "spec": [
+                        {
+                          "name": "filename",
+                          "type": "filename",
+                          "label": "File name",
+                          "required": true,
+                          "semantic": "file:name"
+                        },
+                        {
+                          "name": "data",
+                          "type": "buffer",
+                          "label": "Data",
+                          "required": true,
+                          "semantic": "file:data"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Attachment"
+                    },
+                    "type": "array",
+                    "label": "Attachments"
+                  },
+                  {
+                    "name": "from",
+                    "type": "select",
+                    "label": "From"
+                  },
+                  {
+                    "name": "cc",
+                    "spec": {
+                      "name": "value",
+                      "type": "email",
+                      "label": "Recipient email address"
+                    },
+                    "type": "array",
+                    "label": "CC recipients"
+                  },
+                  {
+                    "name": "bcc",
+                    "spec": {
+                      "name": "value",
+                      "type": "email",
+                      "label": "Recipient email address"
+                    },
+                    "type": "array",
+                    "label": "BCC recipients"
+                  },
+                  {
+                    "name": "emailHeaders",
+                    "spec": {
+                      "name": "value",
+                      "spec": [
+                        {
+                          "name": "key",
+                          "type": "text",
+                          "label": "Key",
+                          "required": true
+                        },
+                        {
+                          "name": "value",
+                          "type": "text",
+                          "label": "Value"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Email header"
+                    },
+                    "type": "array",
+                    "label": "Additional email headers"
+                  },
+                  {
+                    "name": "contents",
+                    "spec": {
+                      "name": "value",
+                      "spec": [
+                        {
+                          "name": "text",
+                          "type": "text",
+                          "label": "Text"
+                        },
+                        {
+                          "name": "image",
+                          "spec": [
+                            {
+                              "name": "filename",
+                              "type": "filename",
+                              "label": "File name",
+                              "semantic": "file:name"
+                            },
+                            {
+                              "name": "data",
+                              "type": "buffer",
+                              "label": "Data",
+                              "semantic": "file:data"
+                            },
+                            {
+                              "name": "width",
+                              "type": "uinteger",
+                              "label": "Width"
+                            },
+                            {
+                              "name": "height",
+                              "type": "uinteger",
+                              "label": "Height"
+                            }
+                          ],
+                          "type": "collection",
+                          "label": "Image"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Content"
+                    },
+                    "type": "array",
+                    "label": "Body contents"
+                  },
+                  {
+                    "name": "signature",
+                    "type": "select",
+                    "label": "Signature content"
+                  }
+                ]
+              },
+              "filter": {
+                "name": "需要緊急通報",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.need_notify}}",
+                      "b": "{{true}}",
+                      "o": "boolean:equal"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 7,
+              "module": "google-docs:createADocument",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "name": "【信件歸檔】{{1.subject}}",
+                "footer": false,
+                "header": false,
+                "content": "{{3.doc_content}}",
+                "folderId": "/",
+                "destination": "drive"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 300
+                },
+                "restore": {
+                  "expect": {
+                    "folderId": {
+                      "mode": "chose",
+                      "path": [
+                        "/"
+                      ]
+                    },
+                    "destination": {
+                      "label": "My Drive"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "google"
+                      },
+                      "label": "My Google connection"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:google",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Name",
+                    "required": true
+                  },
+                  {
+                    "name": "content",
+                    "type": "text",
+                    "label": "Content",
+                    "required": true
+                  },
+                  {
+                    "name": "destination",
+                    "type": "select",
+                    "label": "Choose a Drive",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "drive",
+                        "share",
+                        "team"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "header",
+                    "type": "boolean",
+                    "label": "Insert a Header",
+                    "required": true
+                  },
+                  {
+                    "name": "footer",
+                    "type": "boolean",
+                    "label": "Insert a Footer",
+                    "required": true
+                  },
+                  {
+                    "name": "folderId",
+                    "type": "folder",
+                    "label": "New Document's Location",
+                    "required": true
+                  }
+                ]
+              },
+              "filter": {
+                "name": "需要正式歸檔",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.need_doc}}",
+                      "b": "{{true}}",
+                      "o": "boolean:equal"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": {}
     }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "notes": []
+  }
 }

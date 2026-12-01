@@ -226,8 +226,8 @@ SLIDES = [
               <li><strong>新增模組</strong>：建立 Scenario <code>01_行政信件處理中樞</code> → 搜尋 <code>Gmail</code> → 選 <code>Search Emails</code>。</li>
               <li><strong>設定 3 個關鍵欄位</strong>：
                 <span class="inline-kv">Connection: <code>Sign in with Google</code></span>
-                <span class="inline-kv">Subject: <code>【</code>（避開 Google 安全快訊）</span>
-                <span class="inline-kv">Maximum number of results: <code>1</code></span>
+                <span class="inline-kv">Limit: <code>1</code></span>
+                <span class="inline-kv">Show advanced settings → Subject: <code>【</code></span>
               </li>
               <li><strong>按 <code>▶ Run once</code></strong> → 點擊右上角白色氣泡 <code>1</code> 檢查 <code>Bundle 1</code>。</li>
             </ol>
@@ -466,13 +466,13 @@ SLIDES = [
         </div>
         <div class="split-2">
           <div class="panel-card">
-            <div class="step-badge violet">#2 Google Gemini AI: Create a Completion</div>
+            <div class="step-badge violet">#2 Google Gemini AI: Generate a response</div>
             <ul class="clean-list">
               <li><strong>API Key 連線</strong>：從 AI Studio <code>Get API key</code> 複製 <code>AIza...</code> 貼入（全課只建這一次）。</li>
-              <li><strong>AI Model</strong>：選 <code>Gemini 3.5 Flash-Lite</code>（若未出現可選 <code>3.1</code> 或 <code>2.5 Flash-Lite</code>）。</li>
+              <li><strong>AI Model</strong>：選 <code>Gemini 3.5 Flash Lite</code>（備援可選 <code>3.1 Flash Lite</code> 或 <code>Flash-Lite Latest</code>）。</li>
               <li><strong>System Instructions</strong>：貼入單元 2 測通的 8 欄位系統提示詞。</li>
-              <li><strong>User Message</strong>：用 Mapping 點進 <code>1. fromName</code>、<code>1. fromEmail</code>、<code>1. subject</code>、<code>1. fullTextBody</code>。</li>
-              <li><strong>防呆必開</strong>：<code>Temperature = 0.1</code>、<code>Response Format = JSON (application/json)</code>。</li>
+              <li><strong>User Message</strong>：用 Mapping 點進 <code>1. From (name)</code>、<code>1. From (email)</code>、<code>1. Subject</code>、<code>1. Full text body</code>。</li>
+              <li><strong>進階防呆必開</strong>：開啟 <code>Show advanced settings</code> → <code>Temperature = 0.1</code>、<code>Response Format = JSON Output</code>。</li>
             </ul>
             <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡看到一整包 <code>{...}</code> 純文字！</div>
           </div>
@@ -482,7 +482,7 @@ SLIDES = [
             <ol class="clean-list">
               <li>在 <strong>Data structure</strong> 點 <code>Add</code> → 命名 <code>行政信件AI輸出結構</code>。</li>
               <li>點 <strong>Generator</strong> → 貼入講義的 8 欄位範例 JSON → 按 <code>Save</code>。</li>
-              <li>在 <strong>JSON string</strong> 點選 <code>#2</code> 的 <code>Result</code> 彩色標籤。</li>
+              <li>在 <strong>JSON string</strong> 點選 <code>2. Candidates[]: Content.Parts[]: Text</code> 彩色標籤。</li>
             </ol>
             <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡出現 8 個獨立欄位（<code>need_notify</code> 為布林勾勾）！</div>
           </div>

@@ -137,10 +137,11 @@
 
 #### 體檢 ①：補綁連線與防干擾檢查（2 分鐘）
 1. 掃視畫布上 7 顆圓球，如果有任何一顆圓球旁出現**紅色或橘色小驚嘆號（⚠️）**（未來套用別人的母版時一定會出現），就點開那顆圓球，在最上方 **`Connection`** 下拉選單選回**你自己帳號的對應連線**，按 **`Save`**。
-2. 點開 **`#1 Gmail: Search Emails`**，確認 **`Subject`** 欄已填入 **`【`**、`Maximum number of results` 為 **`1`**，避免授權通知信或雜訊信干擾測試。
+2. 點開 **`#1 Gmail: Search Emails`**，確認 **`Limit`**（抓取上限，舊介面稱 `Maximum number of results`）為 **`1`**，開啟下方 **`Show advanced settings`** 確認 **`Subject`** 欄已填入 **`【`**。
 3. 點開 **`#2 Google Gemini AI`**，快速瞄一眼兩件事：
    - **`System Instructions`** 已經換成「內部報修派工」的新規（包含 `location_or_item`）！
-   - 展開最下方 **`Generation configurations`**，確認 **`Temperature`** 是 **`0.1`**、**`Response Format`** 仍是 **`JSON`**。確認無誤按 **`Save`**。
+   - 開啟下方 **`Show advanced settings`** 展開 **`Generation configurations`**，確認 **`Temperature`** 是 **`0.1`**、**`Response Format`** 仍是 **`JSON Output`**。確認無誤按 **`Save`**。
+4. 若匯入的是去敏藍圖，點開 **`#6 Gmail: Send an Email`** 時，請把 `To` 欄位裡預設的 **`your-email@gmail.com` 整個刪除**再改填自己的 Gmail（切勿殘留原預設項目，否則會觸發退信）。
 
 #### 體檢 ②：親身體驗「病症 4」並更新 `#3 Parse JSON` 9 欄位結構（4 分鐘）
 > **現場排雷演練 #1（感受「牽一髮動全身」！）**：
