@@ -1069,12 +1069,16 @@
 </ul>
 </li>
 </ol>
+<blockquote class="callout info">
+<p><strong>先安心：你完全不需要自己手寫 JSON！</strong>
+底下這些格式地雷（像是前後多包 <code>```json</code>、把開關 <code>true</code>/<code>false</code> 加上雙引號、最後一行多加逗號），都是 <strong>LLM（生成式 AI）很常犯的毛病</strong>。我們學這幾條規則不是要你自己敲程式碼，而是為了能當 AI 的「驗收主管」，一眼監督 LLM 吐出來的結果合不合格！</p>
+</blockquote>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align:left">寫法檢查</th>
-<th style="text-align:left">✅ 正確寫法</th>
-<th style="text-align:left">❌ 錯誤寫法（Make 會看不懂）</th>
+<th style="text-align:left">驗收檢查項目</th>
+<th style="text-align:left">✅ LLM 合格輸出</th>
+<th style="text-align:left">❌ LLM 常犯地雷（Make 會看不懂）</th>
 <th style="text-align:left">原因說明</th>
 </tr>
 </thead>
@@ -1444,7 +1448,7 @@
 </ul>
 <hr />
 <h3>步驟 5：用「肉眼 4 點檢查法」驗收 AI 吐出來的結果</h3>
-<p>不管你跑哪一封測試信，請照著下面這張表，對比 AI Studio 吐出來的回答做 4 項檢查：</p>
+<p>再次提醒：<strong>使用者不需要自己會寫 JSON，但必須懂得監督 LLM（生成式 AI）</strong>。以下 4 個常見地雷（偷包 <code>```json</code>、漏掉欄位、布林加引號、最後多逗號）都是 LLM 很常犯的毛病；不管你跑哪一封測試信，請照著下面這張表，對比 AI Studio 吐出來的回答做 4 項驗收：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
