@@ -278,6 +278,7 @@
 | 匯入後 `#5 Google Sheets` 找不到 `location_or_item` 標籤 | 還沒幫 `#3 Parse JSON` 更新成 9 欄位 Data structure | 照步驟 4「體檢 ②」進 `#3` 新建 `報修派工AI輸出結構` 並用 `Generator` 貼上 9 欄位範例 JSON 即可。 |
 | 跑完測試信後，資料跑去寫進舊的 `信件紀錄` 分頁，沒寫進 `報修紀錄` | `#5 Google Sheets` 忘記把 `Sheet Name` 從 `信件紀錄` 切換成 `報修紀錄` | 點開 `#5 Google Sheets` → `Sheet Name` 改選 **`報修紀錄`** → 在 `L 欄` 補選 `3. location_or_item` → `Save`。 |
 | 按 Run once 抓到的信不是剛寄的報修測試信 | `#1 Gmail` 忘記設 `Subject = 【`，抓到了 Google 安全通知信；或上一輪自己寄出的 `【緊急派工】` 排在最上面 | 確認 `#1` 的 `Subject` 為 `【`；並確認你要測的報修信已經出現在收件匣最上方第一封再按 Run once。 |
+| 回職場後遇到系統通知信／表單轉寄信，`#1` 的 `fullTextBody` 竟然是空的 | 該封信是「純 HTML 排版信」，沒有附帶純文字版本 | 兩個補救法：① 在 `#2` 內文處改用函數 **`ifempty(1.fullTextBody; 1.snippet)`**（純文字為空時自動改拿預覽摘要）；② 或在 `#1 Gmail` 打開 `Include HTML body` 選項改餵 HTML 內容給 AI。 |
 
 ---
 

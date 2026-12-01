@@ -24,13 +24,17 @@ Make-6hrs/
 │   ├── 04-AI協同設計.md                 # 單元 4（60 分）：母版驅動規劃、跨場景改裝清單、4 大盲點驗收
 │   ├── 05-JSON修改與除錯.md             # 單元 5（60 分）：資料層除錯、LLM 改寫藍圖匯入 3 步體檢、除錯 3 寶閉環
 │   ├── 06-流程變體與交接.md             # 單元 6（60 分）：4 顆球每日 HTML 彙報（母版 B）、上線排程防呆、職場交接包
-│   └── appendix-課前準備與附錄.md       # 附錄：課前 5 分鐘檢核、Gmail V4 直接授權速查、講師實機走查清單
-└── blueprints/
-    ├── README.md                                   # 藍圖總覽與匯入後 4 步體檢指南
-    ├── 01_行政信件處理中樞_母版.blueprint.json       # 單元 3 黃金母版 A（7 顆球單筆三路分流）
-    ├── 02_內部報修派工中樞.blueprint.json            # 單元 4～5 跨場景 AI 改裝成品（9 欄位）
-    ├── 03_每日信件彙報_母版.blueprint.json           # 單元 6 黃金母版 B1（4 顆球 HTML 日報）
-    └── 04_行政信件處理中樞_批次進階版.blueprint.json # 單元 6 進階變體 B2（9 顆球批次 Aggregator＋Iterator）
+│   └── appendix-課前準備與附錄.md       # 附錄：課前檢核、Gmail V4 直接授權、資安紅綠燈、講師實機走查與控時降落傘
+├── blueprints/
+│   ├── README.md                                   # 藍圖總覽與匯入後 4 步體檢指南
+│   ├── 01_行政信件處理中樞_母版.blueprint.json       # 單元 3 黃金母版 A（7 顆球單筆三路分流）
+│   ├── 02_內部報修派工中樞.blueprint.json            # 單元 4～5 跨場景 AI 改裝成品（9 欄位）
+│   ├── 03_每日信件彙報_母版.blueprint.json           # 單元 6 黃金母版 B1（4 顆球 HTML 日報）
+│   └── 04_行政信件處理中樞_批次進階版.blueprint.json # 單元 6 進階變體 B2（9 顆球批次 Aggregator＋Iterator）
+├── web/
+│   └── index.html                                  # 互動式學員網頁講義（含 26 個一鍵複製鈕、33 項進度檢核、4 套藍圖直載與列印樣式）
+└── scripts/
+    └── build_web.py                                # 從 Markdown 一鍵重建 web/index.html 的建置腳本
 ```
 
 ## 撰寫與協作原則

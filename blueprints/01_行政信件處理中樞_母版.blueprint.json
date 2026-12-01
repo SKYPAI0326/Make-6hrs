@@ -605,7 +605,10 @@
                         "system_instruction": {
                             "nested": {
                                 "parts": {
-                                    "mode": "chose"
+                                    "mode": "chose",
+                                    "items": [
+                                        null
+                                    ]
                                 }
                             }
                         },
