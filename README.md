@@ -32,9 +32,9 @@ Make-6hrs/
 │   ├── 03_每日信件彙報_母版.blueprint.json           # 單元 6 黃金母版 B1（4 顆球 HTML 日報）
 │   └── 04_行政信件處理中樞_批次進階版.blueprint.json # 單元 6 進階變體 B2（9 顆球批次 Aggregator＋Iterator）
 ├── web/
-│   ├── index.html                                  # 互動式學員網頁講義（含 26 個一鍵複製鈕、33 項進度檢核、4 套藍圖直載、簡報與 PDF 入口）
-│   ├── slides.html                                 # 28 頁互動式 16:9 課堂簡報（含單元跳轉、總覽網格、講師備忘錄與全螢幕模式）
-│   ├── Make-6hrs-學員講義.pdf                       # 57 頁 A4 完整列印版 PDF 講義（含滿版封面、目錄與完整正文）
+│   ├── index.html                                  # 互動式學員網頁講義（含 5 張向量 SVG 圖解、26 個一鍵複製鈕、25 項檢核、4 套藍圖直載、簡報與 PDF 入口）
+│   ├── slides.html                                 # 28 頁精準 16:9 課堂簡報（含可點擊 PDF 頁碼、單元跳轉、總覽網格、講師備忘錄與全螢幕）
+│   ├── Make-6hrs-學員講義.pdf                       # 53 頁 A4 完整列印版 PDF 講義（封面目錄含頁碼、實體頁碼＝印刷頁碼）
 │   └── blueprints/                                 # 由 build_web.py 自動同步之 4 套藍圖（供 GitHub Pages 直接下載）
 ├── scripts/
 │   ├── build_web.py                                # 從 Markdown 一鍵重建 web/index.html 並同步藍圖
