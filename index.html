@@ -648,7 +648,7 @@
       </div>
     </div>
     <div class="topbar-right">
-      <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / 33</span>
+      <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / 25</span>
       <a class="top-action" href="./slides.html">課堂簡報</a>
       <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
       <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖</button>
@@ -662,15 +662,8 @@
     <aside class="sidebar" id="sidebar" aria-label="課程章節導覽">
       <div class="sidebar-label">課程章節（6 小時）</div>
       <ul class="nav-list" id="navList">
-        <li class="nav-group" data-sec="overview">
-  <button type="button" class="nav-btn active" data-target="overview" aria-current="page">
-    <span class="nav-badge">總覽</span>
-    <span class="nav-text">課程總藍圖與藍圖下載</span>
-    <span class="nav-dur">6 小時</span>
-  </button>
-  <ul class="sub-nav"><li><a href="#overview-h2-1" class="sub-link" data-sec="overview">一、原始課程大綱（唯一主軸）</a></li><li><a href="#overview-h2-2" class="sub-link" data-sec="overview">二、課程前提與受眾設定</a></li><li><a href="#overview-h2-3" class="sub-link" data-sec="overview">三、6 小時高密度單元配置</a></li><li><a href="#overview-h2-4" class="sub-link" data-sec="overview">四、最小化核心資料契約（8 欄位規格）</a></li><li><a href="#overview-h2-5" class="sub-link" data-sec="overview">五、流程演進藍圖（先 A 後 B）</a></li></ul>
-</li><li class="nav-group" data-sec="unit-1">
-  <button type="button" class="nav-btn" data-target="unit-1" aria-current="false">
+        <li class="nav-group" data-sec="unit-1">
+  <button type="button" class="nav-btn active" data-target="unit-1" aria-current="page">
     <span class="nav-badge">單元 1</span>
     <span class="nav-text">工作流架構解析</span>
     <span class="nav-dur">45 分</span>
@@ -714,262 +707,16 @@
 </li><li class="nav-group" data-sec="appendix">
   <button type="button" class="nav-btn" data-target="appendix" aria-current="false">
     <span class="nav-badge">附錄</span>
-    <span class="nav-text">課前準備、資安與速查</span>
+    <span class="nav-text">課前準備、速查與藍圖下載</span>
     <span class="nav-dur">工具箱</span>
   </button>
-  <ul class="sub-nav"><li><a href="#appendix-h2-1" class="sub-link" data-sec="appendix">附錄一：學員課前 5 分鐘環境檢核表（上課前請先完成！）</a></li><li><a href="#appendix-h2-2" class="sub-link" data-sec="appendix">附錄二：Make 帳號連線授權速查（Gmail / Sheets / Docs / Gemini）</a></li><li><a href="#appendix-h2-3" class="sub-link" data-sec="appendix">附錄三：全課核心名詞、快捷鍵與產出資產總索引</a></li><li><a href="#appendix-h2-4" class="sub-link" data-sec="appendix">附錄四：職場資安紅綠燈（免費 AI Studio API vs. 付費 API／企業版）</a></li><li><a href="#appendix-h2-5" class="sub-link" data-sec="appendix">附錄五：講師課前實機走查核對清單（開課前 15 分鐘專用）</a></li><li><a href="#appendix-h2-6" class="sub-link" data-sec="appendix">附錄六：講師現場「彈性控時降落傘」與高頻 Q&amp;amp;A（1 頁控時備忘）</a></li></ul>
+  <ul class="sub-nav"><li><a href="#appendix-h2-1" class="sub-link" data-sec="appendix">附錄一：學員課前 5 分鐘環境檢核表（上課前請先完成！）</a></li><li><a href="#appendix-h2-2" class="sub-link" data-sec="appendix">附錄二：Make 帳號連線授權速查（Gmail / Sheets / Docs / Gemini）</a></li><li><a href="#appendix-h2-3" class="sub-link" data-sec="appendix">附錄三：全課核心名詞、快捷鍵與產出資產總索引</a></li><li><a href="#appendix-h2-4" class="sub-link" data-sec="appendix">附錄四：職場資安紅綠燈（免費 AI Studio API vs. 付費 API／企業版）</a></li><li><a href="#appendix-h2-5" class="sub-link" data-sec="appendix">附錄五：課堂常見 Q&amp;A 速查</a></li></ul>
 </li>
       </ul>
     </aside>
 
     <main id="main" class="main">
-      <article class="unit-panel active" id="panel-overview" data-sec="overview">
-  <section class="bp-section" id="blueprint-downloads" aria-labelledby="bp-heading"><div class="bp-header"><h2 id="bp-heading">課堂 4 套黃金藍圖直接下載（已去敏，匯入 Make 補綁連線即用）</h2><p class="bp-sub">課堂若需要午休救援母版或對照成品，直接點下方下載後，在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，再依 <code>blueprints/README.md</code> 完成 4 步體檢即可。</p></div><div class="bp-grid"><div class="bp-card">
-  <div class="bp-tag">母版 A · 單元 3</div>
-  <div class="bp-title">01_行政信件處理中樞_母版</div>
-  <p class="bp-desc">7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs）。午休救援與單元 4～5 改裝起點。</p>
-  <a class="bp-btn" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
-  </a>
-</div><div class="bp-card">
-  <div class="bp-tag">AI 改裝成品 · 單元 4–5</div>
-  <div class="bp-title">02_內部報修派工中樞</div>
-  <p class="bp-desc">由母版 A 改寫為 9 欄位內部報修派工中樞（含 location_or_item，對接報修紀錄 12 欄分頁、緊急派工信與報修單）。</p>
-  <a class="bp-btn" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
-  </a>
-</div><div class="bp-card">
-  <div class="bp-tag">母版 B1 · 單元 6</div>
-  <div class="bp-title">03_每日信件彙報_母版</div>
-  <p class="bp-desc">4 顆球多筆集中彙報母版（Gmail Limit=5 → Text Aggregator → Gemini HTML 日報 → Gmail Raw HTML）。</p>
-  <a class="bp-btn" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
-  </a>
-</div><div class="bp-card">
-  <div class="bp-tag">批次進階 B2 · 延伸參考</div>
-  <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
-  <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
-  <a class="bp-btn" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
-  </a>
-</div></div></section>
-  <div class="prose"><h1>課程總藍圖（Make 6 小時實戰班）</h1>
-<h2 id="overview-h2-1">一、原始課程大綱（唯一主軸）</h2>
-<ol>
-<li><strong>工作流架構解析</strong>：看懂資料來源、處理流程、控制邏輯與後續動作。</li>
-<li><strong>資料契約與欄位設計</strong>：建立穩定的欄位映射與資料傳遞規則。</li>
-<li><strong>實作範例流程</strong>：完成一條可執行的 Make 工作流。</li>
-<li><strong>AI 協同設計</strong>：運用 LLM 將需求拆解為模組、欄位與流程規格。</li>
-<li><strong>JSON 修改與除錯</strong>：學習安全修改、測試與問題排除方法。</li>
-<li><strong>流程變體與交接</strong>：建立可展示、可維護、可擴充的工作流。</li>
-<li><strong>學員成果</strong>：完成一套可實際執行的 Make 工作流，具備設計、修改、除錯與交接能力，並能運用 AI 協助規劃與優化自動化流程。</li>
-</ol>
-<ul>
-<li><strong>主要工具</strong>：Make、Google Gemini／AI Studio、Google Sheets、Gmail、Google Docs</li>
-</ul>
-<hr />
-<h2 id="overview-h2-2">二、課程前提與受眾設定</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:left">項目</th>
-<th style="text-align:left">設定值</th>
-<th style="text-align:left">教學設計因應</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">總時數</td>
-<td style="text-align:left">6 小時（360 分鐘）</td>
-<td style="text-align:left">精準控管單一路線深度，確保 6 單元皆有完整實作與驗收</td>
-</tr>
-<tr>
-<td style="text-align:left">學員起點</td>
-<td style="text-align:left">0 Make 經驗，有網頁版 LLM 經驗</td>
-<td style="text-align:left">善用既有 LLM 經驗切入 Prompt 與 JSON，單元 3 先做單筆流程避開過早進入陣列迴圈</td>
-</tr>
-<tr>
-<td style="text-align:left">帳號環境</td>
-<td style="text-align:left">個人 Gmail（登入授權）</td>
-<td style="text-align:left">課前提供登入授權確認清單；單元 1 前 45 分鐘內完成第一顆 Gmail 模組連線驗證</td>
-</tr>
-<tr>
-<td style="text-align:left">貫穿情境</td>
-<td style="text-align:left">通用型「行政信件處理中樞」</td>
-<td style="text-align:left">貼近多數辦公室日常（收信判斷 → 總表登記 → 條件通報與存檔），不綁單一產業</td>
-</tr>
-<tr>
-<td style="text-align:left">教學風格</td>
-<td style="text-align:left">講師帶領理解為主，講義可課後自查</td>
-<td style="text-align:left">課堂不讓學員憑空發想題目；「流程規格書」等範本完整放入講義供課後自建參考</td>
-</tr>
-<tr>
-<td style="text-align:left">核心應用法</td>
-<td style="text-align:left"><strong>母版驅動 × LLM 改裝 JSON</strong></td>
-<td style="text-align:left">單元 1～3 手刻並匯出 1 份穩定母版 <code>.blueprint.json</code>；單元 4～6 教會學員把「講義規則＋範例母版檔」當作給 LLM 的參考核心，由 LLM 協助修改藍圖 JSON 來建構自己的工作流</td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h2 id="overview-h2-3">三、6 小時高密度單元配置</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:left">時段</th>
-<th style="text-align:left">單元</th>
-<th style="text-align:left">課堂教學重點（最小必要集合）</th>
-<th style="text-align:left">學員當堂具體驗收</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>0:00–0:45</strong><br><em>(45 分)</em></td>
-<td style="text-align:left"><strong>1. 工作流架構解析</strong></td>
-<td style="text-align:left">四層骨架拆解（來源／處理／控制／動作）；Make 四名詞（Scenario / Module / Bundle / Mapping）；寄出標準測試信並跑通第一顆 <code>Gmail: Search Emails (Limit=1)</code>。</td>
-<td style="text-align:left">成功於 Make 看到測試信的 <code>Bundle 1</code> 與關鍵原始欄位。</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>0:45–1:30</strong><br><em>(45 分)</em></td>
-<td style="text-align:left"><strong>2. 資料契約與欄位設計</strong></td>
-<td style="text-align:left">「先定契約、再接模組」原則；系統原值 vs. AI 產出切分；建立 8 欄位 JSON 契約與對應 Google Sheets 追蹤總表；於 AI Studio 實測穩定輸出純 JSON 的 Prompt。</td>
-<td style="text-align:left">完成 Google Sheets 追蹤總表 + 實測產出合法 JSON 的系統提示詞。</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>1:30–3:00</strong><br><em>(90 分)</em></td>
-<td style="text-align:left"><strong>3. 實作範例流程（A 版）</strong></td>
-<td style="text-align:left">手把手完成單筆可執行工作流：<code>Gmail (Limit=1)</code> → <code>Gemini</code> → <code>Parse JSON</code> → <code>Router</code>（路線1 必寫 Sheets／路線2 <code>need_notify=true</code> 寄 Gmail／路線3 <code>need_doc=true</code> 建 Docs）；<strong>收尾匯出黃金母版 <code>.blueprint.json</code></strong>。</td>
-<td style="text-align:left">以 3 封標準測試信跑通三種分流結果，並匯出自己的第一份母版 <code>.blueprint.json</code>。</td>
-</tr>
-<tr>
-<td style="text-align:left"><em>午休</em></td>
-<td style="text-align:left">—</td>
-<td style="text-align:left">—</td>
-<td style="text-align:left">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>3:00–4:00</strong><br><em>(60 分)</em></td>
-<td style="text-align:left"><strong>4. AI 協同設計</strong></td>
-<td style="text-align:left">講師帶領示範「<strong>以講義規範＋母版 <code>.blueprint.json</code> 為參考核心</strong>」餵給 LLM：用統一業務改裝題，讓 Gemini 對照既有母版拆解出要修改的模組、欄位契約、Filter 規則與測試案例。<em>(講義收錄完整「餵母版給 LLM 規劃改裝」萬用範本與空白流程規格書，供課後套用自身業務。)</em></td>
-<td style="text-align:left">學會如何把講義與範例母版交給 LLM 規劃改裝方案，並能辨識 AI 規劃盲點。</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>4:00–5:00</strong><br><em>(60 分)</em></td>
-<td style="text-align:left"><strong>5. JSON 修改與除錯</strong></td>
-<td style="text-align:left"><strong>雙層實戰</strong>：<br>① <strong>資料層</strong>：修復常見 JSON 失敗（Markdown 符號包夾、欄位缺漏、型別錯、<code>Parse JSON</code> 結構未更新）與 <code>Response Format (application/json)</code> 防呆。<br>② <strong>藍圖層（LLM 改裝實戰）</strong>：把母版 <code>.blueprint.json</code> ＋講義安全改裝規則＋單元 4 修改清單交給 LLM 直接改寫 JSON，匯入 Make 補綁連線並執行，學會把 Make 錯誤訊息貼回給 LLM 修正。</td>
-<td style="text-align:left">獨立排除預埋 Bug，並成功用 LLM 修改 1 份 <code>.blueprint.json</code> 匯入 Make 跑通。</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>5:00–6:00</strong><br><em>(60 分)</em></td>
-<td style="text-align:left"><strong>6. 流程變體與交接</strong></td>
-<td style="text-align:left">示範如何將同一套「講義＋範例母版＋LLM 改寫 JSON」方法，快速套用到其他母版變體（如 B 版批次處理或「每日 HTML 信件彙報」）；建立可帶回職場複用的**「AI 改裝母版交接包」**（母版藍圖、資料契約表、改裝萬用提示詞、連線替換清單、排錯 3 步驟）。</td>
-<td style="text-align:left">產出可展示的變體流程，並帶走一套能持續用 LLM 改裝出新工作流的標準交接包。</td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h2 id="overview-h2-4">四、最小化核心資料契約（8 欄位規格）</h2>
-<blockquote class="callout info">
-<p><strong>核心原則</strong>：原始事實（寄件人、主旨、信件 ID、收信時間）直接取用 Make Gmail 模組原值，不讓 AI 重複抄寫（避免幻覺與浪費 Token）；AI 專注產出判斷與加工內容。</p>
-</blockquote>
-<div class="code-card"><div class="code-card-head"><span class="code-lang">JSON 格式（可直接複製）</span><button class="copy-btn" type="button" aria-label="複製此區塊內容"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">一鍵複製</span></button></div><pre><code class="language-json">{
-  &quot;need_notify&quot;: true,
-  &quot;need_doc&quot;: true,
-  &quot;category&quot;: &quot;緊急處理&quot;,
-  &quot;priority&quot;: &quot;高&quot;,
-  &quot;summary&quot;: &quot;客戶調整行程，Q4 專案簡報由下週三提前至下週二 14:00，需今日 17:00 前確認會議室並同步預算修正表。&quot;,
-  &quot;next_action&quot;: &quot;今日 17:00 前預約下週二 14:00 會議室，並於專案群組發送最新預算修正表。&quot;,
-  &quot;notify_body&quot;: &quot;【緊急日程異動】林小明通知 Q4 專案簡報提前至下週二 14:00，請於今日 17:00 前完成會議室確認與預算表同步。&quot;,
-  &quot;doc_content&quot;: &quot;事件：Q4 專案進度簡報改期\n原訂時間：下週三 10:00\n調整後時間：下週二 14:00\n待辦事項：1. 確認會議室 2. 同步最新預算修正表\n截止時間：今日 17:00&quot;
-}
-</code></pre></div>
-<h3>Google Sheets 追蹤總表欄位對應（11 欄）</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:center">欄號</th>
-<th style="text-align:left">欄位名稱</th>
-<th style="text-align:left">資料來源</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:center">A</td>
-<td style="text-align:left">處理時間</td>
-<td style="text-align:left">Make 內建變數 <code>{{now}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">B</td>
-<td style="text-align:left">寄件人</td>
-<td style="text-align:left">Gmail 原值 <code>{{1.fromName}} &lt;{{1.fromEmail}}&gt;</code></td>
-</tr>
-<tr>
-<td style="text-align:center">C</td>
-<td style="text-align:left">信件主旨</td>
-<td style="text-align:left">Gmail 原值 <code>{{1.subject}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">D</td>
-<td style="text-align:left">分類</td>
-<td style="text-align:left">AI JSON <code>{{3.category}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">E</td>
-<td style="text-align:left">優先度</td>
-<td style="text-align:left">AI JSON <code>{{3.priority}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">F</td>
-<td style="text-align:left">摘要</td>
-<td style="text-align:left">AI JSON <code>{{3.summary}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">G</td>
-<td style="text-align:left">建議下一步</td>
-<td style="text-align:left">AI JSON <code>{{3.next_action}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">H</td>
-<td style="text-align:left">需通報(AI判)</td>
-<td style="text-align:left">AI JSON <code>{{3.need_notify}}</code>（記錄 AI 分流判定）</td>
-</tr>
-<tr>
-<td style="text-align:center">I</td>
-<td style="text-align:left">需歸檔(AI判)</td>
-<td style="text-align:left">AI JSON <code>{{3.need_doc}}</code>（記錄 AI 分流判定）</td>
-</tr>
-<tr>
-<td style="text-align:center">J</td>
-<td style="text-align:left">原信直達連結</td>
-<td style="text-align:left">組合值 <code>https://mail.google.com/mail/u/0/#all/{{1.id}}</code></td>
-</tr>
-<tr>
-<td style="text-align:center">K</td>
-<td style="text-align:left">人工覆核備註</td>
-<td style="text-align:left">留空（供人員後續追蹤填寫）</td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h2 id="overview-h2-5">五、流程演進藍圖（先 A 後 B）</h2>
-<ul>
-<li><strong>A 版（單元 3 手刻主軸 — 單筆即時／單筆查詢）</strong>
-<ul>
-<li><code>Gmail: Search Emails (Limit=1)</code> → <code>Gemini (JSON 輸出)</code> → <code>JSON: Parse JSON</code> → <code>Router</code>（Sheets / Gmail / Docs）</li>
-</ul>
-</li>
-<li><strong>B 版（單元 5～6 延伸 — 批次處理／每日彙報變體）</strong>
-<ul>
-<li><strong>批次分流版</strong>：<code>Gmail: Search Emails (Limit=5)</code> → <code>Array Aggregator</code> → <code>Filter (有信件才處理)</code> → <code>Gemini (陣列 JSON)</code> → <code>Parse JSON</code> → <code>Iterator</code> → <code>Router</code></li>
-<li><strong>每日彙報變體</strong>：<code>Gmail: Search Emails</code> → <code>Text Aggregator</code> → <code>Gemini (產出 HTML 日報)</code> → <code>Gmail: Send an Email</code></li>
-</ul>
-</li>
-</ul>
-</div>
-  <nav class="unit-pager" aria-label="單元上下頁切換">
-    <div class="pager-slot"></div>
-    <div class="pager-slot right"><button type="button" class="pager-btn next" data-target="unit-1">下一單元：單元 1 工作流架構解析 <span aria-hidden="true">→</span></button></div>
-  </nav>
-</article><article class="unit-panel" id="panel-unit-1" data-sec="unit-1">
+      <article class="unit-panel active" id="panel-unit-1" data-sec="unit-1">
   
   <div class="prose"><h1>單元 1：工作流架構解析（45 分鐘）</h1>
 <blockquote class="callout info">
@@ -1270,7 +1017,7 @@
 </ul>
 </div>
   <nav class="unit-pager" aria-label="單元上下頁切換">
-    <div class="pager-slot"><button type="button" class="pager-btn prev" data-target="overview"><span aria-hidden="true">←</span> 上一單元：總覽 課程總藍圖與藍圖下載</button></div>
+    <div class="pager-slot"></div>
     <div class="pager-slot right"><button type="button" class="pager-btn next" data-target="unit-2">下一單元：單元 2 資料契約與欄位設計 <span aria-hidden="true">→</span></button></div>
   </nav>
 </article><article class="unit-panel" id="panel-unit-2" data-sec="unit-2">
@@ -3689,16 +3436,43 @@
 </div>
   <nav class="unit-pager" aria-label="單元上下頁切換">
     <div class="pager-slot"><button type="button" class="pager-btn prev" data-target="unit-5"><span aria-hidden="true">←</span> 上一單元：單元 5 JSON 修改與除錯</button></div>
-    <div class="pager-slot right"><button type="button" class="pager-btn next" data-target="appendix">下一單元：附錄 課前準備、資安與速查 <span aria-hidden="true">→</span></button></div>
+    <div class="pager-slot right"><button type="button" class="pager-btn next" data-target="appendix">下一單元：附錄 課前準備、速查與藍圖下載 <span aria-hidden="true">→</span></button></div>
   </nav>
 </article><article class="unit-panel" id="panel-appendix" data-sec="appendix">
-  
+  <section class="bp-section" id="blueprint-downloads" aria-labelledby="bp-heading"><div class="bp-header"><h2 id="bp-heading">課堂 4 套黃金藍圖直接下載（已去敏，匯入 Make 補綁連線即用）</h2><p class="bp-sub">課堂對照成品或課後延伸複用時，直接點下方下載，在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁自己的連線與分頁即可執行。</p></div><div class="bp-grid"><div class="bp-card">
+  <div class="bp-tag">母版 A · 單元 3</div>
+  <div class="bp-title">01_行政信件處理中樞_母版</div>
+  <p class="bp-desc">7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs），可作為單元 4～5 改裝與課後延伸起點。</p>
+  <a class="bp-btn" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json">
+    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  </a>
+</div><div class="bp-card">
+  <div class="bp-tag">AI 改裝成品 · 單元 4–5</div>
+  <div class="bp-title">02_內部報修派工中樞</div>
+  <p class="bp-desc">由母版 A 改寫為 9 欄位內部報修派工中樞（含 location_or_item，對接報修紀錄 12 欄分頁、緊急派工信與報修單）。</p>
+  <a class="bp-btn" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json">
+    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  </a>
+</div><div class="bp-card">
+  <div class="bp-tag">母版 B1 · 單元 6</div>
+  <div class="bp-title">03_每日信件彙報_母版</div>
+  <p class="bp-desc">4 顆球多筆集中彙報母版（Gmail Limit=5 → Text Aggregator → Gemini HTML 日報 → Gmail Raw HTML）。</p>
+  <a class="bp-btn" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json">
+    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  </a>
+</div><div class="bp-card">
+  <div class="bp-tag">批次進階 B2 · 延伸參考</div>
+  <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
+  <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
+  <a class="bp-btn" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json">
+    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  </a>
+</div></div></section>
   <div class="prose"><h1>附錄：課前準備與補充速查</h1>
 <blockquote class="callout info">
 <p><strong>使用方式</strong>：</p>
 <ul>
 <li><strong>學員</strong>：上課前請先花 5 分鐘完成 <strong>附錄一（課前環境檢核表）</strong>；上課中與課後回職場時，隨時翻閱 <strong>附錄二～附錄四</strong> 查連線授權、名詞快捷鍵與資安紅綠燈。</li>
-<li><strong>講師</strong>：開課前 15 分鐘請依 <strong>附錄五（實機走查清單）</strong> 與 <strong>附錄六（彈性控時降落傘）</strong> 快速對照最新版 Make 與 AI Studio 畫面，確保課堂全程絲滑無卡點。</li>
 </ul>
 </blockquote>
 <hr />
@@ -3948,60 +3722,7 @@
 <p><strong>一句話原則</strong>：<strong>「課堂練習用免費，公司上線綁付費（Paid Tier），機密個資不亂餵！」</strong></p>
 </blockquote>
 <hr />
-<h2 id="appendix-h2-5">附錄五：講師課前實機走查核對清單（開課前 15 分鐘專用）</h2>
-<blockquote class="callout info">
-<p><strong>用途</strong>：Make.com 與 Google AI Studio 介面與模型名稱會不定期微調。建議講師於每梯次開課前，用自己的個人 Gmail 測試帳號快速走查以下 8 項，確保課堂全程絲滑無卡點：</p>
-</blockquote>
-<ul class="task-list">
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-5"><span class="task-text"><strong>1. 4 份藍圖實機匯入與模型 ID 對齊</strong>：將 <code>blueprints/</code> 內的 <code>01</code>、<code>02</code>、<code>03</code>、<code>04</code> 至少實測匯入 <code>01</code> 與 <code>03</code> 各一次，確認 <code>#2</code>／<code>#3</code> Gemini 下拉選單的預設模型（已全面對齊最新官方 <strong><code>gemini-3.5-flash-lite</code></strong>／<code>Gemini 3.5 Flash-Lite</code>）與當週 Make 下拉一致、不會跳 <code>404 Model Not Found</code>；若個別帳號的 Make 下拉選單尚未滾動至 3.5，開課前可口頭同步全班改選同系列穩定版 <strong><code>gemini-3.1-flash-lite</code></strong> 或 <strong><code>gemini-2.5-flash-lite</code></strong>（切勿選已退場之 2.5 Pro／標準 2.5 Flash）。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-6"><span class="task-text"><strong>2. <code>System Instructions → Prompts</code> 顯示確認</strong>：匯入 <code>01_行政信件處理中樞_母版.blueprint.json</code> 後，點開 <code>#2 Gemini</code> 確認 <code>System Instructions → Prompts</code> 裡的 8 欄位系統提示詞已正確展開顯示。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-7"><span class="task-text"><strong>3. Gmail（V4）模組欄位顯示名稱</strong>：點開 <code>#1 Gmail: Search Emails</code> 後方的映射面板，確認畫面上顯示的標籤名是原始欄位名（<code>subject</code>、<code>fullTextBody</code>、<code>fromName</code>、<code>fromEmail</code>、<code>id</code>），還是友善顯示名稱（例如 <code>Subject</code>、<code>Text content</code>），必要時上課口頭對照提醒學員。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-8"><span class="task-text"><strong>4. Google Docs <code>Content</code> 欄換行實測</strong>：實測將含有 <code>\n</code> 的 <code>doc_content</code> 寫入 <code>#7 Google Docs: Create a Document</code>，打開雲端硬碟確認文件是否正常換行；若現行版本將 <code>Content</code> 視為 HTML 導致 <code>\n</code> 合併成同一段，可在單元 2／3 提示詞中微調為「換行請用 <code>&lt;br&gt;</code>」。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-9"><span class="task-text"><strong>5. <code>Subject = 【</code> 避開 Google 安全通知信實測</strong>：確認測試信箱在完成 Sheets/Docs 授權收到 Google 安全性快訊後，<code>Subject = 【</code> 確實只撈出課程測試信，不會誤抓安全快訊。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-10"><span class="task-text"><strong>6. 單元 6 <code>Gmail: Send an Email</code> HTML 呈現實測</strong>：實測 <code>#4 Gmail</code> 選 <code>Raw HTML</code> 寄出日報後，收件匣能正確顯示彩色標題與項目符號，沒有露出現成的 <code>&lt;h2&gt;</code> 原始碼。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-11"><span class="task-text"><strong>7. 備妥「午休救援包」（4 份 <code>.blueprint.json</code> 下載連結）</strong>：將 <code>blueprints/</code> 內 4 份已去敏藍圖放到課堂雲端共享連結（附短網址／QR Code）——萬一有學員上午單元 3 沒來得及跑完，午休一鍵匯入 <code>01_行政信件處理中樞_母版.blueprint.json</code>，下午單元 4～6 全班立刻重回同一起跑線！</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-12"><span class="task-text"><strong>8. 備妥「Google Sheets 一鍵複製範本（<code>/copy</code> 連結）」</strong>：在講師雲端硬碟預建一份含 <strong><code>信件紀錄</code>（11 欄）</strong> 與 <strong><code>報修紀錄</code>（12 欄，L1=<code>報修地點/項目</code>）</strong> 的標準試算表，設為「知道連結的人可檢視」並將網址尾端 <code>/edit</code> 改成 <strong><code>/copy</code></strong>——表頭貼錯或進度落後的學員點一下 3 秒建立副本，絕不卡關！</span></label></li>
-</ul>
-<hr />
-<h2 id="appendix-h2-6">附錄六：講師現場「彈性控時降落傘」與高頻 Q&amp;A（1 頁控時備忘）</h2>
-<h3>1. 整點進度錨點與無痛收斂預案</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:center">檢查時間點</th>
-<th style="text-align:left">正常進度錨點</th>
-<th style="text-align:left">若全班落後 10～15 分鐘的「無痛降落傘」（不犧牲學習成果！）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:center"><strong>0:45</strong></td>
-<td style="text-align:left">單元 1 結束：全班看到 <code>#1 Gmail</code> 的 <code>Bundle 1</code></td>
-<td style="text-align:left">若授權耗時，先由講師投影示範氣泡判讀，讓還沒連完的學員在單元 2 建表空檔由助教協助補齊。</td>
-</tr>
-<tr>
-<td style="text-align:center"><strong>1:30</strong></td>
-<td style="text-align:left">單元 2 結束：建好總表＋AI Studio 測通 1 封信</td>
-<td style="text-align:left">測試信 #2 改為課後選測，課堂只測 <strong>#1（雙 true）</strong> 與 <strong>#3（雙 false）</strong>；表頭貼錯者直接發 Google Sheets <code>/copy</code> 連結。</td>
-</tr>
-<tr>
-<td style="text-align:center"><strong>3:00（午休）</strong></td>
-<td style="text-align:left">單元 3 結束：7 顆球跑通並匯出母版 A</td>
-<td style="text-align:left">單元 3 驗收若時間緊，現場帶跑 <strong>測試信 #1（3 路全走）＋ #3（只走 1）</strong> 兩輪；未完成者午休一律下載 <strong><code>01_行政信件處理中樞_母版.blueprint.json</code></strong> 匯入補齊！</td>
-</tr>
-<tr>
-<td style="text-align:center"><strong>5:00</strong></td>
-<td style="text-align:left">單元 5 結束：AI 改寫報修藍圖匯入跑通</td>
-<td style="text-align:left">報修測試信 #2 原本即為選測可略過；若個別學員存 <code>.json</code> 檔案卡住，直接發 <strong><code>02_內部報修派工中樞.blueprint.json</code></strong> 讓其接續體驗「匯入後 3 步體檢」與跑通。</td>
-</tr>
-<tr>
-<td style="text-align:center"><strong>5:30</strong></td>
-<td style="text-align:left">單元 6 進行至變體實作</td>
-<td style="text-align:left">若剩餘時間不足 25 分鐘，將「手拉 4 顆球」改為 <strong>「直接匯入 <code>03_每日信件彙報_母版.blueprint.json</code> 補連線按 Run 跑出漂亮 HTML 日報」</strong>，立刻省回 <strong>12 分鐘</strong>，完整保留「上線防呆＋職場交接包」壓軸重點！</td>
-</tr>
-</tbody>
-</table></div>
-<h3>2. 課堂最高頻 3 大 Q&amp;A 速答話術</h3>
+<h2 id="appendix-h2-5">附錄五：課堂常見 Q&amp;A 速查</h2>
 <ol>
 <li><strong>Q：「Make 免費版每月 1,000 次夠用嗎？超過會自動扣錢嗎？」</strong>
 <ul>
@@ -4081,7 +3802,7 @@
       });
 
       document.getElementById("jumpBlueprints").addEventListener("click", () => {
-        showSection("overview", "blueprint-downloads");
+        showSection("appendix", "blueprint-downloads");
       });
 
       document.getElementById("printBtn").addEventListener("click", () => window.print());
@@ -4164,8 +3885,8 @@
       });
       updateProgress();
 
-      // Restore last active section (default overview)
-      let initSec = "overview";
+      // Restore last active section (default unit-1)
+      let initSec = "unit-1";
       try {
         const stored = localStorage.getItem(LAST_SEC_KEY);
         if (stored && document.getElementById("panel-" + stored)) initSec = stored;
