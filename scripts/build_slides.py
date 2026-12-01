@@ -268,11 +268,11 @@ SLIDES = [
         "unit": "單元 2",
         "label": "09 分工原則與 JSON 兩大鐵則",
         "kind": "standard",
-        "notes": "【10 分鐘】點出學員最容易犯的錯：叫 AI 重新抄寫寄件人或主旨（浪費 Token 又會幻覺），以及 JSON 加上 Markdown 反引號或尾逗號導致後面 Parse 失敗。",
+        "notes": "【10 分鐘】務必安撫學員：大家不需要自己手寫 JSON！右側列出的地雷（包 ```json、布林加引號、多餘尾逗號）都是 LLM 生成式 AI 常犯的毛病，學懂規則是為了當驗收主管監督 LLM 吐出的結果。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 02 · DATA CONTRACT</span>
-          <h2>黃金分工原則 ＋ 3 分鐘看懂純 JSON</h2>
+          <h2>黃金分工原則 ＋ 看懂純 JSON（你不用寫，只需監督 LLM）</h2>
         </div>
         <div class="split-2">
           <div class="panel-card">
@@ -287,9 +287,9 @@ SLIDES = [
             </div>
           </div>
           <div class="panel-card">
-            <h3>合法純 JSON 肉眼 4 點檢查</h3>
+            <h3>你不需要會寫 JSON，但要能監督 LLM 輸出</h3>
             <div class="code-compare ok">
-              <div class="cc-label">✅ 正確：頭是 {、尾是 }、布林不加引號、最後無逗號</div>
+              <div class="cc-label">✅ 合格輸出：頭是 {、尾是 }、布林無引號、尾行無逗號</div>
               <pre>{
   "need_notify": true,
   "need_doc": false,
@@ -298,7 +298,7 @@ SLIDES = [
 }</pre>
             </div>
             <div class="code-compare bad">
-              <div class="cc-label">❌ 常見地雷：包了 ```json、布林加引號、多餘尾逗號</div>
+              <div class="cc-label">❌ LLM 常犯地雷：偷包 ```json、布林加引號、多餘尾逗號</div>
               <pre>```json
 { "need_notify": "true", "priority": "高", }
 ```</pre>
