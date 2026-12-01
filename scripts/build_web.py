@@ -100,6 +100,288 @@ BLUEPRINTS = [
 md = MarkdownIt("gfm-like", {"html": True, "breaks": False, "linkify": False})
 
 
+def render_diagram_svg(plain_body: str):
+    """Replace ASCII architecture / tree diagrams with crisp responsive inline SVGs."""
+    # 1. Unit 1: 4-Layer Workflow Architecture
+    if "1. 資料來源" in plain_body and "4. 後續動作" in plain_body:
+        return (
+            "架構圖｜工作流四層骨架",
+            '''<svg viewBox="0 0 880 268" width="100%" role="img" aria-label="工作流四層骨架：資料來源、處理流程、控制邏輯、後續動作" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+  <!-- Stage 1 -->
+  <g transform="translate(10,12)">
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#E5E1D8" stroke-width="1.5"/>
+    <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#FEF2F2"/>
+    <line x1="0" y1="62" x2="194" y2="62" stroke="#FECACA" stroke-width="1.2"/>
+    <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">1. 資料來源</text>
+    <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#DC2626">Source</text>
+    <text x="16" y="92" font-size="12.5" font-weight="700" fill="#1C1917">Gmail:</text>
+    <text x="16" y="112" font-size="12.5" font-weight="700" fill="#1C1917">Search Emails</text>
+    <text x="16" y="138" font-size="12" fill="#57534E">（讀取信件進來）</text>
+  </g>
+  <line x1="206" y1="134" x2="228" y2="134" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-v)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(232,12)">
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#F3EEFE"/>
+    <line x1="0" y1="62" x2="194" y2="62" stroke="#DDD6FE" stroke-width="1.2"/>
+    <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">2. 處理流程</text>
+    <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6D28D9">Process</text>
+    <text x="16" y="92" font-size="12.5" font-weight="700" fill="#1C1917">Gemini（分析與摘要）</text>
+    <text x="88" y="122" font-size="15" font-weight="700" fill="#6D28D9">↓</text>
+    <text x="16" y="150" font-size="12.5" font-weight="700" fill="#1C1917">JSON: Parse JSON</text>
+    <text x="16" y="174" font-size="12" fill="#57534E">（把文字拆成可用欄位）</text>
+  </g>
+  <line x1="428" y1="134" x2="450" y2="134" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-v)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(454,12)">
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#ECFDF5"/>
+    <line x1="0" y1="62" x2="194" y2="62" stroke="#A7F3D0" stroke-width="1.2"/>
+    <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">3. 控制邏輯</text>
+    <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0D9488">Control</text>
+    <text x="16" y="96" font-size="12.5" font-weight="700" fill="#1C1917">Router（分岔路口）</text>
+    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#1C1917">+ Filter（過濾條件）</text>
+    <text x="16" y="156" font-size="12" fill="#57534E">決定每封信要走哪幾條路</text>
+  </g>
+  <line x1="650" y1="134" x2="672" y2="134" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-v)"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(676,12)">
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#E5E1D8" stroke-width="1.5"/>
+    <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#FFFBEB"/>
+    <line x1="0" y1="62" x2="194" y2="62" stroke="#FDE68A" stroke-width="1.2"/>
+    <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">4. 後續動作</text>
+    <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#D97706">Action</text>
+    <text x="14" y="88" font-size="12" font-weight="700" fill="#15803D">路線 1：Google Sheets</text>
+    <text x="22" y="106" font-size="11.5" fill="#57534E">（一律寫入總表）</text>
+    <text x="14" y="138" font-size="12" font-weight="700" fill="#DC2626">路線 2：Gmail 寄信</text>
+    <text x="22" y="156" font-size="11.5" fill="#57534E">（緊急才寄）</text>
+    <text x="14" y="188" font-size="12" font-weight="700" fill="#1D4ED8">路線 3：Google Docs</text>
+    <text x="22" y="206" font-size="11.5" fill="#57534E">（需歸檔才建）</text>
+  </g>
+</svg>''',
+        )
+
+    # 2. Unit 1: Bundle 1 Output Tree
+    if "Bundle 1" in plain_body and "fullTextBody" in plain_body:
+        rows = [
+            ("id", '"19ce8a4b2f..."', "信件唯一代碼（用來拼出原信直達連結）"),
+            ("fromName", '"你的名字"', "寄件人顯示名稱"),
+            ("fromEmail", '"yourname@gmail.com"', "寄件人 Email"),
+            ("subject", '"【緊急】下週三跨部門簡報會議改期與資料確認"', "信件主旨"),
+            ("snippet", '"您好，因客戶臨時調整行程..."', "簡短預覽片段"),
+            ("fullTextBody", '"您好，\\n因客戶臨時調整行程，原訂..."', "完整純文字內文（給 AI 讀的主體）"),
+        ]
+        row_svg = []
+        for idx, (k, val, desc) in enumerate(rows):
+            y = 92 + idx * 36
+            row_svg.append(
+                f'''  <line x1="70" y1="{y + 12}" x2="96" y2="{y + 12}" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="98" y="{y}" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="157" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">{html.escape(k)}</text>
+  <text x="228" y="{y + 16}" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">{html.escape(val)}</text>
+  <rect x="572" y="{y}" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="584" y="{y + 16}" font-size="11.5" font-weight="600" fill="#065F46">{html.escape(desc)}</text>'''
+            )
+        return (
+            "資料結構示意｜Gmail Output Bundle 1",
+            f'''<svg viewBox="0 0 880 318" width="100%" role="img" aria-label="Gmail Output Bundle 1 欄位結構圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="12" y="14" width="90" height="28" rx="8" fill="#1E1B2E"/>
+  <text x="57" y="33" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Output</text>
+  <path d="M36,42 V64 H54" fill="none" stroke="#6D28D9" stroke-width="2"/>
+  <rect x="56" y="50" width="106" height="28" rx="8" fill="#6D28D9"/>
+  <text x="109" y="69" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Bundle 1</text>
+  <line x1="70" y1="78" x2="70" y2="284" stroke="#C4B5FD" stroke-width="1.8"/>
+  <text x="574" y="69" font-size="11.5" font-weight="700" fill="#0F766E">欄位用途說明</text>
+{"".join(row_svg)}
+</svg>''',
+        )
+
+    # 3. Unit 3: 7-Module Router Architecture
+    if "#4 Router" in plain_body and "#7 Google Docs" in plain_body:
+        return (
+            "架構圖｜A 版 7 顆球三路分流流程",
+            '''<svg viewBox="0 0 880 250" width="100%" role="img" aria-label="A 版 7 顆球三路分流流程架構圖" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-u3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+  <!-- Left main chain: #1 -> #2 -> #3 -> #4 -->
+  <g transform="translate(10,88)">
+    <rect width="104" height="74" rx="11" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+    <rect x="34" y="8" width="36" height="19" rx="9" fill="#DC2626"/>
+    <text x="52" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#1</text>
+    <text x="52" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1917">Gmail</text>
+    <text x="52" y="63" text-anchor="middle" font-size="10.5" fill="#57534E">讀最新 1 封</text>
+  </g>
+  <line x1="116" y1="125" x2="132" y2="125" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u3)"/>
+
+  <g transform="translate(136,88)">
+    <rect width="114" height="74" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="39" y="8" width="36" height="19" rx="9" fill="#2563EB"/>
+    <text x="57" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#2</text>
+    <text x="57" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1917">Gemini AI</text>
+    <text x="57" y="63" text-anchor="middle" font-size="10.5" fill="#57534E">AI 判斷輸出 JSON</text>
+  </g>
+  <line x1="252" y1="125" x2="268" y2="125" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u3)"/>
+
+  <g transform="translate(272,88)">
+    <rect width="112" height="74" rx="11" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="38" y="8" width="36" height="19" rx="9" fill="#D97706"/>
+    <text x="56" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#3</text>
+    <text x="56" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1917">Parse JSON</text>
+    <text x="56" y="63" text-anchor="middle" font-size="10.5" fill="#57534E">拆成 8 個欄位</text>
+  </g>
+  <line x1="386" y1="125" x2="402" y2="125" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u3)"/>
+
+  <g transform="translate(406,88)">
+    <rect width="94" height="74" rx="11" fill="#F3EEFE" stroke="#6D28D9" stroke-width="1.8"/>
+    <rect x="29" y="8" width="36" height="19" rx="9" fill="#6D28D9"/>
+    <text x="47" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#4</text>
+    <text x="47" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">Router</text>
+    <text x="47" y="63" text-anchor="middle" font-size="10.5" fill="#5B21B6">分岔路口</text>
+  </g>
+
+  <!-- Branches -->
+  <path d="M500,125 H522 V42 H674" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arr-u3)"/>
+  <line x1="500" y1="125" x2="674" y2="125" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arr-u3)"/>
+  <path d="M500,125 H522 V208 H674" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arr-u3)"/>
+
+  <!-- Filter Pills -->
+  <rect x="530" y="28" width="134" height="28" rx="8" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="597" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">無條件，一律執行</text>
+
+  <rect x="530" y="111" width="134" height="28" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="597" y="129" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#92400E">need_notify = true</text>
+
+  <rect x="530" y="194" width="134" height="28" rx="8" fill="#F3EEFE" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="597" y="212" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">need_doc = true</text>
+
+  <!-- Target Action Nodes -->
+  <g transform="translate(680,12)">
+    <rect width="190" height="60" rx="11" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+    <rect x="12" y="19" width="32" height="22" rx="9" fill="#15803D"/>
+    <text x="28" y="34" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#5</text>
+    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#1C1917">Google Sheets</text>
+    <text x="52" y="46" font-size="11" fill="#57534E">寫入總表</text>
+  </g>
+
+  <g transform="translate(680,95)">
+    <rect width="190" height="60" rx="11" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+    <rect x="12" y="19" width="32" height="22" rx="9" fill="#DC2626"/>
+    <text x="28" y="34" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#6</text>
+    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#1C1917">Gmail</text>
+    <text x="52" y="46" font-size="11" fill="#57534E">寄緊急通報</text>
+  </g>
+
+  <g transform="translate(680,178)">
+    <rect width="190" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="12" y="19" width="32" height="22" rx="9" fill="#1D4ED8"/>
+    <text x="28" y="34" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#7</text>
+    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#1C1917">Google Docs</text>
+    <text x="52" y="46" font-size="11" fill="#57534E">建立歸檔文件</text>
+  </g>
+</svg>''',
+        )
+
+    # 4. Unit 6: 4-Module Daily Digest Flow
+    if "Text Aggregator" in plain_body and "HTML日報" in plain_body:
+        return (
+            "架構圖｜4 顆球每日信件彙報流程",
+            '''<svg viewBox="0 0 880 124" width="100%" role="img" aria-label="4 顆球每日信件彙報流程圖" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-u6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+  <g transform="translate(10,16)">
+    <rect width="190" height="92" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+    <rect x="74" y="10" width="42" height="20" rx="10" fill="#DC2626"/>
+    <text x="95" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#1</text>
+    <text x="95" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1917">Gmail</text>
+    <text x="95" y="75" text-anchor="middle" font-size="12" fill="#57534E">撈最新 5 封</text>
+  </g>
+  <line x1="202" y1="62" x2="228" y2="62" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u6)"/>
+
+  <g transform="translate(234,16)">
+    <rect width="196" height="92" rx="12" fill="#FAF8FF" stroke="#C4B5FD" stroke-width="1.8"/>
+    <rect x="77" y="10" width="42" height="20" rx="10" fill="#6D28D9"/>
+    <text x="98" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#2</text>
+    <text x="98" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">Text Aggregator</text>
+    <text x="98" y="75" text-anchor="middle" font-size="12" fill="#57534E">裝訂成 1 份清單</text>
+  </g>
+  <line x1="432" y1="62" x2="458" y2="62" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u6)"/>
+
+  <g transform="translate(464,16)">
+    <rect width="190" height="92" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="74" y="10" width="42" height="20" rx="10" fill="#2563EB"/>
+    <text x="95" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#3</text>
+    <text x="95" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1917">Gemini AI</text>
+    <text x="95" y="75" text-anchor="middle" font-size="12" fill="#57534E">產出 HTML 日報</text>
+  </g>
+  <line x1="656" y1="62" x2="682" y2="62" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u6)"/>
+
+  <g transform="translate(688,16)">
+    <rect width="182" height="92" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+    <rect x="70" y="10" width="42" height="20" rx="10" fill="#0F766E"/>
+    <text x="91" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#4</text>
+    <text x="91" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1917">Gmail</text>
+    <text x="91" y="75" text-anchor="middle" font-size="12" fill="#57534E">Raw HTML 寄給自己</text>
+  </g>
+</svg>''',
+        )
+
+    # 5. Unit 6: Handover Package Folder Tree
+    if "部門AI自動化_交接包" in plain_body:
+        items = [
+            (1, "folder", "01_黃金母版藍圖/", "可匯入 Make 的去敏母版資料夾"),
+            (2, "json", "01_行政信件處理中樞_母版.blueprint.json", "單筆分流骨架"),
+            (2, "json", "02_內部報修派工中樞.blueprint.json", "跨場景改裝成品"),
+            (2, "json", "03_每日信件彙報_母版.blueprint.json", "多筆 HTML 彙報骨架"),
+            (1, "doc", "02_1頁式職場交接規格書.md（或 Google Docs）", "見下方現成範本"),
+            (1, "doc", "03_資料契約與總表連結", "試算表網址＋欄位表"),
+            (1, "doc", "04_AI改裝與除錯提示詞總庫", "單元 4 規劃詞＋單元 5 動工詞＋除錯 3 寶詞"),
+            (1, "doc", "05_維運與異常排錯3步驟", "看哪顆球紅 → 看上一球 Output → 貼給 AI 修"),
+        ]
+        rows = []
+        for idx, (lvl, kind, name, note) in enumerate(items):
+            y = 58 + idx * 33
+            x = 58 if lvl == 1 else 96
+            branch_x = 34 if lvl == 1 else 70
+            icon_fill = "#6D28D9" if kind == "folder" else ("#0F766E" if kind == "json" else "#B45309")
+            icon_lbl = "DIR" if kind == "folder" else ("JSON" if kind == "json" else "DOC")
+            name_font = 'font-family="JetBrains Mono, Menlo, monospace" font-size="11.5"' if kind == "json" else 'font-size="12.5" font-weight="700"'
+            rows.append(
+                f'''  <line x1="{branch_x}" y1="{y + 12}" x2="{x - 4}" y2="{y + 12}" stroke="#C4B5FD" stroke-width="1.6"/>
+  <rect x="{x}" y="{y + 2}" width="38" height="20" rx="5" fill="{icon_fill}"/>
+  <text x="{x + 19}" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="9.5" font-weight="700" fill="#FFF">{icon_lbl}</text>
+  <text x="{x + 46}" y="{y + 16}" {name_font} fill="#1C1917">{html.escape(name)}</text>
+  <rect x="530" y="{y + 1}" width="336" height="22" rx="6" fill="#F7F6F2" stroke="#E5E1D8" stroke-width="1"/>
+  <text x="542" y="{y + 16}" font-size="11.5" fill="#44403C">{html.escape(note)}</text>'''
+            )
+        return (
+            "目錄結構示意｜職場交接包 5 件套",
+            f'''<svg viewBox="0 0 880 334" width="100%" role="img" aria-label="部門 AI 自動化交接包 5 件套目錄結構圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="14" y="14" width="236" height="30" rx="8" fill="#1E1B2E"/>
+  <text x="132" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">部門AI自動化_交接包/</text>
+  <text x="532" y="34" font-size="11.5" font-weight="700" fill="#6D28D9">檔案用途與對照說明</text>
+  <line x1="34" y1="44" x2="34" y2="302" stroke="#C4B5FD" stroke-width="1.6"/>
+  <line x1="70" y1="80" x2="70" y2="170" stroke="#C4B5FD" stroke-width="1.6"/>
+{"".join(rows)}
+</svg>''',
+        )
+
+    return None
+
+
 def enhance_html(raw_html: str, sec_id: str):
     """Add heading anchors, table wrappers, copyable code cards, callouts, and interactive checklists."""
     h2_list = []
@@ -130,6 +412,15 @@ def enhance_html(raw_html: str, sec_id: str):
         # Detect ASCII diagram vs copyable block
         is_diagram = any(ch in plain_body for ch in ("┌", "├", "└", "──▶", "📁"))
         if is_diagram:
+            svg_res = render_diagram_svg(plain_body)
+            if svg_res:
+                label, svg_markup = svg_res
+                return (
+                    f'<figure class="svg-diagram-card">'
+                    f'<figcaption class="svg-diagram-head"><span>{label}</span></figcaption>'
+                    f'<div class="svg-diagram-body">{svg_markup}</div>'
+                    f'</figure>'
+                )
             label = "架構圖／目錄示意"
             copy_btn = ""
             extra_cls = " is-diagram"
@@ -811,6 +1102,39 @@ def build():
     .code-card.is-diagram pre code {{
       color: var(--ink);
       font-size: 13px;
+    }}
+
+    /* Vector SVG Diagram Cards */
+    .svg-diagram-card {{
+      margin: 18px 0 22px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #FAF9F6;
+    }}
+    .svg-diagram-head {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #F1EFEA;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }}
+    .svg-diagram-body {{
+      padding: 14px 12px;
+      background: #FAF9F6;
+      overflow-x: auto;
+    }}
+    .svg-diagram-body svg {{
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 620px;
+      font-family: var(--font-sans);
     }}
 
     /* Interactive Checklists */

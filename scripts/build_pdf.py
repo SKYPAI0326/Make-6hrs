@@ -352,6 +352,35 @@ html, body {
   line-height: 1.38;
 }
 
+/* Vector SVG Diagram Cards */
+.svg-diagram-card {
+  margin: 10px 0 12px;
+  border-radius: 6px;
+  border: 1px solid #D6D3CB;
+  background: #FAF9F6;
+  overflow: hidden;
+  break-inside: avoid;
+}
+.svg-diagram-head {
+  padding: 4px 10px;
+  background: #EFECE6;
+  border-bottom: 1px solid #D6D3CB;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #44403C;
+}
+.svg-diagram-body {
+  padding: 8px 8px;
+  background: #FAF9F6;
+}
+.svg-diagram-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0 !important;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
 /* Checklists */
 .prose ul.task-list {
   list-style: none;
