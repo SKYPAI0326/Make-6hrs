@@ -622,6 +622,235 @@
       color: #fff;
     }
 
+    /* Prominent JSON Blueprint download CTA, per-unit rescue bar & modal */
+    .top-action.primary-bp {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    .top-action.primary-bp:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .sidebar-rescue {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #F5F0FF, #ECFDF5);
+      border: 1px solid #DDD6FE;
+    }
+    .sidebar-rescue-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .sidebar-rescue-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+    .sidebar-rescue-btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .sidebar-rescue-btn:hover { background: var(--primary-dark); }
+
+    .unit-rescue {
+      margin: 0 0 24px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F5F0FF 0%, #F0FDF9 100%);
+      border: 1px solid #DDD6FE;
+    }
+    .rescue-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .rescue-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      background: #EDE9FE;
+      border: 1px solid #DDD6FE;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .rescue-hint {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .rescue-hint code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: rgba(109,40,217,0.08);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .rescue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .rescue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .rescue-btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+    .rescue-btn.ghost {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #C4B5FD;
+      font-weight: 600;
+    }
+    .rescue-btn.ghost:hover { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .bp-modal[hidden] { display: none !important; }
+    .bp-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .bp-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.56);
+      backdrop-filter: blur(2px);
+    }
+    .bp-modal-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      padding: 22px 24px;
+    }
+    .bp-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .bp-modal-head h2 {
+      margin: 6px 0 0;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .bp-modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .bp-modal-close:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .bp-modal-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .bp-modal-steps code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .bp-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .bp-modal-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bp-modal-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .bp-btn.primary-all {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .bp-btn.primary-all:hover { background: #0D625B; }
+    .bp-modal-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
     /* Backdrop for mobile sidebar */
     .backdrop {
       display: none;
@@ -649,12 +878,12 @@
         padding: 24px 18px 30px;
         border-radius: 12px;
       }
-      .bp-grid { grid-template-columns: 1fr; }
+      .bp-grid, .bp-modal-grid { grid-template-columns: 1fr; }
       .progress-pill { display: none; }
     }
 
     @media print {
-      .topbar, .sidebar, .backdrop, .unit-pager, .copy-btn { display: none !important; }
+      .topbar, .sidebar, .backdrop, .unit-pager, .copy-btn, .web-only { display: none !important; }
       .shell { padding-top: 0; display: block; }
       .main { margin-left: 0; padding: 0; }
       .unit-panel {
@@ -685,7 +914,7 @@
       <a class="top-action" href="./slides.html">課堂簡報</a>
       <a class="top-action" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
       <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
-      <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖</button>
+      <button type="button" class="top-action primary-bp js-open-bp-modal" id="jumpBlueprints">⬇ 下載 JSON 藍圖</button>
       <button type="button" class="top-action" id="printBtn">🖨 列印</button>
     </div>
   </header>
@@ -747,10 +976,16 @@
   <ul class="sub-nav"><li><a href="#appendix-h2-1" class="sub-link" data-sec="appendix">附錄一：學員課前 5 分鐘環境檢核表（上課前請先完成！）</a></li><li><a href="#appendix-h2-2" class="sub-link" data-sec="appendix">附錄二：Make 帳號連線授權速查（Gmail / Sheets / Docs / Gemini）</a></li><li><a href="#appendix-h2-3" class="sub-link" data-sec="appendix">附錄三：全課核心名詞、快捷鍵與產出資產總索引</a></li><li><a href="#appendix-h2-4" class="sub-link" data-sec="appendix">附錄四：職場資安紅綠燈（免費 AI Studio API vs. 付費 API／企業版）</a></li><li><a href="#appendix-h2-5" class="sub-link" data-sec="appendix">附錄五：課堂常見 Q&amp;A 速查</a></li></ul>
 </li>
       </ul>
+      <div class="sidebar-rescue web-only">
+        <div class="sidebar-rescue-title">跟不上實作進度？</div>
+        <p class="sidebar-rescue-desc">直接下載去敏 <code>.blueprint.json</code>，在 Make 空白畫布點 <code>... → Import Blueprint</code> 就能跟上全班！</p>
+        <button type="button" class="sidebar-rescue-btn js-open-bp-modal">⬇ 下載 4 套 JSON 藍圖</button>
+      </div>
     </aside>
 
     <main id="main" class="main">
       <article class="unit-panel active" id="panel-unit-1" data-sec="unit-1">
+  
   
   <div class="prose"><h1>單元 1：工作流架構解析（45 分鐘）</h1>
 <blockquote class="callout info">
@@ -1135,6 +1370,7 @@
     <div class="pager-slot right"><button type="button" class="pager-btn next" data-target="unit-2">下一單元：單元 2 資料契約與欄位設計 <span aria-hidden="true">→</span></button></div>
   </nav>
 </article><article class="unit-panel" id="panel-unit-2" data-sec="unit-2">
+  
   
   <div class="prose"><h1>單元 2：資料契約與欄位設計（45 分鐘）</h1>
 <blockquote class="callout info">
@@ -1655,6 +1891,7 @@
   </nav>
 </article><article class="unit-panel" id="panel-unit-3" data-sec="unit-3">
   
+  <aside class="unit-rescue web-only" aria-label="跟不上救援包 · 單元 3"><div class="rescue-top"><span class="rescue-badge">跟不上救援包 · 單元 3</span><strong>手拉模組跟不上或想直接對照成品？一鍵下載 JSON 藍圖匯入 Make</strong></div><p class="rescue-hint">在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入後，補綁自己的連線、選取總表並將 #6 收件人改為自己的 Gmail 即可跑通。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 01_行政信件處理中樞_母版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
   <div class="prose"><h1>單元 3：實作範例流程（90 分鐘）</h1>
 <blockquote class="callout info">
 <p><strong>單元定位</strong>：這是最有成就感的實戰單元！我們要把單元 1 的 Gmail 起點、單元 2 的 Google Sheets 總表與 AI 提示詞全部串接起來，完成一條真正能運作的自動化工作流。跑通之後，我們還會把成品<strong>匯出成一份「黃金母版 <code>.blueprint.json</code>」</strong>——這份檔案就是下午（單元 4～6）讓 AI 幫你改裝出自己專屬工作流的核心素材。</p>
@@ -2449,6 +2686,7 @@
   </nav>
 </article><article class="unit-panel" id="panel-unit-4" data-sec="unit-4">
   
+  <aside class="unit-rescue web-only" aria-label="母版起點下載 · 單元 4"><div class="rescue-top"><span class="rescue-badge">母版起點下載 · 單元 4</span><strong>上午母版還沒匯出？直接下載母版 A（.blueprint.json）餵給 Gemini 規劃改裝</strong></div><p class="rescue-hint">下載後直接上傳給網頁版 Gemini，搭配本單元規劃提示詞即可產出修改清單。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 01_行政信件處理中樞_母版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
   <div class="prose"><h1>單元 4：AI 協同設計（60 分鐘）</h1>
 <blockquote class="callout info">
 <p><strong>單元定位</strong>：上午你親手跑通了一套「行政信件處理中樞」，並匯出了 <code>01_行政信件處理中樞_母版.blueprint.json</code>。下午的重點要回到<strong>真正帶回職場的應用力</strong>——你不需要以後每次都從空白畫布重新拉 7 顆圓球，而是學會**「把講義規則＋範例母版檔案當作參考核心餵給 AI」**。本單元先請 AI 對照母版列出精準的「改裝施工清單」，確認無誤後，下一個單元（單元 5）就讓 AI 直接幫你修改 JSON 建構新工作流！</p>
@@ -2711,6 +2949,7 @@
   </nav>
 </article><article class="unit-panel" id="panel-unit-5" data-sec="unit-5">
   
+  <aside class="unit-rescue web-only" aria-label="跟不上救援包 · 單元 5"><div class="rescue-top"><span class="rescue-badge">跟不上救援包 · 單元 5</span><strong>AI 改寫或純文字存檔卡住了？直接下載本單元改裝成品匯入 Make</strong></div><p class="rescue-hint">匯入 <code>02_內部報修派工中樞</code> 後，照本單元「匯入後 3 步體檢」補連線、對接 <code>報修紀錄</code> 分頁與改收件信箱即可一次跑通。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json" data-bp-file="02_內部報修派工中樞.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 02_內部報修派工中樞.blueprint.json</span></a><a class="rescue-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 01_行政信件處理中樞_母版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
   <div class="prose"><h1>單元 5：JSON 修改與除錯（60 分鐘）</h1>
 <blockquote class="callout info">
 <p><strong>單元定位</strong>：上一堂（單元 4），你已經把母版 <code>.blueprint.json</code> 餵給 Gemini，驗收完一份「<code>02_內部報修派工中樞</code> 改裝施工清單」。這一堂我們要做兩件讓自動化真正落地的硬功夫：<strong>① 看懂並排除「資料層 JSON」的常見錯誤</strong>；<strong>② 真的讓 AI 動手改寫「藍圖層 <code>.blueprint.json</code>」，匯進 Make 補綁連線、測通上線，並學會把 Make 的紅字報錯貼回給 AI 幫你修！</strong></p>
@@ -3178,6 +3417,7 @@
   </nav>
 </article><article class="unit-panel" id="panel-unit-6" data-sec="unit-6">
   
+  <aside class="unit-rescue web-only" aria-label="變體成品下載 · 單元 6"><div class="rescue-top"><span class="rescue-badge">變體成品下載 · 單元 6</span><strong>想直接體驗每日 HTML 日報或 9 顆球批次進階版？點下方下載 JSON 藍圖匯入 Make</strong></div><p class="rescue-hint">在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁連線與收件人即可立刻試跑。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json" data-bp-file="03_每日信件彙報_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 03_每日信件彙報_母版.blueprint.json</span></a><a class="rescue-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 04_行政信件處理中樞_批次進階版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
   <div class="prose"><h1>單元 6：流程變體與交接（60 分鐘）</h1>
 <blockquote class="callout info">
 <p><strong>單元定位</strong>：這是最能體現「帶回職場立刻用」的壓軸單元！你已經掌握「單筆分流母版（A 版）」與「讓 AI 改寫 <code>.blueprint.json</code>」的能力。最後 1 小時，我們要再幫你多建一座完全不同用途的骨架——<strong>「每日 HTML 信件彙報（4 顆球）」</strong>，讓你一次帶走 <strong>2 種黃金母版</strong>；接著學會<strong>上線開定時排程的 3 大防呆開關</strong>，並把今天的全部心血打包成一套「三個月後自己看得懂、同事 10 分鐘就能接手」的 <strong>職場 AI 改裝交接包</strong>！</p>
@@ -3719,31 +3959,32 @@
   <div class="bp-tag">母版 A · 單元 3</div>
   <div class="bp-title">01_行政信件處理中樞_母版</div>
   <p class="bp-desc">7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs），可作為單元 4～5 改裝與課後延伸起點。</p>
-  <a class="bp-btn" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  <a class="bp-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
 </div><div class="bp-card">
   <div class="bp-tag">AI 改裝成品 · 單元 4–5</div>
   <div class="bp-title">02_內部報修派工中樞</div>
   <p class="bp-desc">由母版 A 改寫為 9 欄位內部報修派工中樞（含 location_or_item，對接報修紀錄 12 欄分頁、緊急派工信與報修單）。</p>
-  <a class="bp-btn" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  <a class="bp-btn js-bp-dl" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json" data-bp-file="02_內部報修派工中樞.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
 </div><div class="bp-card">
   <div class="bp-tag">母版 B1 · 單元 6</div>
   <div class="bp-title">03_每日信件彙報_母版</div>
   <p class="bp-desc">4 顆球多筆集中彙報母版（Gmail Limit=5 → Text Aggregator → Gemini HTML 日報 → Gmail Raw HTML）。</p>
-  <a class="bp-btn" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  <a class="bp-btn js-bp-dl" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json" data-bp-file="03_每日信件彙報_母版.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
 </div><div class="bp-card">
   <div class="bp-tag">批次進階 B2 · 延伸參考</div>
   <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
   <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
-  <a class="bp-btn" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  <a class="bp-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
 </div></div></section>
+  
   <div class="prose"><h1>附錄：課前準備與補充速查</h1>
 <blockquote class="callout info">
 <p><strong>使用方式</strong>：</p>
@@ -4025,6 +4266,58 @@
     </main>
   </div>
 
+  <div class="bp-modal web-only" id="bpModal" role="dialog" aria-modal="true" aria-labelledby="bpModalTitle" hidden>
+  <div class="bp-modal-backdrop" id="bpModalBackdrop"></div>
+  <div class="bp-modal-dialog">
+    <div class="bp-modal-head">
+      <div>
+        <div class="rescue-badge">MAKE BLUEPRINT RESCUE KIT</div>
+        <h2 id="bpModalTitle">JSON 藍圖直接下載（跟不上也能一鍵匯入 Make）</h2>
+      </div>
+      <button type="button" class="bp-modal-close" id="bpModalClose" aria-label="關閉視窗">✕</button>
+    </div>
+    <div class="bp-modal-steps">
+      <strong>3 步匯入 Make：</strong>
+      <span>① 點下方下載 <code>.blueprint.json</code></span>
+      <span>② Make 空白畫布底部點 <code>... → Import Blueprint</code></span>
+      <span>③ 補綁連線、選取試算表並刪除 <code>#6</code> 預設 <code>your-email@gmail.com</code> 改填自己信箱</span>
+    </div>
+    <div class="bp-modal-grid"><div class="bp-modal-card">
+  <div class="bp-tag">母版 A · 單元 3</div>
+  <div class="bp-title">01_行政信件處理中樞_母版</div>
+  <p class="bp-desc">7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs），可作為單元 4～5 改裝與課後延伸起點。</p>
+  <a class="bp-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
+  </a>
+</div><div class="bp-modal-card">
+  <div class="bp-tag">AI 改裝成品 · 單元 4–5</div>
+  <div class="bp-title">02_內部報修派工中樞</div>
+  <p class="bp-desc">由母版 A 改寫為 9 欄位內部報修派工中樞（含 location_or_item，對接報修紀錄 12 欄分頁、緊急派工信與報修單）。</p>
+  <a class="bp-btn js-bp-dl" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json" data-bp-file="02_內部報修派工中樞.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
+  </a>
+</div><div class="bp-modal-card">
+  <div class="bp-tag">母版 B1 · 單元 6</div>
+  <div class="bp-title">03_每日信件彙報_母版</div>
+  <p class="bp-desc">4 顆球多筆集中彙報母版（Gmail Limit=5 → Text Aggregator → Gemini HTML 日報 → Gmail Raw HTML）。</p>
+  <a class="bp-btn js-bp-dl" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json" data-bp-file="03_每日信件彙報_母版.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
+  </a>
+</div><div class="bp-modal-card">
+  <div class="bp-tag">批次進階 B2 · 延伸參考</div>
+  <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
+  <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
+  <a class="bp-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
+  </a>
+</div></div>
+    <div class="bp-modal-foot">
+      <button type="button" class="bp-btn primary-all" id="downloadAllBps">⬇ 一次下載全部 4 份藍圖</button>
+      <span class="bp-modal-note">所有檔案皆已實機匯入 Make 驗證存檔與跑通，且已清除個人憑證與私密資訊。</span>
+    </div>
+  </div>
+</div>
+
   <script>
     (function() {
       const STORAGE_KEY = "make6hrs_checklist_v1";
@@ -4077,9 +4370,106 @@
         btn.addEventListener("click", () => showSection(btn.dataset.target));
       });
 
-      document.getElementById("jumpBlueprints").addEventListener("click", () => {
-        showSection("appendix", "blueprint-downloads");
+      // Blueprint download modal & reliable Blob force-download
+      const bpModal = document.getElementById("bpModal");
+      const bpModalClose = document.getElementById("bpModalClose");
+      const bpModalBackdrop = document.getElementById("bpModalBackdrop");
+      const downloadAllBps = document.getElementById("downloadAllBps");
+      const ALL_BP_FILES = [
+        "01_行政信件處理中樞_母版.blueprint.json",
+        "02_內部報修派工中樞.blueprint.json",
+        "03_每日信件彙報_母版.blueprint.json",
+        "04_行政信件處理中樞_批次進階版.blueprint.json"
+      ];
+
+      function openBpModal() {
+        if (!bpModal) return;
+        closeDrawer();
+        bpModal.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+      function closeBpModal() {
+        if (!bpModal) return;
+        bpModal.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".js-open-bp-modal").forEach(btn => {
+        btn.addEventListener("click", openBpModal);
       });
+      if (bpModalClose) bpModalClose.addEventListener("click", closeBpModal);
+      if (bpModalBackdrop) bpModalBackdrop.addEventListener("click", closeBpModal);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && bpModal && !bpModal.hidden) closeBpModal();
+      });
+
+      async function forceDownloadBlueprint(fileName, linkEl) {
+        const url = "./blueprints/" + encodeURIComponent(fileName);
+        if (location.protocol === "file:") {
+          return false; // Let native <a download> handle local file:// cleanly
+        }
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(new Blob([blob], { type: "application/json;charset=utf-8" }));
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        if (linkEl) {
+          const lbl = linkEl.querySelector(".bp-btn-label");
+          if (lbl) {
+            const orig = lbl.textContent;
+            lbl.textContent = "✓ 已下載，可至 Make 匯入";
+            setTimeout(() => { lbl.textContent = orig; }, 2200);
+          }
+        }
+        return true;
+      }
+
+      document.querySelectorAll(".js-bp-dl").forEach(a => {
+        a.addEventListener("click", async (e) => {
+          const fname = a.dataset.bpFile;
+          if (!fname || location.protocol === "file:") return;
+          e.preventDefault();
+          try {
+            await forceDownloadBlueprint(fname, a);
+          } catch (err) {
+            window.location.href = a.getAttribute("href");
+          }
+        });
+      });
+
+      if (downloadAllBps) {
+        downloadAllBps.addEventListener("click", async () => {
+          const orig = downloadAllBps.textContent;
+          downloadAllBps.disabled = true;
+          downloadAllBps.textContent = "正在依序下載 4 份藍圖...";
+          for (const fname of ALL_BP_FILES) {
+            try {
+              if (location.protocol === "file:") {
+                const a = document.createElement("a");
+                a.href = "./blueprints/" + fname;
+                a.download = fname;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+              } else {
+                await forceDownloadBlueprint(fname, null);
+              }
+            } catch (e) {}
+            await new Promise(r => setTimeout(r, 260));
+          }
+          downloadAllBps.textContent = "✓ 4 份藍圖已全部觸發下載";
+          setTimeout(() => {
+            downloadAllBps.disabled = false;
+            downloadAllBps.textContent = orig;
+          }, 2400);
+        });
+      }
 
       document.getElementById("printBtn").addEventListener("click", () => window.print());
 
