@@ -227,7 +227,7 @@ SLIDES = [
               <li><strong>設定 3 個關鍵欄位</strong>：
                 <span class="inline-kv">Connection: <code>Sign in with Google</code></span>
                 <span class="inline-kv">Limit: <code>1</code></span>
-                <span class="inline-kv">Show advanced settings → Subject: <code>【</code></span>
+                <span class="inline-kv">Show advanced settings → Subject: <code>測試</code></span>
               </li>
               <li><strong>按 <code>▶ Run once</code></strong> → 點擊右上角白色氣泡 <code>1</code> 檢查 <code>Bundle 1</code>。</li>
             </ol>
@@ -237,7 +237,7 @@ SLIDES = [
             <div class="mock-row"><span class="k">id</span><span class="v">194a8f2c...（組原信連結）</span></div>
             <div class="mock-row"><span class="k">fromName</span><span class="v">林小明</span></div>
             <div class="mock-row"><span class="k">fromEmail</span><span class="v">sender@gmail.com</span></div>
-            <div class="mock-row"><span class="k">subject</span><span class="v">【緊急】下週三簡報改期...</span></div>
+            <div class="mock-row"><span class="k">subject</span><span class="v">【測試-緊急】下週三簡報改期...</span></div>
             <div class="mock-row"><span class="k">snippet</span><span class="v">前段文字預覽</span></div>
             <div class="mock-row"><span class="k">fullTextBody</span><span class="v">完整純文字內文（餵 AI）</span></div>
           </div>
@@ -365,7 +365,7 @@ SLIDES = [
         <div class="cards-3">
           <div class="test-card tc-red">
             <div class="tc-head">測試信 #1｜緊急＋需歸檔</div>
-            <h4>【緊急】下週三跨部門簡報會議改期</h4>
+            <h4>【測試-緊急】下週三跨部門簡報會議改期</h4>
             <p>林小明通知改期至下週二 14:00，今天 17:00 前確認會議室與預算表。</p>
             <div class="tc-flags">
               <span class="flag on">need_notify: true</span>
@@ -374,7 +374,7 @@ SLIDES = [
           </div>
           <div class="test-card tc-violet">
             <div class="tc-head">測試信 #2｜一般歸檔信</div>
-            <h4>【會議紀錄】11 月行政月會決議事項</h4>
+            <h4>【測試-會議紀錄】11 月行政月會決議事項</h4>
             <p>陳小美寄發月會決議與新辦法，無需立即回覆，留存備查。</p>
             <div class="tc-flags">
               <span class="flag off">need_notify: false</span>
@@ -383,7 +383,7 @@ SLIDES = [
           </div>
           <div class="test-card tc-gray">
             <div class="tc-head">測試信 #3｜廣告雜訊信</div>
-            <h4>【限時優惠】年底文具團購全館 8 折</h4>
+            <h4>【測試-優惠】年底文具團購全館 8 折</h4>
             <p>快樂文具商城促銷活動，不通報、不建檔，僅留總表紀錄。</p>
             <div class="tc-flags">
               <span class="flag off">need_notify: false</span>
@@ -425,7 +425,7 @@ SLIDES = [
         </div>
         <div class="arch-canvas">
           <div class="arch-main-chain">
-            <div class="mod-node n-gmail"><span>#1</span><strong>Gmail</strong><small>Search Emails<br>Limit=1, Subject=【</small></div>
+            <div class="mod-node n-gmail"><span>#1</span><strong>Gmail</strong><small>Search emails<br>Limit=1, Subject=測試</small></div>
             <div class="arch-line"></div>
             <div class="mod-node n-ai"><span>#2</span><strong>Gemini AI</strong><small>3.5 Flash-Lite<br>JSON Mode, T=0.1</small></div>
             <div class="arch-line"></div>

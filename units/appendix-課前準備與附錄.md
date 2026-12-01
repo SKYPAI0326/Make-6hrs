@@ -111,7 +111,7 @@
 - [ ] **2. `System Instructions → Prompts` 顯示確認**：匯入 `01_行政信件處理中樞_母版.blueprint.json` 後，點開 `#2 Gemini` 確認 `System Instructions → Prompts` 裡的 8 欄位系統提示詞已正確展開顯示。
 - [ ] **3. Gmail（V4）模組欄位顯示名稱**：點開 `#1 Gmail: Search emails` 後方的映射面板，確認畫面上友善顯示名稱對應關係（`Subject`、`Full text body`、`From (name)`、`From (email)`、`Message ID`），必要時上課口頭對照提醒學員。
 - [ ] **4. Google Docs `Content` 欄換行實測**：已實測驗證含 `\n` 的 `doc_content` 寫入 `#7 Google Docs: Create a Document` 後可正常換行，不需改寫 `<br>`（開課前仍可抽測一次確認新版無異動）。
-- [ ] **5. `Subject = 【` 避開 Google 安全通知信實測**：確認測試信箱在完成 Sheets/Docs 授權收到 Google 安全性快訊後，`Subject = 【` 確實只撈出課程測試信，不會誤抓安全快訊。
+- [ ] **5. `Subject = 測試` 避開 Google 安全通知信實測**：確認測試信箱在完成 Sheets/Docs 授權收到 Google 安全性快訊後，`Subject = 測試`（Gmail 搜尋會忽略標點符號如 `【`，因此須用真實文字關鍵字）確實只撈出主旨含「測試」的課程測試信，不會誤抓安全快訊。
 - [ ] **6. 單元 6 `Gmail: Send an Email` HTML 呈現實測**：實測 `#4 Gmail` 選 `Raw HTML` 寄出日報後，收件匣能正確顯示彩色標題與項目符號，沒有露出現成的 `<h2>` 原始碼。
 - [ ] **7. 備妥「午休救援包」（4 份 `.blueprint.json` 下載連結）**：將 `blueprints/` 內 4 份已去敏藍圖放到課堂雲端共享連結（附短網址／QR Code）——萬一有學員上午單元 3 沒來得及跑完，午休一鍵匯入 `01_行政信件處理中樞_母版.blueprint.json`，下午單元 4～6 全班立刻重回同一起跑線！
 - [ ] **8. 備妥「Google Sheets 一鍵複製範本（`/copy` 連結）」**：在講師雲端硬碟預建一份含 **`信件紀錄`（11 欄）** 與 **`報修紀錄`（12 欄，L1=`報修地點/項目`）** 的標準試算表，設為「知道連結的人可檢視」並將網址尾端 `/edit` 改成 **`/copy`**——表頭貼錯或進度落後的學員點一下 3 秒建立副本，絕不卡關！
