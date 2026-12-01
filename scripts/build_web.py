@@ -75,7 +75,7 @@ BLUEPRINTS = [
         "tag": "母版 A · 單元 3",
         "title": "01_行政信件處理中樞_母版",
         "file": "01_行政信件處理中樞_母版.blueprint.json",
-        "desc": "7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs），可作為單元 4～5 改裝與課後延伸起點。",
+        "desc": "7 顆球單筆三路分流標準母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs），可作為單元 4～5 改裝與課後延伸起點。",
     },
     {
         "tag": "AI 改裝成品 · 單元 4–5",
@@ -369,7 +369,7 @@ def render_diagram_svg(plain_body: str):
     # 5. Unit 6: Handover Package Folder Tree
     if "部門AI自動化_交接包" in plain_body:
         items = [
-            (1, "folder", "01_黃金母版藍圖/", "可匯入 Make 的去敏母版資料夾"),
+            (1, "folder", "01_標準母版藍圖/", "可匯入 Make 的去敏母版資料夾"),
             (2, "json", "01_行政信件處理中樞_母版.blueprint.json", "單筆分流骨架"),
             (2, "json", "02_內部報修派工中樞.blueprint.json", "跨場景改裝成品"),
             (2, "json", "03_每日信件彙報_母版.blueprint.json", "多筆 HTML 彙報骨架"),
@@ -525,7 +525,7 @@ def render_blueprint_cards():
     return (
         '<section class="bp-section" id="blueprint-downloads" aria-labelledby="bp-heading">'
         '<div class="bp-header">'
-        '<h2 id="bp-heading">課堂 4 套黃金藍圖直接下載（已去敏，匯入 Make 補綁連線即用）</h2>'
+        '<h2 id="bp-heading">課堂 4 套範例藍圖直接下載（已去敏，匯入 Make 補綁連線即用）</h2>'
         '<p class="bp-sub">課堂對照成品或課後延伸複用時，直接點下方下載，在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁自己的連線與分頁即可執行。</p>'
         '</div>'
         f'<div class="bp-grid">{"".join(cards)}</div>'
@@ -687,7 +687,7 @@ def build():
   <title>Make 6 小時實戰班：互動式學員講義（Make × Gemini × Google Workspace）</title>
   <meta name="description" content="6 小時零基礎 Make 工作流自動化實戰課程完整互動講義：含 6 大單元、課前檢核、資安紅綠燈、一鍵複製提示詞與 4 套去敏 Make 藍圖下載。">
   <meta property="og:title" content="Make 6 小時實戰班：互動式學員講義">
-  <meta property="og:description" content="從零基礎到母版驅動 × LLM 改裝 JSON，一次帶走 3 條可跑流程、2 份黃金母版與職場交接包。">
+  <meta property="og:description" content="從零基礎到母版驅動 × LLM 改裝 JSON，一次帶走 3 條可跑流程、2 份標準母版與職場交接包。">
   <meta property="og:type" content="website">
   <style>
     :root {{

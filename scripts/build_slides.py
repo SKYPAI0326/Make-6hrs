@@ -19,7 +19,7 @@ SLIDES = [
         "unit": "開場",
         "label": "01 課程封面",
         "kind": "cover",
-        "notes": "【0:00 開場 2 分鐘】確認投影解析度與學員都已開啟網頁講義。提醒大家：今天不是來背程式，而是帶走「能自己跑的流程＋能用 AI 複製的母版」。",
+        "notes": "【0:00 開場 2 分鐘】確認投影解析度與學員都已開啟網頁講義。提醒大家：今天的目標是親手帶走「能自己跑的流程＋能交給 AI 改裝複用的母版」。",
         "body": """
         <div class="cover-grid">
           <div class="cover-main">
@@ -42,10 +42,10 @@ SLIDES = [
             </div>
             <div class="stat-block">
               <div class="stat-num">4<span class="stat-unit">套</span></div>
-              <div class="stat-label">去敏可匯入 Make 黃金藍圖</div>
+              <div class="stat-label">去敏可匯入 Make 範例藍圖</div>
             </div>
             <div class="stat-block">
-              <div class="stat-num">0<span class="stat-unit">門檻</span></div>
+              <div class="stat-num">0<span class="stat-unit">基礎</span></div>
               <div class="stat-label">免寫程式・個人 Gmail 直接授權</div>
             </div>
           </div>
@@ -57,7 +57,7 @@ SLIDES = [
         "unit": "開場",
         "label": "02 6 小時學習地圖",
         "kind": "standard",
-        "notes": "【開場總覽 3 分鐘】點出上下午節奏：上午慢而穩，手刻並存下黃金母版 A；午休備有救援母版確保全班起跑線一致；下午直接學最值錢的「母版＋AI 改裝」。",
+        "notes": "【開場總覽 3 分鐘】說明上下午節奏：上午放慢腳步，手刻並存下標準母版 A；午休備有救援母版確保全班進度一致；下午練習「母版＋AI 改裝」的職場複用法。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">COURSE ROADMAP</span>
@@ -65,11 +65,11 @@ SLIDES = [
         </div>
         <div class="roadmap-split">
           <div class="half-panel">
-            <div class="half-banner violet">上午場 3 小時｜建立底層心法與黃金母版 A</div>
+            <div class="half-banner violet">上午場 3 小時｜打好基礎觀念與標準母版 A</div>
             <div class="timeline-list">
               <div class="tl-item"><span class="tl-time">0:00–0:45</span><div><strong>單元 1｜工作流架構解析（45 分）</strong><p>四層骨架、Make 四名詞，跑通第 1 顆 Gmail 模組看懂 Bundle</p></div></div>
               <div class="tl-item"><span class="tl-time">0:45–1:30</span><div><strong>單元 2｜資料契約與欄位設計（45 分）</strong><p>建立 11 欄總表、8 欄位純 JSON 契約，AI Studio 實測 3 封信</p></div></div>
-              <div class="tl-item"><span class="tl-time">1:30–3:00</span><div><strong>單元 3｜實作範例流程 A 版（90 分）</strong><p>手刻 7 顆球三路分流，跑通 3 測試信並匯出第 1 份黃金母版</p></div></div>
+              <div class="tl-item"><span class="tl-time">1:30–3:00</span><div><strong>單元 3｜實作範例流程 A 版（90 分）</strong><p>手刻 7 顆球三路分流，跑通 3 測試信並匯出第 1 份標準母版</p></div></div>
             </div>
           </div>
           <div class="half-panel">
@@ -81,7 +81,7 @@ SLIDES = [
             </div>
           </div>
         </div>
-        <div class="bottom-strip">核心心法：<strong>不靠手拉從零重做</strong> — 把跑通的 <code>.blueprint.json</code> 與規則交給 LLM 改裝，才是 0 基礎回職場能持續複用的關鍵</div>
+        <div class="bottom-strip">核心做法：把跑通的 <code>.blueprint.json</code> 母版與講義規則交給 LLM 改裝，零基礎回到職場也能持續複製出新流程</div>
         """,
     },
     # 03
@@ -103,7 +103,7 @@ SLIDES = [
           <div class="check-card"><div class="num-badge">05</div><h3>Gemini 與試算表</h3><p>確認可開啟 <code>gemini.google.com</code> 與 <code>sheets.new</code></p></div>
         </div>
         <div class="callout-bar teal">
-          <strong>好消息：新版 Gmail V4 免設定 Google Cloud OAuth！</strong>
+          <strong>好消息：新版 Gmail V4 免設定 Google Cloud OAuth</strong>
           <span>Make 的 Gmail、Google Sheets、Google Docs 三者皆直接點 <code>Sign in with Google</code> 並勾選全部權限即可完成連線（每 6 個月按一次 <code>Reauthorize</code>）。</span>
         </div>
         """,
@@ -118,7 +118,7 @@ SLIDES = [
         <div class="section-layout">
           <div class="sec-meta">UNIT 01 · 0:00 – 0:45（45 分鐘）</div>
           <h1 class="sec-title">工作流架構解析</h1>
-          <p class="sec-lead">從「手動複製貼上問 AI」，升級為「會自己收信、判讀、分流與動作的自動化工廠」。</p>
+          <p class="sec-lead">把反覆手動複製貼上問 AI 的步驟，交給會自動收信、判讀、分流與執行的工作流。</p>
           <div class="sec-goals">
             <div class="goal-item"><span>01</span>看懂自動化四層骨架（來源 → 處理 → 控制 → 動作）</div>
             <div class="goal-item"><span>02</span>用白話記住 Make 四名詞（Scenario / Module / Bundle / Mapping）</div>
@@ -172,8 +172,8 @@ SLIDES = [
           </div>
         </div>
         <div class="compare-strip">
-          <div><strong>網頁版 Gemini</strong>：人當傳令兵 — 每次都要手動複製信件 → 貼給 AI → 再貼回試算表與信箱。</div>
-          <div><strong>Make ＋ Gemini</strong>：設定一次規則，機器自動完成「撈信 → 問 AI → 登記 → 通報 → 建檔」。</div>
+          <div><strong>網頁版 Gemini</strong>：每次手動複製信件 → 貼給 AI → 再貼回試算表與信箱。</div>
+          <div><strong>Make ＋ Gemini</strong>：設定一次規則，系統自動完成「撈信 → 問 AI → 登記 → 通報 → 建檔」。</div>
         </div>
         """,
     },
@@ -182,7 +182,7 @@ SLIDES = [
         "unit": "單元 1",
         "label": "06 Make 四大核心名詞",
         "kind": "standard",
-        "notes": "【8 分鐘】特別強調 Bundle 的核心觀念：「模組吐出幾個 Bundle，後面的模組預設就會跑幾次」— 所以單元 1～3 一律先設 Limit=1，避免一次洗版 10 封信。",
+        "notes": "【8 分鐘】特別強調 Bundle 的觀念：「模組吐出幾個 Bundle，後面的模組預設就會跑幾次」— 所以單元 1～3 一律先設 Limit=1，避免一次重複處理多封信。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 01 · VOCABULARY</span>
@@ -199,11 +199,11 @@ SLIDES = [
           </div>
           <div class="vocab-card highlight-v">
             <div class="vocab-top"><span class="vocab-en">Bundle</span><span class="vocab-zh">一筆完整資料包</span></div>
-            <p>執行後點圓球右上角「白色氣泡」看到的一包資料。<strong>吐出幾個 Bundle，後面就跑幾次！</strong></p>
+            <p>執行後點圓球右上角「白色氣泡」看到的一包資料。<strong>吐出幾個 Bundle，後面就會重複執行幾次。</strong></p>
           </div>
           <div class="vocab-card highlight-t">
             <div class="vocab-top"><span class="vocab-en">Mapping</span><span class="vocab-zh">點擊彩色欄位標籤</span></div>
-            <p>把上一顆球的輸出欄位點選進下一顆球（例 <code>1. subject</code>）。<strong>一律用點的，不要手打 <code>{{}}</code>！</strong></p>
+            <p>把上一顆球的輸出欄位點選進下一顆球（例 <code>1. subject</code>）。<strong>一律用滑鼠點選，不要手打 <code>{{}}</code>。</strong></p>
           </div>
         </div>
         """,
@@ -213,7 +213,7 @@ SLIDES = [
         "unit": "單元 1",
         "label": "07 單元 1 實作：第一顆 Gmail 與 Bundle",
         "kind": "standard",
-        "notes": "【15 分鐘實作＋5 分鐘排錯】降落傘提醒：若少數學員授權卡住，先投影帶看氣泡判讀，單元 2 建表空檔由助教補齊授權。",
+        "notes": "【15 分鐘實作＋5 分鐘排錯】控時預案：若少數學員授權卡住，先投影帶看氣泡判讀，單元 2 建表空檔由助教補齊授權。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 01 · HANDS-ON</span>
@@ -255,7 +255,7 @@ SLIDES = [
         <div class="section-layout">
           <div class="sec-meta">UNIT 02 · 0:45 – 1:30（45 分鐘）</div>
           <h1 class="sec-title">資料契約與欄位設計</h1>
-          <p class="sec-lead">先定「資料契約」，再接模組 —— 讓 AI 從愛聊天的實習生，變成只交制式表單的專業幕僚。</p>
+          <p class="sec-lead">先定「資料契約」，再接模組：明確約定欄位與格式，讓 AI 穩定交出軟體讀得懂的制式表單。</p>
           <div class="sec-goals">
             <div class="goal-item"><span>01</span>建立「原始事實直連、AI 只做判斷與加工」的分工原則</div>
             <div class="goal-item"><span>02</span>完成 Google Sheets <code>01_行政信件追蹤總表</code>（A1:K1 共 11 欄）</div>
@@ -273,14 +273,14 @@ SLIDES = [
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 02 · DATA CONTRACT</span>
-          <h2>黃金分工原則 ＋ 看懂純 JSON（你不用寫，只需監督 LLM）</h2>
+          <h2>基本分工原則 ＋ 驗收純 JSON（AI 負責寫，你負責把關）</h2>
         </div>
         <div class="split-2">
           <div class="panel-card">
             <h3>誰該負責什麼欄位？</h3>
             <div class="role-box violet-soft">
               <div class="role-title">Gmail 模組原值（直接 Mapping）</div>
-              <p>處理時間、寄件人姓名／信箱、主旨、信件 ID 連結。<br><strong>不讓 AI 重複抄寫</strong> — 省額度、零幻覺。</p>
+              <p>處理時間、寄件人姓名／信箱、主旨、信件 ID 連結。<br><strong>不讓 AI 重複抄寫</strong>，省額度也不會抄錯。</p>
             </div>
             <div class="role-box teal-soft">
               <div class="role-title">Gemini AI 產出（8 欄位契約）</div>
@@ -288,7 +288,7 @@ SLIDES = [
             </div>
           </div>
           <div class="panel-card">
-            <h3>你不需要會寫 JSON，但要能監督 LLM 輸出</h3>
+            <h3>JSON 交給 AI 寫，你只要會看這 4 個驗收點</h3>
             <div class="code-compare ok">
               <div class="cc-label">✅ 合格輸出：頭是 {、尾是 }、布林無引號、尾行無逗號</div>
               <pre>{
@@ -399,12 +399,12 @@ SLIDES = [
         "unit": "單元 3",
         "label": "12 單元 3：實作範例流程（A 版）",
         "kind": "section",
-        "notes": "【1:30–3:00 單元 3，90 分鐘】上午壓軸！分段驗收是關鍵：接完 #2 測一次、接完 #3 測一次、接完路線 1 再測一次，不要 7 顆球全接完才按 Run。",
+        "notes": "【1:30–3:00 單元 3，90 分鐘】上午主要實作！分段驗收是關鍵：接完 #2 測一次、接完 #3 測一次、接完路線 1 再測一次，不要 7 顆球全接完才按 Run。",
         "body": """
         <div class="section-layout">
           <div class="sec-meta">UNIT 03 · 1:30 – 3:00（90 分鐘）</div>
           <h1 class="sec-title">實作範例流程（A 版）</h1>
-          <p class="sec-lead">手把手拼出 7 顆球「行政信件處理中樞」，完成三路分流驗收並匯出第 1 份黃金母版。</p>
+          <p class="sec-lead">一步步拼出 7 顆球「行政信件處理中樞」，完成三路分流驗收並匯出第 1 份標準母版。</p>
           <div class="sec-goals">
             <div class="goal-item"><span>01</span>串接 <code>#2 Gemini</code>（JSON 模式）＋ <code>#3 Parse JSON</code>（拆箱 8 欄位）</div>
             <div class="goal-item"><span>02</span>鋪設 <code>#4 Router</code> 三路分流（Sheets 必寫／Gmail 通報／Docs 建檔）</div>
@@ -475,17 +475,17 @@ SLIDES = [
               <li><strong>User Message</strong>：用 Mapping 點進 <code>1. From (name)</code>、<code>1. From (email)</code>、<code>1. Subject</code>、<code>1. Full text body</code>。</li>
               <li><strong>進階防呆必開</strong>：開啟 <code>Show advanced settings</code> → <code>Temperature = 0.1</code>、<code>Response Format = JSON Output</code>。</li>
             </ul>
-            <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡看到一整包 <code>{...}</code> 純文字！</div>
+            <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡看到一整包 <code>{...}</code> 純文字。</div>
           </div>
           <div class="panel-card">
             <div class="step-badge teal">#3 JSON: Parse JSON（為什麼不能省略？）</div>
-            <p class="lead-note">#2 吐出的是一整陀「字串」；沒有 #3 拆箱，Google Sheets 無法把摘要、分類、優先度各自塞進對應格子！</p>
+            <p class="lead-note">#2 吐出的是一整段「文字」；沒有 #3 拆箱，Google Sheets 沒辦法把摘要、分類、優先度各自塞進對應格子。</p>
             <ol class="clean-list">
               <li>在 <strong>Data structure</strong> 點 <code>Add</code> → 命名 <code>行政信件AI輸出結構</code>。</li>
               <li>點 <strong>Generator</strong> → 貼入講義的 8 欄位範例 JSON → 按 <code>Save</code>。</li>
               <li>在 <strong>JSON string</strong> 點選 <code>2. Candidates[]: Content.Parts[]: Text</code> 彩色標籤。</li>
             </ol>
-            <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡出現 8 個獨立欄位（<code>need_notify</code> 為布林勾勾）！</div>
+            <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡出現 8 個獨立欄位（<code>need_notify</code> 為布林值）。</div>
           </div>
         </div>
         """,
@@ -495,7 +495,7 @@ SLIDES = [
         "unit": "單元 3",
         "label": "15 三路分流：#4 Router 與 Filter 警衛",
         "kind": "standard",
-        "notes": "【30 分鐘實作】強調 Make Router 的特性：不是 if-else 只走一條，而是「三條獨立檢查、符合就同時走」— 所以緊急＋歸檔信會三條全亮！另外記得設 Filter 選 Boolean operators: Equal to true。",
+        "notes": "【30 分鐘實作】強調 Make Router 的特性：三條路線各自獨立檢查、符合條件就會同時執行（不像 if-else 只走一條）— 所以緊急＋歸檔信會三條全亮！另外記得設 Filter 選 Boolean operators: Equal to true。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 03 · BUILD STEP 3</span>
@@ -507,21 +507,21 @@ SLIDES = [
             <h3>#5 Google Sheets</h3>
             <div class="rc-filter">無 Filter（100% 執行）</div>
             <p>指定 <code>01_行政信件追蹤總表</code> → <code>信件紀錄</code>，將 A–J 欄對應原值與 <code>#3</code> 彩色標籤（K 欄留空）。</p>
-            <div class="rc-tip">接完路線 1 先測跑一次，確認試算表長出新列！</div>
+            <div class="rc-tip">接完路線 1 先測跑一次，確認試算表新增一列。</div>
           </div>
           <div class="route-card r2">
             <div class="rc-tag">路線 2 · 緊急通報</div>
             <h3>#6 Gmail: Send</h3>
             <div class="rc-filter">Filter：<code>3. need_notify</code> <br>Boolean Equal to <code>true</code></div>
             <p>To 填自己信箱、Subject 填 <code>【緊急通報】{{1.subject}}</code>、Content 放 <code>3. notify_body</code>＋原信連結。</p>
-            <div class="rc-tip">條件運算子必選 Boolean，不要選成文字！</div>
+            <div class="rc-tip">條件運算子必選 Boolean，不要選成文字。</div>
           </div>
           <div class="route-card r3">
             <div class="rc-tag">路線 3 · 正式存檔</div>
             <h3>#7 Google Docs</h3>
             <div class="rc-filter">Filter：<code>3. need_doc</code> <br>Boolean Equal to <code>true</code></div>
             <p>Name 填 <code>【信件歸檔】{{1.subject}}</code>，Content 組合摘要、下一步與 <code>3. doc_content</code>。</p>
-            <div class="rc-tip">確認雲端硬碟自動長出正式 Google 文件！</div>
+            <div class="rc-tip">確認雲端硬碟自動建立正式 Google 文件。</div>
           </div>
         </div>
         """,
@@ -529,13 +529,13 @@ SLIDES = [
     # 16
     {
         "unit": "單元 3",
-        "label": "16 三輪驗收與匯出黃金母版 A",
+        "label": "16 三輪驗收與匯出標準母版 A",
         "kind": "standard",
-        "notes": "【15 分鐘收尾】提醒：先按 Ctrl+S / Cmd+S 存檔，再點底部 ... → Export Blueprint 存成 01_行政信件處理中樞_母版.blueprint.json。午休救援包：沒跑完的同學午休直接從網頁下載母版 A 匯入！",
+        "notes": "【15 分鐘收尾】提醒：先按 Ctrl+S / Cmd+S 存檔，再點底部 ... → Export Blueprint 存成 01_行政信件處理中樞_母版.blueprint.json。沒跑完的同學午休可直接從網頁下載母版 A 匯入。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 03 · VERIFY &amp; EXPORT</span>
-          <h2>三輪實戰驗收 ＋ 匯出第 1 份黃金母版</h2>
+          <h2>三輪實戰驗收 ＋ 匯出第 1 份標準母版</h2>
         </div>
         <table class="deck-table big-matrix">
           <thead>
@@ -548,7 +548,7 @@ SLIDES = [
           </tbody>
         </table>
         <div class="callout-bar violet">
-          <strong>午休前最關鍵一步：匯出黃金母版！</strong>
+          <strong>午休前最後一步：匯出標準母版</strong>
           <span>先按 <code>Ctrl+S / Cmd+S</code> 存檔 → 點底部工具列 <code>... (More)</code> → <code>Export Blueprint</code> → 命名為 <code>01_行政信件處理中樞_母版.blueprint.json</code>。</span>
         </div>
         """,
@@ -558,7 +558,7 @@ SLIDES = [
         "unit": "單元 4",
         "label": "17 單元 4：AI 協同設計",
         "kind": "section",
-        "notes": "【3:00–4:00 單元 4，60 分鐘】下午正式切換維度：教大家怎麼當「設計主管」，拿現成母版＋規則叫 AI 幫你規劃新流程，而不是從零瞎摸。",
+        "notes": "【3:00–4:00 單元 4，60 分鐘】下午進入職場複用階段：帶大家當「設計主管」，拿現成母版＋規則請 AI 協助規劃新流程。",
         "body": """
         <div class="section-layout">
           <div class="sec-meta">UNIT 04 · 3:00 – 4:00（60 分鐘）</div>
@@ -577,27 +577,27 @@ SLIDES = [
         "unit": "單元 4",
         "label": "18 為什麼不能空手叫 AI 寫流程？",
         "kind": "standard",
-        "notes": "【15 分鐘】用裝潢房子比喻講透：直接叫 AI 從零寫 Make 藍圖一定爆紅（模組代碼、欄位格式全憑空捏造）；給它現成跑通的母版當「房屋結構圖」，AI 只需要改室內裝潢！",
+        "notes": "【15 分鐘】用裝潢房子比喻說明：直接叫 AI 從零寫 Make 藍圖容易匯入失敗（模組代碼、欄位格式常捏造）；給它現成跑通的母版當「房屋結構圖」，AI 只需要改室內裝潢。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 04 · TEMPLATE-DRIVEN AI</span>
-          <h2>裝潢房子心法：先拿「結構圖」畫施工清單，再動工</h2>
+          <h2>用裝潢房子來理解：先拿「結構圖」畫施工清單，再動工</h2>
         </div>
         <div class="split-2">
           <div class="panel-card">
             <h3>空手問 AI ❌ vs. 餵三件套 ✅</h3>
             <div class="role-box warn-soft">
-              <div class="role-title">❌ 空手許願：「幫我寫一個 Make 報修流程 JSON」</div>
+              <div class="role-title">❌ 什麼都不附直接問：「幫我寫一個 Make 報修流程 JSON」</div>
               <p>AI 會捏造舊版模組代碼、錯誤連線格式、缺漏 <code>metadata</code>，匯入直接報錯。</p>
             </div>
             <div class="role-box teal-soft">
               <div class="role-title">✅ 餵三件套：「請照這份母版骨架，先列改裝清單」</div>
-              <p>骨架 100% 是 Make 剛匯出的合法結構，AI 只需專注改業務規則與欄位契約！</p>
+              <p>骨架 100% 是 Make 剛匯出的合法結構，AI 只需專注改業務規則與欄位契約。</p>
             </div>
           </div>
           <div class="panel-card">
             <h3>交給 AI 的「三件套素材」</h3>
-            <div class="kit-item"><span>1</span><div><strong>黃金母版檔</strong><p>上傳 <code>01_行政信件處理中樞_母版.blueprint.json</code></p></div></div>
+            <div class="kit-item"><span>1</span><div><strong>標準母版檔</strong><p>上傳 <code>01_行政信件處理中樞_母版.blueprint.json</code></p></div></div>
             <div class="kit-item"><span>2</span><div><strong>改裝紅線規則</strong><p>明確限定：不動模組代碼、不動連線、本輪只規劃不吐 JSON</p></div></div>
             <div class="kit-item"><span>3</span><div><strong>新業務需求表</strong><p>明確給出分類詞彙、新增欄位與輸出標題前綴</p></div></div>
           </div>
@@ -638,13 +638,13 @@ SLIDES = [
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 04 · REVIEW GATE</span>
-          <h2>別照單全收！動工前必抓 AI 的「4 大規劃盲點」</h2>
+          <h2>動工前先檢查 AI 的「4 大常見規劃盲點」</h2>
         </div>
         <div class="grid-2x2">
           <div class="blind-card"><div class="b-num">盲點 01</div><h3>漏開新分頁或撞壞舊欄位</h3><p>直接改原本的 <code>信件紀錄</code> 塞欄位 → 應另開 <code>報修紀錄</code> 並把新欄位放最右側 <code>L 欄</code>。</p></div>
           <div class="blind-card"><div class="b-num">盲點 02</div><h3>只改提示詞，忘了改 Parse JSON</h3><p>AI 吐出第 9 欄 <code>location_or_item</code>，但 <code>#3 Data structure</code> 沒加，後面就點不到標籤。</p></div>
           <div class="blind-card"><div class="b-num">盲點 03</div><h3>漏改舊情境殘留文案</h3><p>主旨還是寫 <code>【緊急通報】</code> 或 <code>【信件歸檔】</code>，沒換成報修派工用語。</p></div>
-          <div class="blind-card"><div class="b-num">盲點 04</div><h3>亂動 Filter 導致邏輯打架</h3><p>沒必要去改 <code>#4 Router</code> 條件——沿用布林開關 <code>need_notify</code> / <code>need_doc</code> 最穩！</p></div>
+          <div class="blind-card"><div class="b-num">盲點 04</div><h3>亂動 Filter 導致邏輯打架</h3><p>不用改 <code>#4 Router</code> 條件，沿用布林開關 <code>need_notify</code> / <code>need_doc</code> 最穩定。</p></div>
         </div>
         <div class="bottom-strip">課後延伸工具（收錄於講義單元 4）：只要填寫「<strong>5 格需求表</strong>」＋貼上萬用提示詞，任何部門流程都能照此複製。</div>
         """,
@@ -654,16 +654,16 @@ SLIDES = [
         "unit": "單元 5",
         "label": "21 單元 5：JSON 修改與除錯",
         "kind": "section",
-        "notes": "【4:00–5:00 單元 5，60 分鐘】本課含金量最高的小時：先搞懂兩種 JSON、學安全改寫與防呆存檔，再親手體驗「匯入 → 3 步體檢 → 爆紅抓藥閉環」。",
+        "notes": "【4:00–5:00 單元 5，60 分鐘】本課最實用的一小時：先分清兩種 JSON、學安全改寫與純文字存檔，再實際演練「匯入 → 3 步體檢 → 貼給 AI 除錯」。",
         "body": """
         <div class="section-layout">
           <div class="sec-meta">UNIT 05 · 4:00 – 5:00（60 分鐘）</div>
           <h1 class="sec-title">JSON 修改與除錯</h1>
-          <p class="sec-lead">雙層實戰：排掉資料層 JSON 雷區，並讓 LLM 安全改寫整份 <code>.blueprint.json</code> 匯入跑通。</p>
+          <p class="sec-lead">雙層實作：排除資料層 JSON 常見錯誤，並讓 LLM 安全改寫 <code>.blueprint.json</code> 匯入跑通。</p>
           <div class="sec-goals">
-            <div class="goal-item"><span>01</span>分清「資料層 JSON」與「藍圖層 JSON」，掌握 4 大常見病症解法</div>
-            <div class="goal-item"><span>02</span>嚴守藍圖「安全區 vs. 絕對禁區」，用 LLM 改出 <code>02_內部報修派工中樞</code></div>
-            <div class="goal-item"><span>03</span>完成匯入 3 步體檢 ＋ 學會收集「除錯 3 寶」讓 AI 精準抓藥</div>
+            <div class="goal-item"><span>01</span>分清「資料層 JSON」與「藍圖層 JSON」，掌握 4 大常見錯誤解法</div>
+            <div class="goal-item"><span>02</span>嚴守藍圖「安全區 vs. 不可改區」，用 LLM 改出 <code>02_內部報修派工中樞</code></div>
+            <div class="goal-item"><span>03</span>完成匯入 3 步體檢 ＋ 學會收集「除錯 3 寶」讓 AI 協助修正</div>
           </div>
         </div>
         """,
@@ -692,7 +692,7 @@ SLIDES = [
             </div>
           </div>
           <table class="deck-table compact">
-            <thead><tr><th>資料層常見病症</th><th>爆紅線索</th><th>一鍵根治做法</th></tr></thead>
+            <thead><tr><th>資料層常見錯誤</th><th>錯誤線索</th><th>解決方法</th></tr></thead>
             <tbody>
               <tr><td><strong>包了 Markdown 符號</strong></td><td><code>Unexpected token `</code></td><td>開啟 <code>Response Format = application/json</code></td></tr>
               <tr><td><strong>布林值加了雙引號</strong></td><td>Router Filter 永遠不通過</td><td>提示詞禁加引號；確認輸出是 <code>true</code> 非 <code>"true"</code></td></tr>
@@ -726,7 +726,7 @@ SLIDES = [
             </ul>
           </div>
           <div class="zone-card danger">
-            <div class="zone-head">⛔ 絕對禁區（改了匯入必爆紅！）</div>
+            <div class="zone-head">⛔ 絕對禁區（改錯會導致匯入失敗）</div>
             <ul>
               <li><strong><code>module</code> 模組代碼</strong>：例如 <code>gemini-ai:createACompletionGeminiPro</code></li>
               <li><strong><code>version</code> 與 <code>id</code> 編號</strong>：改動編號會讓所有 <code>{{1.xxx}}</code>、<code>{{3.xxx}}</code> 全斷鏈</li>
@@ -743,27 +743,27 @@ SLIDES = [
         "unit": "單元 5",
         "label": "24 LLM 改寫、匯入 3 步體檢與除錯 3 寶",
         "kind": "standard",
-        "notes": "【37 分鐘實戰＋除錯閉環】降落傘：若有學員卡在純文字副檔名存檔（存成 .json.txt），直接讓他從網頁下載 02_內部報修派工中樞.blueprint.json 繼續完成匯入 3 步體檢與測試信驗收。",
+        "notes": "【37 分鐘實作＋除錯流程】控時預案：若有學員卡在純文字副檔名存檔（存成 .json.txt），直接讓他從網頁下載 02_內部報修派工中樞.blueprint.json 繼續完成匯入 3 步體檢與測試信驗收。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 05 · IMPORT &amp; DEBUG LOOP</span>
-          <h2>改寫匯入「3 步體檢」＋ Make 爆紅「除錯 3 寶」</h2>
+          <h2>改寫匯入「3 步體檢」＋ Make 出錯「除錯 3 寶」</h2>
         </div>
         <div class="split-2">
           <div class="panel-card">
             <h3>匯入新藍圖後，固定做這 3 步體檢</h3>
             <div class="kit-item"><span>1</span><div><strong>補綁個人連線（驚嘆號圓球）</strong><p>依序點開 Gmail、Gemini、Sheets、Docs 選回自己帳號，確認模型為 <code>Gemini 3.5 Flash-Lite</code>。</p></div></div>
             <div class="kit-item"><span>2</span><div><strong>指向新分頁與收件人</strong><p><code>#5 Sheets</code> 改選 <code>報修紀錄</code>（確認 A–L 欄對齊）；<code>#6 Gmail</code> 改填自己信箱。</p></div></div>
-            <div class="kit-item"><span>3</span><div><strong>同步 #3 Data structure</strong><p>新建 <code>報修派工AI輸出結構</code> 貼入 9 欄範例，寄出報修測試信按 Run 驗收！</p></div></div>
+            <div class="kit-item"><span>3</span><div><strong>同步 #3 Data structure</strong><p>新建 <code>報修派工AI輸出結構</code> 貼入 9 欄範例，寄出報修測試信按 Run 驗收。</p></div></div>
           </div>
           <div class="panel-card dark-card">
-            <h3>爆紅別慌！收集「除錯 3 寶」貼回給 AI</h3>
+            <h3>出現紅字別慌，收集「除錯 3 寶」貼回給 AI</h3>
             <ol class="dark-steps">
-              <li><strong>哪顆球爆紅</strong>：模組編號與名稱（例 <code>#3 Parse JSON</code>）</li>
+              <li><strong>哪顆球出錯</strong>：模組編號與名稱（例 <code>#3 Parse JSON</code>）</li>
               <li><strong>完整紅字錯誤訊息</strong>：直接複製 Make 彈出的英文 Error 原文</li>
               <li><strong>上一顆球的 Output</strong>：點前顆球白色氣泡，複製實際吐出的資料</li>
             </ol>
-            <div class="dark-tip">不要只問「壞了怎麼辦」— 貼上這 3 寶＋講義急救提示詞，AI 一次就能精準指出修哪一格！</div>
+            <div class="dark-tip">把這 3 寶搭配講義急救提示詞一起貼給 AI，通常一輪就能指出要修改哪一格。</div>
           </div>
         </div>
         """,
@@ -780,7 +780,7 @@ SLIDES = [
           <h1 class="sec-title">流程變體與交接</h1>
           <p class="sec-lead">學會多筆彙整變體、排程防呆、額度控管與資安紅綠燈，帶走能交給同事接手的標準交接包。</p>
           <div class="sec-goals">
-            <div class="goal-item"><span>01</span>看懂 3 大黃金骨架（單筆三路／每日 HTML 日報／批次陣列進階）</div>
+            <div class="goal-item"><span>01</span>看懂 3 種常用骨架（單筆三路／每日 HTML 日報／批次陣列進階）</div>
             <div class="goal-item"><span>02</span>完成 4 顆球 <code>03_每日信件彙報</code>（HTML 日報）並匯出第 2 份母版</div>
             <div class="goal-item"><span>03</span>掌握上線 3 大防呆、1,000 次額度帳本、資安紅綠燈與交接 5 件套</div>
           </div>
@@ -790,13 +790,13 @@ SLIDES = [
     # 26
     {
         "unit": "單元 6",
-        "label": "26 三大黃金骨架與 03_每日信件彙報",
+        "label": "26 三種常用骨架與 03_每日信件彙報",
         "kind": "standard",
-        "notes": "【30 分鐘】降落傘：若 5:30 剩餘時間不足 25 分鐘，將「手拉 4 顆球」改為直接匯入 03_每日信件彙報_母版.blueprint.json 補連線跑出 HTML 日報，省下 12 分鐘保住上線防呆與交接壓軸！",
+        "notes": "【30 分鐘】控時預案：若 5:30 剩餘時間不足 25 分鐘，將「手拉 4 顆球」改為直接匯入 03_每日信件彙報_母版.blueprint.json 補連線跑出 HTML 日報，可省下 12 分鐘保住上線防呆與交接重點。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 06 · VARIANTS &amp; DAILY DIGEST</span>
-          <h2>行政自動化 3 大黃金骨架 × 4 顆球手做 HTML 日報</h2>
+          <h2>行政自動化 3 種常用骨架 × 4 顆球手做 HTML 日報</h2>
         </div>
         <div class="cards-3">
           <div class="skel-card">
@@ -809,7 +809,7 @@ SLIDES = [
             <div class="sk-badge">骨架 B1 · 母版 03（本節實作）</div>
             <h3>4 顆球每日 HTML 日報</h3>
             <p><code>Gmail(5)</code> → <code>Text Aggregator</code> → <code>Gemini(HTML)</code> → <code>Gmail(Raw HTML)</code></p>
-            <div class="sk-use">裝訂機把 5 封信合 1 份，AI 只叫 1 次，寄出主管愛看的彩色日報！</div>
+            <div class="sk-use">裝訂機把 5 封信合 1 份，AI 只叫 1 次，寄出清楚好讀的彩色日報。</div>
           </div>
           <div class="skel-card">
             <div class="sk-badge">骨架 B2 · 進階 04</div>
@@ -839,7 +839,7 @@ SLIDES = [
           <div class="panel-card">
             <h3>上線必檢 3 大防呆 ＋ 1,000 次額度帳本</h3>
             <ul class="clean-list">
-              <li><strong>防重複洗版</strong>：Gmail 查詢改勾 <code>Only unread</code>（或搭已讀標記）。</li>
+              <li><strong>防重複寄信</strong>：Gmail 查詢改勾 <code>Only unread</code>（或搭已讀標記）。</li>
               <li><strong>防單次爆量</strong>：<code>Limit</code> 控在 <code>5–10</code>，避免連假後一口氣吃光額度。</li>
               <li><strong>防靜默停機</strong>：Make 連續失敗 3 次會自動關閉排程，必看錯誤通知信。</li>
               <li><strong>免費額度精算</strong>：<code>03 每日彙報</code> 每天跑 1 次 × 4 顆球 ≈ <strong>每月僅 120 次</strong>（免費 1,000 次綽綽有餘，超額只暫停不扣款）。</li>
@@ -869,7 +869,7 @@ SLIDES = [
           <div class="ho-box">
             <div class="ho-num">01</div>
             <h4>4 套去敏 Make 藍圖</h4>
-            <p><code>01</code> 黃金母版 A、<code>02</code> 報修派工、<code>03</code> 每日 HTML 彙報、<code>04</code> 批次進階版</p>
+            <p><code>01</code> 標準母版 A、<code>02</code> 報修派工、<code>03</code> 每日 HTML 彙報、<code>04</code> 批次進階版</p>
           </div>
           <div class="ho-box">
             <div class="ho-num">02</div>
@@ -889,8 +889,8 @@ SLIDES = [
         </div>
         <div class="closing-cta">
           <div>
-            <h3>下一步行動：挑一件你每週重複做超過 30 分鐘的行政信件任務</h3>
-            <p>填入講義「5 格需求表」→ 附上今天的黃金母版 → 交給 AI 改裝，本週就讓它幫你省下第一小時！</p>
+            <h3>下一步行動：挑一件每週重複做超過 30 分鐘的行政信件任務</h3>
+            <p>填入講義「5 格需求表」→ 附上今天的標準母版 → 交給 AI 改裝，本週就能做出你的第一個職場自動化流程。</p>
           </div>
           <div class="closing-links">
             <a class="cta-btn primary" href="./index.html">開啟完整互動講義</a>
@@ -903,11 +903,11 @@ SLIDES = [
 
 
 # Exact mapping from 1-indexed slide number to (display range, target physical PDF page)
-# Verified directly against web/Make-6hrs-學員講義.pdf (53 pages: p.1 Cover, p.2-53 Body).
+# Verified directly against web/Make-6hrs-學員講義.pdf (52 pages: p.1 Cover, p.2-52 Body).
 PDF_REFS = {
     1:  ("p.1", 1),
     2:  ("p.1（目錄）", 1),
-    3:  ("p.50–51", 50),
+    3:  ("p.49–50", 49),
     4:  ("p.2–7", 2),
     5:  ("p.2–3", 2),
     6:  ("p.4", 4),
@@ -925,14 +925,14 @@ PDF_REFS = {
     18: ("p.27–28", 27),
     19: ("p.28–30", 28),
     20: ("p.30–32", 30),
-    21: ("p.33–41", 33),
+    21: ("p.33–40", 33),
     22: ("p.33–34", 33),
     23: ("p.34", 34),
-    24: ("p.35–41", 35),
-    25: ("p.42–49", 42),
-    26: ("p.42–46", 42),
-    27: ("p.46–47、53", 46),
-    28: ("p.47–50", 47),
+    24: ("p.35–40", 35),
+    25: ("p.41–48", 41),
+    26: ("p.41–45", 41),
+    27: ("p.45–46、52", 45),
+    28: ("p.46–49", 46),
 }
 
 
