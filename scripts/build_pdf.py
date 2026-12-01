@@ -436,8 +436,8 @@ def build_print_html(toc_pages: dict | None = None):
     # Extract all unit panels verbatim, transforming only interactive UI chrome
     panels_html = []
     for panel in soup.select(".unit-panel"):
-        # Remove copy buttons and unit pagers
-        for el in panel.select(".copy-btn, .unit-pager"):
+        # Remove copy buttons, unit pagers, and web-only rescue/modal UI
+        for el in panel.select(".copy-btn, .unit-pager, .web-only"):
             el.decompose()
 
         # Replace download button inside bp-card with explicit filename badge

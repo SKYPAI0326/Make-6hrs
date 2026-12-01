@@ -97,6 +97,33 @@ BLUEPRINTS = [
     },
 ]
 
+UNIT_RESCUE_MAP = {
+    "unit-3": {
+        "badge": "跟不上救援包 · 單元 3",
+        "title": "手拉模組跟不上或想直接對照成品？一鍵下載 JSON 藍圖匯入 Make",
+        "hint": "在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入後，補綁自己的連線、選取總表並將 #6 收件人改為自己的 Gmail 即可跑通。",
+        "indices": [0],
+    },
+    "unit-4": {
+        "badge": "母版起點下載 · 單元 4",
+        "title": "上午母版還沒匯出？直接下載母版 A（.blueprint.json）餵給 Gemini 規劃改裝",
+        "hint": "下載後直接上傳給網頁版 Gemini，搭配本單元規劃提示詞即可產出修改清單。",
+        "indices": [0],
+    },
+    "unit-5": {
+        "badge": "跟不上救援包 · 單元 5",
+        "title": "AI 改寫或純文字存檔卡住了？直接下載本單元改裝成品匯入 Make",
+        "hint": "匯入 <code>02_內部報修派工中樞</code> 後，照本單元「匯入後 3 步體檢」補連線、對接 <code>報修紀錄</code> 分頁與改收件信箱即可一次跑通。",
+        "indices": [1, 0],
+    },
+    "unit-6": {
+        "badge": "變體成品下載 · 單元 6",
+        "title": "想直接體驗每日 HTML 日報或 9 顆球批次進階版？點下方下載 JSON 藍圖匯入 Make",
+        "hint": "在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁連線與收件人即可立刻試跑。",
+        "indices": [2, 3],
+    },
+}
+
 md = MarkdownIt("gfm-like", {"html": True, "breaks": False, "linkify": False})
 
 
@@ -490,8 +517,8 @@ def render_blueprint_cards():
   <div class="bp-tag">{html.escape(bp["tag"])}</div>
   <div class="bp-title">{html.escape(bp["title"])}</div>
   <p class="bp-desc">{html.escape(bp["desc"])}</p>
-  <a class="bp-btn" href="{html.escape(href)}" download="{html.escape(bp["file"])}">
-    <span aria-hidden="true">⬇</span> 下載 .blueprint.json
+  <a class="bp-btn js-bp-dl" href="{html.escape(href)}" download="{html.escape(bp["file"])}" data-bp-file="{html.escape(bp["file"])}">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
 </div>'''
         )
@@ -504,6 +531,70 @@ def render_blueprint_cards():
         f'<div class="bp-grid">{"".join(cards)}</div>'
         '</section>'
     )
+
+
+def render_unit_rescue_bar(sec_id: str) -> str:
+    cfg = UNIT_RESCUE_MAP.get(sec_id)
+    if not cfg:
+        return ""
+    btns = []
+    for idx in cfg["indices"]:
+        bp = BLUEPRINTS[idx]
+        href = f'./blueprints/{bp["file"]}'
+        btns.append(
+            f'<a class="rescue-btn js-bp-dl" href="{html.escape(href)}" download="{html.escape(bp["file"])}" data-bp-file="{html.escape(bp["file"])}">'
+            f'<span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 {html.escape(bp["title"])}.blueprint.json</span></a>'
+        )
+    btns.append(
+        '<button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button>'
+    )
+    return (
+        f'<aside class="unit-rescue web-only" aria-label="{html.escape(cfg["badge"])}">'
+        f'<div class="rescue-top"><span class="rescue-badge">{html.escape(cfg["badge"])}</span>'
+        f'<strong>{html.escape(cfg["title"])}</strong></div>'
+        f'<p class="rescue-hint">{cfg["hint"]}</p>'
+        f'<div class="rescue-actions">{"".join(btns)}</div>'
+        '</aside>'
+    )
+
+
+def render_blueprint_modal() -> str:
+    cards = []
+    for bp in BLUEPRINTS:
+        href = f'./blueprints/{bp["file"]}'
+        cards.append(
+            f'''<div class="bp-modal-card">
+  <div class="bp-tag">{html.escape(bp["tag"])}</div>
+  <div class="bp-title">{html.escape(bp["title"])}</div>
+  <p class="bp-desc">{html.escape(bp["desc"])}</p>
+  <a class="bp-btn js-bp-dl" href="{html.escape(href)}" download="{html.escape(bp["file"])}" data-bp-file="{html.escape(bp["file"])}">
+    <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
+  </a>
+</div>'''
+        )
+    return f'''<div class="bp-modal web-only" id="bpModal" role="dialog" aria-modal="true" aria-labelledby="bpModalTitle" hidden>
+  <div class="bp-modal-backdrop" id="bpModalBackdrop"></div>
+  <div class="bp-modal-dialog">
+    <div class="bp-modal-head">
+      <div>
+        <div class="rescue-badge">MAKE BLUEPRINT RESCUE KIT</div>
+        <h2 id="bpModalTitle">JSON 藍圖直接下載（跟不上也能一鍵匯入 Make）</h2>
+      </div>
+      <button type="button" class="bp-modal-close" id="bpModalClose" aria-label="關閉視窗">✕</button>
+    </div>
+    <div class="bp-modal-steps">
+      <strong>3 步匯入 Make：</strong>
+      <span>① 點下方下載 <code>.blueprint.json</code></span>
+      <span>② Make 空白畫布底部點 <code>... → Import Blueprint</code></span>
+      <span>③ 補綁連線、選取試算表並刪除 <code>#6</code> 預設 <code>your-email@gmail.com</code> 改填自己信箱</span>
+    </div>
+    <div class="bp-modal-grid">{"".join(cards)}</div>
+    <div class="bp-modal-foot">
+      <button type="button" class="bp-btn primary-all" id="downloadAllBps">⬇ 一次下載全部 4 份藍圖</button>
+      <span class="bp-modal-note">所有檔案皆已實機匯入 Make 驗證存檔與跑通，且已清除個人憑證與私密資訊。</span>
+    </div>
+  </div>
+</div>'''
 
 
 def strip_instructor_sections(md_text: str) -> str:
@@ -575,9 +666,11 @@ def build():
             next_btn = f'<button type="button" class="pager-btn next" data-target="{n["id"]}">下一單元：{html.escape(n["nav_badge"])} {html.escape(n["nav_title"])} <span aria-hidden="true">→</span></button>'
 
         bp_block = render_blueprint_cards() if sec.get("show_blueprints") else ""
+        rescue_bar = render_unit_rescue_bar(sec["id"])
         panels.append(
             f'''<article class="unit-panel{" active" if idx == 0 else ""}" id="panel-{sec["id"]}" data-sec="{sec["id"]}">
   {bp_block}
+  {rescue_bar}
   <div class="prose">{enhanced}</div>
   <nav class="unit-pager" aria-label="單元上下頁切換">
     <div class="pager-slot">{prev_btn}</div>
@@ -1210,6 +1303,235 @@ def build():
       color: #fff;
     }}
 
+    /* Prominent JSON Blueprint download CTA, per-unit rescue bar & modal */
+    .top-action.primary-bp {{
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }}
+    .top-action.primary-bp:hover {{
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }}
+    .sidebar-rescue {{
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #F5F0FF, #ECFDF5);
+      border: 1px solid #DDD6FE;
+    }}
+    .sidebar-rescue-title {{
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }}
+    .sidebar-rescue-desc {{
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }}
+    .sidebar-rescue-btn {{
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background .15s;
+    }}
+    .sidebar-rescue-btn:hover {{ background: var(--primary-dark); }}
+
+    .unit-rescue {{
+      margin: 0 0 24px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F5F0FF 0%, #F0FDF9 100%);
+      border: 1px solid #DDD6FE;
+    }}
+    .rescue-top {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }}
+    .rescue-badge {{
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      background: #EDE9FE;
+      border: 1px solid #DDD6FE;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }}
+    .rescue-hint {{
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }}
+    .rescue-hint code {{
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: rgba(109,40,217,0.08);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }}
+    .rescue-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }}
+    .rescue-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }}
+    .rescue-btn:hover {{ background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }}
+    .rescue-btn.ghost {{
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #C4B5FD;
+      font-weight: 600;
+    }}
+    .rescue-btn.ghost:hover {{ background: var(--primary-soft); color: var(--primary-dark); }}
+
+    .bp-modal[hidden] {{ display: none !important; }}
+    .bp-modal {{
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }}
+    .bp-modal-backdrop {{
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.56);
+      backdrop-filter: blur(2px);
+    }}
+    .bp-modal-dialog {{
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      padding: 22px 24px;
+    }}
+    .bp-modal-head {{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }}
+    .bp-modal-head h2 {{
+      margin: 6px 0 0;
+      font-size: 20px;
+      color: var(--ink);
+    }}
+    .bp-modal-close {{
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }}
+    .bp-modal-close:hover {{ background: var(--primary-soft); color: var(--primary-dark); }}
+    .bp-modal-steps {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }}
+    .bp-modal-steps code {{
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }}
+    .bp-modal-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }}
+    .bp-modal-card {{
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }}
+    .bp-modal-foot {{
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }}
+    .bp-btn.primary-all {{
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }}
+    .bp-btn.primary-all:hover {{ background: #0D625B; }}
+    .bp-modal-note {{
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }}
+
     /* Backdrop for mobile sidebar */
     .backdrop {{
       display: none;
@@ -1237,12 +1559,12 @@ def build():
         padding: 24px 18px 30px;
         border-radius: 12px;
       }}
-      .bp-grid {{ grid-template-columns: 1fr; }}
+      .bp-grid, .bp-modal-grid {{ grid-template-columns: 1fr; }}
       .progress-pill {{ display: none; }}
     }}
 
     @media print {{
-      .topbar, .sidebar, .backdrop, .unit-pager, .copy-btn {{ display: none !important; }}
+      .topbar, .sidebar, .backdrop, .unit-pager, .copy-btn, .web-only {{ display: none !important; }}
       .shell {{ padding-top: 0; display: block; }}
       .main {{ margin-left: 0; padding: 0; }}
       .unit-panel {{
@@ -1273,7 +1595,7 @@ def build():
       <a class="top-action" href="./slides.html">課堂簡報</a>
       <a class="top-action" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
       <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
-      <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖</button>
+      <button type="button" class="top-action primary-bp js-open-bp-modal" id="jumpBlueprints">⬇ 下載 JSON 藍圖</button>
       <button type="button" class="top-action" id="printBtn">🖨 列印</button>
     </div>
   </header>
@@ -1286,12 +1608,19 @@ def build():
       <ul class="nav-list" id="navList">
         {"".join(nav_items)}
       </ul>
+      <div class="sidebar-rescue web-only">
+        <div class="sidebar-rescue-title">跟不上實作進度？</div>
+        <p class="sidebar-rescue-desc">直接下載去敏 <code>.blueprint.json</code>，在 Make 空白畫布點 <code>... → Import Blueprint</code> 就能跟上全班！</p>
+        <button type="button" class="sidebar-rescue-btn js-open-bp-modal">⬇ 下載 4 套 JSON 藍圖</button>
+      </div>
     </aside>
 
     <main id="main" class="main">
       {"".join(panels)}
     </main>
   </div>
+
+  {render_blueprint_modal()}
 
   <script>
     (function() {{
@@ -1345,9 +1674,106 @@ def build():
         btn.addEventListener("click", () => showSection(btn.dataset.target));
       }});
 
-      document.getElementById("jumpBlueprints").addEventListener("click", () => {{
-        showSection("appendix", "blueprint-downloads");
+      // Blueprint download modal & reliable Blob force-download
+      const bpModal = document.getElementById("bpModal");
+      const bpModalClose = document.getElementById("bpModalClose");
+      const bpModalBackdrop = document.getElementById("bpModalBackdrop");
+      const downloadAllBps = document.getElementById("downloadAllBps");
+      const ALL_BP_FILES = [
+        "01_行政信件處理中樞_母版.blueprint.json",
+        "02_內部報修派工中樞.blueprint.json",
+        "03_每日信件彙報_母版.blueprint.json",
+        "04_行政信件處理中樞_批次進階版.blueprint.json"
+      ];
+
+      function openBpModal() {{
+        if (!bpModal) return;
+        closeDrawer();
+        bpModal.hidden = false;
+        document.body.style.overflow = "hidden";
+      }}
+      function closeBpModal() {{
+        if (!bpModal) return;
+        bpModal.hidden = true;
+        document.body.style.overflow = "";
+      }}
+
+      document.querySelectorAll(".js-open-bp-modal").forEach(btn => {{
+        btn.addEventListener("click", openBpModal);
       }});
+      if (bpModalClose) bpModalClose.addEventListener("click", closeBpModal);
+      if (bpModalBackdrop) bpModalBackdrop.addEventListener("click", closeBpModal);
+      document.addEventListener("keydown", (e) => {{
+        if (e.key === "Escape" && bpModal && !bpModal.hidden) closeBpModal();
+      }});
+
+      async function forceDownloadBlueprint(fileName, linkEl) {{
+        const url = "./blueprints/" + encodeURIComponent(fileName);
+        if (location.protocol === "file:") {{
+          return false; // Let native <a download> handle local file:// cleanly
+        }}
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(new Blob([blob], {{ type: "application/json;charset=utf-8" }}));
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        if (linkEl) {{
+          const lbl = linkEl.querySelector(".bp-btn-label");
+          if (lbl) {{
+            const orig = lbl.textContent;
+            lbl.textContent = "✓ 已下載，可至 Make 匯入";
+            setTimeout(() => {{ lbl.textContent = orig; }}, 2200);
+          }}
+        }}
+        return true;
+      }}
+
+      document.querySelectorAll(".js-bp-dl").forEach(a => {{
+        a.addEventListener("click", async (e) => {{
+          const fname = a.dataset.bpFile;
+          if (!fname || location.protocol === "file:") return;
+          e.preventDefault();
+          try {{
+            await forceDownloadBlueprint(fname, a);
+          }} catch (err) {{
+            window.location.href = a.getAttribute("href");
+          }}
+        }});
+      }});
+
+      if (downloadAllBps) {{
+        downloadAllBps.addEventListener("click", async () => {{
+          const orig = downloadAllBps.textContent;
+          downloadAllBps.disabled = true;
+          downloadAllBps.textContent = "正在依序下載 4 份藍圖...";
+          for (const fname of ALL_BP_FILES) {{
+            try {{
+              if (location.protocol === "file:") {{
+                const a = document.createElement("a");
+                a.href = "./blueprints/" + fname;
+                a.download = fname;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+              }} else {{
+                await forceDownloadBlueprint(fname, null);
+              }}
+            }} catch (e) {{}}
+            await new Promise(r => setTimeout(r, 260));
+          }}
+          downloadAllBps.textContent = "✓ 4 份藍圖已全部觸發下載";
+          setTimeout(() => {{
+            downloadAllBps.disabled = false;
+            downloadAllBps.textContent = orig;
+          }}, 2400);
+        }});
+      }}
 
       document.getElementById("printBtn").addEventListener("click", () => window.print());
 
