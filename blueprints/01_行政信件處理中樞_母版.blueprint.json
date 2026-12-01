@@ -15,7 +15,7 @@
         "limit": "1",
         "folder": "INBOX",
         "format": "full",
-        "subject": "【",
+        "subject": "測試",
         "criteria": "all",
         "filterType": "simpleSearch",
         "hasAttachment": false,
