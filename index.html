@@ -984,18 +984,18 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>Criteria</strong></td>
-<td style="text-align:left"><code>All emails</code></td>
+<td style="text-align:left"><code>All messages</code>（或 <code>All emails</code>）</td>
 <td style="text-align:left">確保剛剛寄給自己的測試信就算已點開閱讀，依然能被搜到。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Subject</strong></td>
-<td style="text-align:left">填入 <strong><code>【</code></strong>（可選，建議課堂測試期填入）</td>
-<td style="text-align:left"><strong>防干擾妙招！</strong> 本課所有標準測試信主旨都含 <code>【</code>，填入後可自動避開廣告信與 Google 安全性快訊通知信。</td>
+<td style="text-align:left"><strong>Limit</strong></td>
+<td style="text-align:left"><code>1</code></td>
+<td style="text-align:left"><strong>極重要！</strong>（部分舊介面標示為 <code>Maximum number of results</code>）測試期強制只抓最新 1 封信，避免撈出整箱信件。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Maximum number of results</strong></td>
-<td style="text-align:left"><code>1</code></td>
-<td style="text-align:left"><strong>極重要！</strong> 測試期強制只抓最新 1 封信，避免撈出整箱信件。</td>
+<td style="text-align:left"><strong>Subject</strong> <em>(開啟下方 <code>Show advanced settings</code> 展開)</em></td>
+<td style="text-align:left">填入 <strong><code>【</code></strong>（可選，建議課堂測試期填入）</td>
+<td style="text-align:left"><strong>防干擾妙招！</strong> 課堂測試期用來鎖定課程測試信。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1111,7 +1111,7 @@
 <tr>
 <td style="text-align:left">出現紅字錯誤：<code>401</code> / <code>403</code> / <code>Invalid Credentials</code></td>
 <td style="text-align:left">個人 Gmail 授權憑證過期（Google 個人帳號每 6 個月需重新授權一次），或授權視窗漏勾權限框</td>
-<td style="text-align:left">回到 Make 左側 <strong>Connections</strong> 找到該 Gmail 連線點擊 <strong>Reauthorize</strong>，在 Google 授權畫面將所有權限核取方塊打勾並點繼續。</td>
+<td style="text-align:left">回到 Make 左側 <strong>Credentials → Connections</strong> 找到該 Gmail 連線點擊 <strong>Reauthorize</strong>，在 Google 授權畫面將所有權限核取方塊打勾並點繼續。</td>
 </tr>
 <tr>
 <td style="text-align:left">按了重新整理，剛剛拉好的模組全部不見</td>
@@ -1124,7 +1124,7 @@
 <h2 id="unit-1-h2-8">七、快速自我檢核（驗收標準）</h2>
 <p>在進入單元 2 之前，請確認以下 3 項皆已完成：</p>
 <ul class="task-list">
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-1-task-1"><span class="task-text"><strong>觀念檢核</strong>：如果 <code>Search Emails</code> 的 <code>Maximum number of results</code> 改成 <code>5</code>，後面串接了 1 顆 Gemini 模組，按一次 Run once 時 Gemini 會被呼叫幾次？ <em>(答案：5 次，因為吐出了 5 個 Bundle)</em></span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-1-task-1"><span class="task-text"><strong>觀念檢核</strong>：如果 <code>Search Emails</code> 的 <code>Limit</code>（抓取上限）改成 <code>5</code>，後面串接了 1 顆 Gemini 模組，按一次 Run once 時 Gemini 會被呼叫幾次？ <em>(答案：5 次，因為吐出了 5 個 Bundle)</em></span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-1-task-2"><span class="task-text"><strong>連線檢核</strong>：畫布上的 <code>01_行政信件處理中樞</code> 已完成個人 Gmail 授權並手動存檔（💾）。</span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-1-task-3"><span class="task-text"><strong>資料檢核</strong>：成功按 <strong>Run once</strong> 並點開白色氣泡 <code>1</code>，在 <code>Output → Bundle 1</code> 中親眼看到測試信的 <code>id</code>、<code>fromEmail</code>、<code>subject</code> 與 <code>fullTextBody</code>。</span></label></li>
 </ul>
@@ -1438,7 +1438,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Model（模型）</strong></td>
-<td style="text-align:left">選擇 <strong><code>Gemini 3.5 Flash-Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）<br><em>(若畫面下拉尚未出現，可改選同系列 <code>Gemini 3.1 Flash-Lite</code> 或 <code>Gemini 2.5 Flash-Lite</code>)</em></td>
+<td style="text-align:left">選擇 <strong><code>Gemini 3.5 Flash Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）<br><em>(若畫面下拉尚未出現，可改選同系列 <code>Gemini 3.1 Flash Lite</code> 或 <code>Gemini Flash-Lite Latest</code>)</em></td>
 <td style="text-align:left">速度快、免費額度高，實測穩定輸出 JSON 表現佳。</td>
 </tr>
 <tr>
@@ -1782,7 +1782,7 @@
 <ol>
 <li>回到 Make 畫布，把滑鼠移到 <code>#1 Gmail</code> 圓球的<strong>右側邊緣</strong>，會看到一個小小的 <strong><code>+</code></strong> 號（或空白半圓耳），點它一下。</li>
 <li>在搜尋框輸入 <strong><code>Gemini</code></strong>，點選 <strong><code>Google Gemini AI</code></strong>（藍紫色星芒圖示）。</li>
-<li>在展開的動作清單中，點選 <strong><code>Create a Completion</code></strong>。</li>
+<li>在展開的動作清單中，點選 <strong><code>Generate a response</code></strong>（舊版介面稱 <code>Create a Completion</code>）。</li>
 </ol>
 <h3>步驟 3：建立 Gemini 連線（第一次才需要做）</h3>
 <ol>
@@ -1804,7 +1804,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>AI Model</strong></td>
-<td style="text-align:left">下拉選擇 <strong><code>Gemini 3.5 Flash-Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）<br><em>(若 Make 下拉尚未滾動至此版本，選 <code>Gemini 3.1 Flash-Lite</code> 或 <code>Gemini 2.5 Flash-Lite</code> 皆可穩定運作)</em></td>
+<td style="text-align:left">下拉選擇 <strong><code>Gemini 3.5 Flash Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）<br><em>(若 Make 下拉尚未滾動至此版本，選 <code>Gemini 3.1 Flash Lite</code> 或 <code>Gemini Flash-Lite Latest</code> 皆可穩定運作)</em></td>
 <td style="text-align:left">與單元 2 實測模型保持一致。</td>
 </tr>
 <tr>
@@ -1839,7 +1839,7 @@
 </tr>
 <tr>
 <td style="text-align:left">↳ <strong>Response Format</strong></td>
-<td style="text-align:left">下拉選擇 <strong><code>JSON</code></strong>（對應底層 <code>application/json</code>）</td>
+<td style="text-align:left">下拉選擇 <strong><code>JSON Output</code></strong>（對應底層 <code>application/json</code>）</td>
 <td style="text-align:left"><strong>防呆關鍵！</strong> 強制 AI 只吐純 JSON，不准包 <code>```json</code>。</td>
 </tr>
 </tbody>
@@ -1925,8 +1925,8 @@
 <li>回到 <code>Parse JSON</code> 設定視窗，點一下 <strong><code>JSON string</code></strong> 輸入框。</li>
 <li>在跳出的資料面板中，找到 <strong><code>#2 Google Gemini AI</code></strong> 的區塊：
 <ul>
-<li>若直接看到 <strong><code>Result</code></strong>，就點它一下。</li>
-<li>若沒有 <code>Result</code>，請依序展開 <strong><code>Candidates[]</code> → <code>Content</code> → <code>Parts[]</code> → 點選 <code>Text</code></strong>。</li>
+<li>依序展開 <strong><code>Candidates[]</code> → <code>Content</code> → <code>Parts[]</code> → 點選 <code>Text</code></strong>（畫面上會顯示為 <code>2. Candidates[]: Content.Parts[]: Text</code>）。</li>
+<li><em>(若舊版介面直接提供 <strong><code>Result</code></strong>，點 <code>Result</code> 亦可。)</em></li>
 </ul>
 </li>
 <li>點擊 <strong><code>Save</code></strong> 關閉視窗。</li>
@@ -2424,7 +2424,7 @@
 <tr>
 <td style="text-align:left">點開 <code>#6</code> 或 <code>#7</code> 執行失敗，出現 <code>403</code> / <code>Insufficient Permission</code></td>
 <td style="text-align:left">Google 授權視窗時漏勾了「讀寫檔案 / 寄信」權限框</td>
-<td style="text-align:left">回到 Make 左側 <strong>Connections</strong> 找到對應連線，點 <strong>Reauthorize</strong>，在 Google 授權畫面把所有核取方塊都打勾後點繼續。</td>
+<td style="text-align:left">回到 Make 左側 <strong>Credentials → Connections</strong> 找到對應連線，點 <strong>Reauthorize</strong>，在 Google 授權畫面把所有核取方塊都打勾後點繼續。</td>
 </tr>
 </tbody>
 </table></div>
@@ -2938,13 +2938,14 @@
 <h4>體檢 ①：補綁連線與防干擾檢查（2 分鐘）</h4>
 <ol>
 <li>掃視畫布上 7 顆圓球，如果有任何一顆圓球旁出現<strong>紅色或橘色小驚嘆號（⚠️）</strong>（未來套用別人的母版時一定會出現），就點開那顆圓球，在最上方 <strong><code>Connection</code></strong> 下拉選單選回<strong>你自己帳號的對應連線</strong>，按 <strong><code>Save</code></strong>。</li>
-<li>點開 <strong><code>#1 Gmail: Search Emails</code></strong>，確認 <strong><code>Subject</code></strong> 欄已填入 <strong><code>【</code></strong>、<code>Maximum number of results</code> 為 <strong><code>1</code></strong>，避免授權通知信或雜訊信干擾測試。</li>
+<li>點開 <strong><code>#1 Gmail: Search Emails</code></strong>，確認 <strong><code>Limit</code></strong>（抓取上限，舊介面稱 <code>Maximum number of results</code>）為 <strong><code>1</code></strong>，開啟下方 <strong><code>Show advanced settings</code></strong> 確認 <strong><code>Subject</code></strong> 欄已填入 <strong><code>【</code></strong>。</li>
 <li>點開 <strong><code>#2 Google Gemini AI</code></strong>，快速瞄一眼兩件事：
 <ul>
 <li><strong><code>System Instructions</code></strong> 已經換成「內部報修派工」的新規（包含 <code>location_or_item</code>）！</li>
-<li>展開最下方 <strong><code>Generation configurations</code></strong>，確認 <strong><code>Temperature</code></strong> 是 <strong><code>0.1</code></strong>、<strong><code>Response Format</code></strong> 仍是 <strong><code>JSON</code></strong>。確認無誤按 <strong><code>Save</code></strong>。</li>
+<li>開啟下方 <strong><code>Show advanced settings</code></strong> 展開 <strong><code>Generation configurations</code></strong>，確認 <strong><code>Temperature</code></strong> 是 <strong><code>0.1</code></strong>、<strong><code>Response Format</code></strong> 仍是 <strong><code>JSON Output</code></strong>。確認無誤按 <strong><code>Save</code></strong>。</li>
 </ul>
 </li>
+<li>若匯入的是去敏藍圖，點開 <strong><code>#6 Gmail: Send an Email</code></strong> 時，請把 <code>To</code> 欄位裡預設的 <strong><code>your-email@gmail.com</code> 整個刪除</strong>再改填自己的 Gmail（切勿殘留原預設項目，否則會觸發退信）。</li>
 </ol>
 <h4>體檢 ②：親身體驗「病症 4」並更新 <code>#3 Parse JSON</code> 9 欄位結構（4 分鐘）</h4>
 <blockquote class="callout info">
@@ -3308,14 +3309,14 @@
 <td style="text-align:left">測試期抓全部測試信。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Subject</strong></td>
-<td style="text-align:left">填入 <strong><code>【</code></strong></td>
-<td style="text-align:left">只撈課程測試信，自動跳過 Google 安全通知信。</td>
+<td style="text-align:left"><strong>Limit</strong></td>
+<td style="text-align:left"><strong><code>5</code></strong></td>
+<td style="text-align:left"><strong>本次關鍵變化！</strong>（舊介面稱 <code>Maximum number of results</code>）一次最多撈 5 封信來做彙報。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Maximum number of results</strong></td>
-<td style="text-align:left"><strong><code>5</code></strong></td>
-<td style="text-align:left"><strong>本次關鍵變化！</strong> 一次最多撈 5 封信來做彙報。</td>
+<td style="text-align:left"><strong>Subject</strong> <em>(開啟下方 <code>Show advanced settings</code>)</em></td>
+<td style="text-align:left">填入 <strong><code>【</code></strong></td>
+<td style="text-align:left">鎖定課程測試信。</td>
 </tr>
 </tbody>
 </table></div>
@@ -3379,7 +3380,7 @@
 <h3>步驟 3：接上彙報總編輯 <code>#3 Google Gemini AI</code>（6 分鐘）</h3>
 <p>這次我們不是要寫進試算表，而是要寄一封<strong>給人看懂的漂亮 HTML 日報</strong>，所以 <strong>不需要 <code>Parse JSON</code>，也不要開啟 JSON 輸出模式！</strong></p>
 <ol>
-<li>點 <code>#2 Text Aggregator</code> 右側的 <strong><code>+</code></strong> 號 → 搜尋 <strong><code>Gemini</code></strong> → 點選 <strong><code>Google Gemini AI</code></strong> → <strong><code>Create a Completion</code></strong>。</li>
+<li>點 <code>#2 Text Aggregator</code> 右側的 <strong><code>+</code></strong> 號 → 搜尋 <strong><code>Gemini</code></strong> → 點選 <strong><code>Google Gemini AI</code></strong> → <strong><code>Generate a response</code></strong>（舊介面稱 <code>Create a Completion</code>）。</li>
 <li>依下表設定（未列出的欄位全部保持預設不要動）：</li>
 </ol>
 <div class="table-wrap"><table>
@@ -3510,10 +3511,10 @@
 <h2 id="unit-6-h2-4">三、從「測試版」上線成「定時自動跑」：必檢 3 大防呆開關（10 分鐘）</h2>
 <p>到目前為止，我們都是手動按左下角 <strong><code>▶ Run once</code></strong>。
 你可能會問：「<em>回到公司之後，我要怎麼讓它每天自動跑，不用我自己按按鈕？</em>」</p>
-<p>答案就在畫布最左下角，<strong><code>▶ Run once</code></strong> 旁邊的 <strong>排程區</strong>：</p>
+<p>答案就在畫布<strong>右上角</strong>的 <strong>排程區</strong>（舊版介面位於左下角 <code>▶ Run once</code> 旁）：</p>
 <ul>
 <li><strong>時鐘區（預設顯示 <code>Every 15 minutes</code>）</strong>：點進去可以設定執行頻率（例如「每天 08:30」、「每週一到五 17:30」、「每隔 1 小時」）。</li>
-<li><strong><code>Scheduling</code>（ON / OFF 開關）</strong>：撥到 <strong>ON（紫色亮起）</strong> 就代表正式上線自動執行！</li>
+<li><strong>啟用開關（預設顯示 <code>Inactive</code>，舊版稱 <code>Scheduling ON / OFF</code>）</strong>：撥到 <strong>Active／ON（紫色亮起）</strong> 就代表正式上線自動執行！</li>
 </ul>
 <blockquote class="callout warn">
 <p>⚠️ <strong>【上線前救命警告】千萬不要在現在的測試設定下直接把 Scheduling 撥到 ON！</strong>
@@ -3542,12 +3543,12 @@
 <tr>
 <td style="text-align:left"><strong>防呆 3：守住免費額度（排程頻率）</strong></td>
 <td style="text-align:left">誤設成「每 1 分鐘執行一次」，一天空轉 1,440 次，<strong>半天就超額停機</strong>！</td>
-<td style="text-align:left">・<strong>每日彙報（03）</strong>：設 <strong><code>Every day</code></strong> 每天 <strong>08:30</strong> 或 <strong>17:30</strong> 跑 1 次（一個月只花 ~120 次操作）。<br>・<strong>單筆處理中樞（01／02）</strong>：依時效需求設 <strong>每 30～60 分鐘</strong> 跑 1 次，且保留合理的 <code>Maximum number of results</code> 上限（例如 <code>5</code>～<code>10</code>）。</td>
+<td style="text-align:left">・<strong>每日彙報（03）</strong>：設 <strong><code>Every day</code></strong> 每天 <strong>08:30</strong> 或 <strong>17:30</strong> 跑 1 次（一個月只花 ~120 次操作）。<br>・<strong>單筆處理中樞（01／02）</strong>：依時效需求設 <strong>每 30～60 分鐘</strong> 跑 1 次，且保留合理的 <code>Limit</code>（抓取上限，例如 <code>5</code>～<code>10</code>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>防呆 4：防「靜默失敗自動停機」</strong></td>
-<td style="text-align:left">上線後偶爾遇到 API 限流或格式異常，Make 預設<strong>連續失敗 3 次就會自動把整個 Scenario 關成 OFF（Auto-disable）</strong>，沒看信就完全停擺！</td>
-<td style="text-align:left">留意 Make 寄到你信箱的 <strong><code>Execution error</code> 警告信</strong>——看到千萬別直接略過或刪信，立刻打開 Make 左側 <strong>History</strong> 收集「除錯 3 寶」修復，修好後記得把左下角開關重新撥回 <strong>ON</strong>！</td>
+<td style="text-align:left">上線後偶爾遇到 API 限流或格式異常，Make 預設<strong>連續失敗 3 次就會自動把整個 Scenario 關成 Inactive（Auto-disable）</strong>，沒看信就完全停擺！</td>
+<td style="text-align:left">留意 Make 寄到你信箱的 <strong><code>Execution error</code> 警告信</strong>——看到千萬別直接略過或刪信，立刻打開 Make 左側 <strong>History</strong> 收集「除錯 3 寶」修復，修好後記得把右上角排程開關重新撥回 <strong>Active／ON</strong>！</td>
 </tr>
 </tbody>
 </table></div>
@@ -3762,7 +3763,7 @@
 <td style="text-align:center"><strong>1</strong></td>
 <td style="text-align:left"><strong>準備 1 組個人 Gmail 帳號</strong></td>
 <td style="text-align:left">建議使用個人 <strong><code>@gmail.com</code></strong> 信箱（並確認記得密碼與手機雙重驗證能正常收碼）</td>
-<td style="text-align:left">⚠️ <strong>不要使用公司管制信箱</strong>（許多企業信箱封鎖第三方工具登入，上課會無法授權）。</td>
+<td style="text-align:left">⚠️ <strong>不要使用公司或學校（如 <code>.edu.tw</code>）管制信箱</strong>（許多企業與學校帳號會封鎖第三方存取 Google Drive／Sheets／Docs，上課會無法授權）。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>2</strong></td>
@@ -3814,7 +3815,7 @@
 <p><strong>兩個實務小提醒</strong>：</p>
 <ol>
 <li><strong>確認使用新版 Gmail（V4）</strong>：Make 新版 Gmail App 已全面簡化個人帳號授權，直接按 <code>Sign in with Google</code> 即可連線（網路上舊教學提到要建 Google Cloud 專案與 OAuth 憑證，是針對早期舊版 Legacy Gmail 模組，本課不需要做）。</li>
-<li><strong>個人帳號 6 個月重授權規則</strong>：依 Google 安全政策，個人 <code>@gmail.com</code> 帳號的 Gmail 連線每 <strong>6 個月</strong>會需要重新確認一次權限。屆時只要點 Make 左側 <strong>Connections</strong> → 找到 Gmail 連線按 <strong><code>Reauthorize</code></strong> 再登入確認一次即可繼續運作。</li>
+<li><strong>個人帳號 6 個月重授權規則</strong>：依 Google 安全政策，個人 <code>@gmail.com</code> 帳號的 Gmail 連線每 <strong>6 個月</strong>會需要重新確認一次權限。屆時只要點 Make 左側 <strong>Credentials → Connections</strong> → 找到 Gmail 連線按 <strong><code>Reauthorize</code></strong> 再登入確認一次即可繼續運作。</li>
 </ol>
 </blockquote>
 <h3>2. Google Gemini AI（API Key 連線，單元 3 建立一次即可全課共用）</h3>
@@ -3904,8 +3905,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>開啟定時自動跑</strong></td>
-<td style="text-align:left">左下角 <strong>時鐘排程區</strong> ＋ <strong><code>Scheduling (ON/OFF)</code></strong></td>
-<td style="text-align:left">開 ON 前必查單元 6 三大防呆！</td>
+<td style="text-align:left">右上角 <strong>時鐘排程區（<code>Every 15 minutes</code>）</strong> ＋ <strong><code>Inactive / Active</code> 開關</strong> <em>(舊介面在左下角)</em></td>
+<td style="text-align:left">開啟前必查單元 6 三大防呆！</td>
 </tr>
 </tbody>
 </table></div>
