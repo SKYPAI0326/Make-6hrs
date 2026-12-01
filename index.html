@@ -134,6 +134,9 @@
       border-radius: 999px;
     }
     .top-action {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
@@ -646,8 +649,10 @@
     </div>
     <div class="topbar-right">
       <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / 33</span>
-      <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖下載</button>
-      <button type="button" class="top-action" id="printBtn">🖨 列印／存 PDF</button>
+      <a class="top-action" href="./slides.html">課堂簡報</a>
+      <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
+      <button type="button" class="top-action" id="jumpBlueprints">⬇ 4 套藍圖</button>
+      <button type="button" class="top-action" id="printBtn">🖨 列印</button>
     </div>
   </header>
 
@@ -723,28 +728,28 @@
   <div class="bp-tag">母版 A · 單元 3</div>
   <div class="bp-title">01_行政信件處理中樞_母版</div>
   <p class="bp-desc">7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs）。午休救援與單元 4～5 改裝起點。</p>
-  <a class="bp-btn" href="../blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json">
+  <a class="bp-btn" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json">
     <span aria-hidden="true">⬇</span> 下載 .blueprint.json
   </a>
 </div><div class="bp-card">
   <div class="bp-tag">AI 改裝成品 · 單元 4–5</div>
   <div class="bp-title">02_內部報修派工中樞</div>
   <p class="bp-desc">由母版 A 改寫為 9 欄位內部報修派工中樞（含 location_or_item，對接報修紀錄 12 欄分頁、緊急派工信與報修單）。</p>
-  <a class="bp-btn" href="../blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json">
+  <a class="bp-btn" href="./blueprints/02_內部報修派工中樞.blueprint.json" download="02_內部報修派工中樞.blueprint.json">
     <span aria-hidden="true">⬇</span> 下載 .blueprint.json
   </a>
 </div><div class="bp-card">
   <div class="bp-tag">母版 B1 · 單元 6</div>
   <div class="bp-title">03_每日信件彙報_母版</div>
   <p class="bp-desc">4 顆球多筆集中彙報母版（Gmail Limit=5 → Text Aggregator → Gemini HTML 日報 → Gmail Raw HTML）。</p>
-  <a class="bp-btn" href="../blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json">
+  <a class="bp-btn" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json">
     <span aria-hidden="true">⬇</span> 下載 .blueprint.json
   </a>
 </div><div class="bp-card">
   <div class="bp-tag">批次進階 B2 · 延伸參考</div>
   <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
   <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
-  <a class="bp-btn" href="../blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json">
+  <a class="bp-btn" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json">
     <span aria-hidden="true">⬇</span> 下載 .blueprint.json
   </a>
 </div></div></section>
@@ -1280,7 +1285,7 @@
 <li>用白話說出什麼是「資料契約」，以及為什麼要先訂好欄位再動手接模組。</li>
 <li>看懂一份 <strong>JSON 格式</strong>的內容，分辨「文字」與「開關（<code>true</code> / <code>false</code>）」的寫法差別。</li>
 <li>建立課程專用的 Google Sheets 追蹤總表 <code>01_行政信件追蹤總表</code>（共 11 欄）。</li>
-<li>在 Google AI Studio 中使用 <strong><code>Gemini 3.5 Flash Lite</code></strong>，實測並存下一組「穩定產出純 JSON」的系統提示詞，供單元 3 直接複製使用。</li>
+<li>在 Google AI Studio 中使用 <strong><code>Gemini 3.5 Flash-Lite</code></strong>（模型 ID：<code>gemini-3.5-flash-lite</code>），實測並存下一組「穩定產出純 JSON」的系統提示詞，供單元 3 直接複製使用。</li>
 </ol>
 <hr />
 <h2 id="unit-2-h2-2">一、為什麼要「先定契約，再接模組」？（5 分鐘）</h2>
@@ -1569,7 +1574,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Model（模型）</strong></td>
-<td style="text-align:left">選擇 <strong><code>Gemini 3.5 Flash Lite</code></strong><br><em>(若畫面版本名稱有微調，選用最新 Flash Lite 系列即可)</em></td>
+<td style="text-align:left">選擇 <strong><code>Gemini 3.5 Flash-Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）<br><em>(若畫面下拉尚未出現，可改選同系列 <code>Gemini 3.1 Flash-Lite</code> 或 <code>Gemini 2.5 Flash-Lite</code>)</em></td>
 <td style="text-align:left">速度快、免費額度高，實測穩定輸出 JSON 表現佳。</td>
 </tr>
 <tr>
@@ -1772,7 +1777,7 @@
 <ul class="task-list">
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-2-task-1"><span class="task-text"><strong>觀念檢核</strong>：為什麼寄件人（<code>fromEmail</code>）跟主旨（<code>subject</code>）不讓 AI 產出，而是直接從 Gmail 模組取用？ <em>(答案：避免 AI 重抄時出錯或改字，也省下 Token，直接拿系統原值最穩)</em></span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-2-task-2"><span class="task-text"><strong>總表檢核</strong>：Google Sheets 已建立 <strong><code>01_行政信件追蹤總表</code></strong>，左下角分頁已改名為 <strong><code>信件紀錄</code></strong>，且第 1 列 <code>A1</code> 到 <code>K1</code> 已正確填入 11 欄表頭、沒有合併儲存格。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-2-task-3"><span class="task-text"><strong>提示詞檢核</strong>：已在 Google AI Studio 選用 <strong><code>Gemini 3.5 Flash Lite</code></strong>（<code>Temperature = 0.1</code>），至少實測通過 <strong>測試信 #1</strong> 與 <strong>測試信 #3</strong>，且輸出符合「肉眼 4 點檢查法」。<strong>請把 AI Studio 分頁留著不要關，單元 3 會直接複製裡面的系統提示詞到 Make！</strong></span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-2-task-3"><span class="task-text"><strong>提示詞檢核</strong>：已在 Google AI Studio 選用 <strong><code>Gemini 3.5 Flash-Lite</code></strong>（<code>Temperature = 0.1</code>），至少實測通過 <strong>測試信 #1</strong> 與 <strong>測試信 #3</strong>，且輸出符合「肉眼 4 點檢查法」。<strong>請把 AI Studio 分頁留著不要關，單元 3 會直接複製裡面的系統提示詞到 Make！</strong></span></label></li>
 </ul>
 </div>
   <nav class="unit-pager" aria-label="單元上下頁切換">
@@ -1859,7 +1864,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>AI Model</strong></td>
-<td style="text-align:left">下拉選擇 <strong><code>Gemini 3.5 Flash Lite</code></strong><br><em>(若版本名稱微調，選最新 Flash Lite 系列)</em></td>
+<td style="text-align:left">下拉選擇 <strong><code>Gemini 3.5 Flash-Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）<br><em>(若 Make 下拉尚未滾動至此版本，選 <code>Gemini 3.1 Flash-Lite</code> 或 <code>Gemini 2.5 Flash-Lite</code> 皆可穩定運作)</em></td>
 <td style="text-align:left">與單元 2 實測模型保持一致。</td>
 </tr>
 <tr>
@@ -3414,8 +3419,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>AI Model</strong></td>
-<td style="text-align:left"><strong><code>Gemini 3.5 Flash Lite</code></strong></td>
-<td style="text-align:left">與全課一致。</td>
+<td style="text-align:left"><strong><code>Gemini 3.5 Flash-Lite</code></strong>（<code>gemini-3.5-flash-lite</code>）</td>
+<td style="text-align:left">與全課一致（若 Make 下拉未列出則選同系列最新 Flash-Lite）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Messages → Role</strong></td>
@@ -3948,7 +3953,7 @@
 <p><strong>用途</strong>：Make.com 與 Google AI Studio 介面與模型名稱會不定期微調。建議講師於每梯次開課前，用自己的個人 Gmail 測試帳號快速走查以下 8 項，確保課堂全程絲滑無卡點：</p>
 </blockquote>
 <ul class="task-list">
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-5"><span class="task-text"><strong>1. 4 份藍圖實機匯入與模型 ID 對齊</strong>：將 <code>blueprints/</code> 內的 <code>01</code>、<code>02</code>、<code>03</code>、<code>04</code> 至少實測匯入 <code>01</code> 與 <code>03</code> 各一次，確認 <code>#2</code>／<code>#3</code> Gemini 下拉選單的預設模型（<code>gemini-2.5-flash-lite</code>）與當週最新 Flash Lite 名稱一致、不會跳 <code>404 Model Not Found</code>；若有新版型號，開課前口頭同步全班統一選取。</span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-5"><span class="task-text"><strong>1. 4 份藍圖實機匯入與模型 ID 對齊</strong>：將 <code>blueprints/</code> 內的 <code>01</code>、<code>02</code>、<code>03</code>、<code>04</code> 至少實測匯入 <code>01</code> 與 <code>03</code> 各一次，確認 <code>#2</code>／<code>#3</code> Gemini 下拉選單的預設模型（已全面對齊最新官方 <strong><code>gemini-3.5-flash-lite</code></strong>／<code>Gemini 3.5 Flash-Lite</code>）與當週 Make 下拉一致、不會跳 <code>404 Model Not Found</code>；若個別帳號的 Make 下拉選單尚未滾動至 3.5，開課前可口頭同步全班改選同系列穩定版 <strong><code>gemini-3.1-flash-lite</code></strong> 或 <strong><code>gemini-2.5-flash-lite</code></strong>（切勿選已退場之 2.5 Pro／標準 2.5 Flash）。</span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-6"><span class="task-text"><strong>2. <code>System Instructions → Prompts</code> 顯示確認</strong>：匯入 <code>01_行政信件處理中樞_母版.blueprint.json</code> 後，點開 <code>#2 Gemini</code> 確認 <code>System Instructions → Prompts</code> 裡的 8 欄位系統提示詞已正確展開顯示。</span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-7"><span class="task-text"><strong>3. Gmail（V4）模組欄位顯示名稱</strong>：點開 <code>#1 Gmail: Search Emails</code> 後方的映射面板，確認畫面上顯示的標籤名是原始欄位名（<code>subject</code>、<code>fullTextBody</code>、<code>fromName</code>、<code>fromEmail</code>、<code>id</code>），還是友善顯示名稱（例如 <code>Subject</code>、<code>Text content</code>），必要時上課口頭對照提醒學員。</span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-8"><span class="task-text"><strong>4. Google Docs <code>Content</code> 欄換行實測</strong>：實測將含有 <code>\n</code> 的 <code>doc_content</code> 寫入 <code>#7 Google Docs: Create a Document</code>，打開雲端硬碟確認文件是否正常換行；若現行版本將 <code>Content</code> 視為 HTML 導致 <code>\n</code> 合併成同一段，可在單元 2／3 提示詞中微調為「換行請用 <code>&lt;br&gt;</code>」。</span></label></li>
