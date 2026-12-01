@@ -18,14 +18,6 @@ OUT_HTML = ROOT / "web" / "index.html"
 
 SECTIONS = [
     {
-        "id": "overview",
-        "nav_badge": "總覽",
-        "nav_title": "課程總藍圖與藍圖下載",
-        "duration": "6 小時",
-        "file": ROOT / "docs" / "課程總藍圖.md",
-        "show_blueprints": True,
-    },
-    {
         "id": "unit-1",
         "nav_badge": "單元 1",
         "nav_title": "工作流架構解析",
@@ -70,9 +62,11 @@ SECTIONS = [
     {
         "id": "appendix",
         "nav_badge": "附錄",
-        "nav_title": "課前準備、資安與速查",
+        "nav_title": "課前準備、速查與藍圖下載",
         "duration": "工具箱",
         "file": ROOT / "units" / "appendix-課前準備與附錄.md",
+        "show_blueprints": True,
+        "strip_instructor_notes": True,
     },
 ]
 
@@ -81,7 +75,7 @@ BLUEPRINTS = [
         "tag": "母版 A · 單元 3",
         "title": "01_行政信件處理中樞_母版",
         "file": "01_行政信件處理中樞_母版.blueprint.json",
-        "desc": "7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs）。午休救援與單元 4～5 改裝起點。",
+        "desc": "7 顆球單筆三路分流黃金母版（Gmail → Gemini 8 欄 JSON → Parse JSON → Router → Sheets／Gmail／Docs），可作為單元 4～5 改裝與課後延伸起點。",
     },
     {
         "tag": "AI 改裝成品 · 單元 4–5",
@@ -114,7 +108,7 @@ def enhance_html(raw_html: str, sec_id: str):
     def repl_h2(match):
         h2_counter[0] += 1
         inner = match.group(1)
-        plain = re.sub(r"<[^>]+>", "", inner).strip()
+        plain = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
         hid = f"{sec_id}-h2-{h2_counter[0]}"
         h2_list.append((hid, plain))
         return f'<h2 id="{hid}">{inner}</h2>'
@@ -214,11 +208,30 @@ def render_blueprint_cards():
         '<section class="bp-section" id="blueprint-downloads" aria-labelledby="bp-heading">'
         '<div class="bp-header">'
         '<h2 id="bp-heading">課堂 4 套黃金藍圖直接下載（已去敏，匯入 Make 補綁連線即用）</h2>'
-        '<p class="bp-sub">課堂若需要午休救援母版或對照成品，直接點下方下載後，在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，再依 <code>blueprints/README.md</code> 完成 4 步體檢即可。</p>'
+        '<p class="bp-sub">課堂對照成品或課後延伸複用時，直接點下方下載，在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁自己的連線與分頁即可執行。</p>'
         '</div>'
         f'<div class="bp-grid">{"".join(cards)}</div>'
         '</section>'
     )
+
+
+def strip_instructor_sections(md_text: str) -> str:
+    """Remove instructor-only checklists & pacing notes when building learner-facing output."""
+    # Remove instructor bullet in top blockquote
+    out = re.sub(r"\n> - \*\*講師\*\*：[^\n]*", "", md_text)
+    # Remove Appendix 5 (instructor pre-class walkthrough) and Appendix 6.1 (instructor pacing parachute),
+    # keeping only the learner-helpful Q&A section renamed cleanly as 附錄五.
+    qa_marker = "### 2. 課堂最高頻 3 大 Q&A 速答話術"
+    app5_marker = "---\n\n## 附錄五：講師課前實機走查核對清單"
+    if app5_marker in out and qa_marker in out:
+        before = out.split(app5_marker, 1)[0].rstrip()
+        qa_body = out.split(qa_marker, 1)[1].lstrip()
+        out = (
+            f"{before}\n\n---\n\n"
+            "## 附錄五：課堂常見 Q&A 速查\n\n"
+            f"{qa_body}"
+        )
+    return out
 
 
 def sync_blueprints():
@@ -239,6 +252,8 @@ def build():
 
     for idx, sec in enumerate(SECTIONS):
         md_text = sec["file"].read_text(encoding="utf-8")
+        if sec.get("strip_instructor_notes"):
+            md_text = strip_instructor_sections(md_text)
         rendered = md.render(md_text)
         enhanced, h2_list, n_tasks = enhance_html(rendered, sec["id"])
         total_tasks += n_tasks
@@ -1006,7 +1021,7 @@ def build():
       }});
 
       document.getElementById("jumpBlueprints").addEventListener("click", () => {{
-        showSection("overview", "blueprint-downloads");
+        showSection("appendix", "blueprint-downloads");
       }});
 
       document.getElementById("printBtn").addEventListener("click", () => window.print());
@@ -1089,8 +1104,8 @@ def build():
       }});
       updateProgress();
 
-      // Restore last active section (default overview)
-      let initSec = "overview";
+      // Restore last active section (default unit-1)
+      let initSec = "unit-1";
       try {{
         const stored = localStorage.getItem(LAST_SEC_KEY);
         if (stored && document.getElementById("panel-" + stored)) initSec = stored;
