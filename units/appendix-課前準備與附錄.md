@@ -14,15 +14,15 @@
 | :---: | :--- | :--- | :--- |
 | **1** | **準備 1 組個人 Gmail 帳號** | 建議使用個人 **`@gmail.com`** 信箱（並確認記得密碼與手機雙重驗證能正常收碼） | ⚠️ **不要使用公司或學校（如 `.edu.tw`）管制信箱**（許多企業與學校帳號會封鎖第三方存取 Google Drive／Sheets／Docs，上課會無法授權）。 |
 | **2** | **安裝最新版 Chrome / Edge** | 在瀏覽器先登入你準備好的個人 Gmail 帳號 | 建議全課 4 個網頁（Make、Gmail、Sheets、AI Studio）都開在**同一個瀏覽器視窗的分頁**，最不容易登錯帳號。 |
-| **3** | **註冊 Make 免費帳號** | 前往 `https://www.make.com` → 點 **Get started free** → 建議直接點 **`Sign up with Google`** 用同一個個人 Gmail 登入 | 免費方案每月含 **1,000 次 Operations**，完全足夠本課 6 小時與課後練習。 |
-| **4** | **確認登入 Google AI Studio** | 前往 `https://aistudio.google.com` → 用同一個個人 Gmail 登入並同意服務條款 | 確認畫面能正常進入 Chat 介面，且左側看得到 **`Get API key`**。 |
-| **5** | **確認登入網頁版 Gemini 與雲端硬碟** | 確認可開啟 `https://gemini.google.com` 與 `https://sheets.new` | 單元 2 會建試算表、單元 4～5 會用網頁版 Gemini 協助規劃與修改藍圖 JSON。 |
+| **3** | **註冊 Make 免費帳號** | 前往 [https://www.make.com](https://www.make.com) → 點 **Get started free** → 建議直接點 **`Sign up with Google`** 用同一個個人 Gmail 登入 | 免費方案每月含 **1,000 次 Operations**，完全足夠本課 6 小時與課後練習。 |
+| **4** | **確認登入 Google AI Studio** | 前往 [https://aistudio.google.com](https://aistudio.google.com) → 用同一個個人 Gmail 登入並同意服務條款 | 確認畫面能正常進入 Chat 介面，且左側看得到 **`Get API key`**。 |
+| **5** | **確認登入網頁版 Gemini 與雲端硬碟** | 確認可開啟 [https://gemini.google.com](https://gemini.google.com) 與 [https://sheets.new](https://sheets.new) | 單元 2 會建試算表、單元 4～5 會用網頁版 Gemini 協助規劃與修改藍圖 JSON。 |
 
 ### 開課前打勾確認
 - [ ] 已在瀏覽器登入自己的**個人 `@gmail.com`** 帳號。
-- [ ] 已成功登入 **Make**（`https://www.make.com`）並看得到左側 `Scenarios` 選單。
-- [ ] 已成功登入 **Google AI Studio**（`https://aistudio.google.com`）。
-- [ ] 已確認 **網頁版 Gemini**（`https://gemini.google.com`）與 **Google Sheets**（`https://sheets.new`）皆可正常開啟。
+- [ ] 已成功登入 **Make**（[https://www.make.com](https://www.make.com)）並看得到左側 `Scenarios` 選單。
+- [ ] 已成功登入 **Google AI Studio**（[https://aistudio.google.com](https://aistudio.google.com)）。
+- [ ] 已確認 **網頁版 Gemini**（[https://gemini.google.com](https://gemini.google.com)）與 **Google Sheets**（[https://sheets.new](https://sheets.new)）皆可正常開啟。
 
 ---
 
@@ -44,7 +44,7 @@
 > 2. **個人帳號 6 個月重授權規則**：依 Google 安全政策，個人 `@gmail.com` 帳號的 Gmail 連線每 **6 個月**會需要重新確認一次權限。屆時只要點 Make 左側 **Credentials → Connections** → 找到 Gmail 連線按 **`Reauthorize`** 再登入確認一次即可繼續運作。
 
 ### 2. Google Gemini AI（API Key 連線，單元 3 建立一次即可全課共用）
-1. 打開 **Google AI Studio**（`https://aistudio.google.com`）→ 點左下角 **`Get API key`** → **`Create API key`**。
+1. 打開 **Google AI Studio**（[https://aistudio.google.com](https://aistudio.google.com)）→ 點左下角 **`Get API key`** → **`Create API key`**。
 2. 複製畫面上 `AIza...` 開頭的金鑰密碼（像門禁卡一樣，勿張貼到公開群組）。
 3. 回到 Make 的 Gemini 模組 → **Connection** 點 **`Add`** → 貼上 API Key → 按 **`Save`**。
 
@@ -58,7 +58,7 @@
 | **Scenario** | 一整條自動化工作流畫布（像一份專案檔） | 單元 1 |
 | **Module** | 畫布上的每一顆圓球（對某工具做一個動作，底下有 `#1`、`#2` 編號） | 單元 1 |
 | **Bundle** | 模組執行完吐出的「一筆完整資料包」（吐幾個，後面預設跑幾次） | 單元 1 |
-| **Mapping** | 從跳出面板點選彩色標籤（如 `1. subject`），讓資料自動流動（不要手打 `{{}}`） | 單元 1、3 |
+| **Mapping** | 從跳出面板點選彩色標籤（如 `1. Subject`），讓資料自動流動（不要手打 `{{}}`） | 單元 1、3 |
 | **Router ＋ Filter** | 分岔路口（逐條檢查、可同時多路通過）＋ 路線上的過濾警衛 | 單元 1、3 |
 | **Aggregator ＋ Iterator** | 裝訂機（多筆併 1 筆省額度）＋ 拆訂書針（1 份陣列拆回多筆分流） | 單元 6 |
 
@@ -79,12 +79,12 @@
 | **工作流 #1 ＋ 母版 A** | `01_行政信件處理中樞`<br>`01_行政信件處理中樞_母版.blueprint.json` | 7 顆球單筆三路分流（總表＋緊急通報＋正式建檔） | 單元 3 |
 | **工作流 #2（AI 改裝成品）** | `02_內部報修派工中樞`<br>`02_內部報修派工中樞.blueprint.json` | 由母版 A 交給 LLM 改寫成 9 欄位內部報修派工流程 | 單元 4、5 |
 | **工作流 #3 ＋ 母版 B1** | `03_每日信件彙報`<br>`03_每日信件彙報_母版.blueprint.json` | 4 顆球多筆集中彙整（`Text Aggregator` → HTML 日報） | 單元 6 |
-| **工作流 #4（批次進階 B2）** | `04_行政信件處理中樞_批次進階版`<br>`04_行政信件處理中樞_批次進階版.blueprint.json` | 9 顆球批次彙整＋陣列 JSON＋`Iterator` 逐筆分流 | 總藍圖、單元 6 |
+| **工作流 #4（批次進階 B2）** | `04_行政信件處理中樞_批次進階版`<br>`04_行政信件處理中樞_批次進階版.blueprint.json` | 10 顆球批次彙整＋`Transform to JSON` 序列化＋陣列 JSON＋`Iterator` 逐筆分流 | 單元 6 |
 
 ### 4. 全課 3 套 AI 萬用提示詞快速索引
-1. **規劃改裝清單（先列清單不寫壞）**：見 `units/04-AI協同設計.md` 第五節「空白 5 格需求表 ＋ 萬用改裝規劃提示詞」。
-2. **正式改寫 `.blueprint.json`（含 5 條安全紅線）**：見 `units/05-JSON修改與除錯.md` 第四節步驟 1「藍圖改裝動工提示詞」。
-3. **Make 出錯協助排錯（除錯 3 寶流程）**：見 `units/05-JSON修改與除錯.md` 第五節「Make 報錯急救提示詞」。
+1. **規劃改裝清單（先列清單不寫壞）**：見 **單元 4 第五節**「空白 5 格需求表 ＋ 萬用改裝規劃提示詞」。
+2. **正式改寫 `.blueprint.json`（含 5 條安全紅線）**：見 **單元 5 第四節步驟 1**「藍圖改裝動工提示詞」。
+3. **Make 出錯協助排錯（除錯 3 寶流程）**：見 **單元 5 第五節**「Make 報錯急救提示詞」。
 
 ---
 

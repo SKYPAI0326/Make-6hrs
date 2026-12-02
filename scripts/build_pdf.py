@@ -440,6 +440,30 @@ def build_print_html(toc_pages: dict | None = None):
         for el in panel.select(".copy-btn, .unit-pager, .web-only"):
             el.decompose()
 
+        # Update blueprint section wording for static print PDF (include online download URL)
+        bp_sec = panel.select_one(".bp-section")
+        if bp_sec:
+            bp_h2 = bp_sec.select_one("#bp-heading")
+            if bp_h2:
+                bp_h2.string = "課堂 4 套範例藍圖清單（已去敏，匯入 Make 補綁連線即用）"
+            bp_sub = bp_sec.select_one(".bp-sub")
+            if bp_sub:
+                bp_sub.clear()
+                bp_sub.append("請至線上互動講義 ")
+                a_site = soup.new_tag(
+                    "a",
+                    href="https://skypai0326.github.io/Make-6hrs/",
+                    target="_blank",
+                    rel="noopener",
+                )
+                a_site.string = "https://skypai0326.github.io/Make-6hrs/"
+                bp_sub.append(a_site)
+                bp_sub.append(" 點擊「⬇ 下載 JSON 藍圖」下載對應檔案，再於 Make 空白畫布點底部 ")
+                c_imp = soup.new_tag("code")
+                c_imp.string = "... → Import Blueprint"
+                bp_sub.append(c_imp)
+                bp_sub.append(" 匯入並補綁連線。")
+
         # Replace download button inside bp-card with explicit filename badge
         for card in panel.select(".bp-card"):
             btn = card.select_one(".bp-btn")
@@ -499,7 +523,7 @@ def build_print_html(toc_pages: dict | None = None):
         </div>
       </div>
       <div class="cov-footer">
-        <span>版本：2026-12-01 定稿版（模型對齊 gemini-3.5-flash-lite）</span>
+        <span>版本：2026-12-02 定稿版（模型對齊 gemini-3.5-flash-lite）</span>
         <span>來源：Make-6hrs 完整學員互動講義（100% 原文忠實轉製）</span>
       </div>
     </section>

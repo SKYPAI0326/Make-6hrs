@@ -93,7 +93,7 @@ BLUEPRINTS = [
         "tag": "批次進階 B2 · 延伸參考",
         "title": "04_行政信件處理中樞_批次進階版",
         "file": "04_行政信件處理中樞_批次進階版.blueprint.json",
-        "desc": "9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。",
+        "desc": "10 顆球高量批次進階版（Array Aggregator → Filter → Transform to JSON → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。",
     },
 ]
 
@@ -101,7 +101,7 @@ UNIT_RESCUE_MAP = {
     "unit-3": {
         "badge": "跟不上救援包 · 單元 3",
         "title": "手拉模組跟不上或想直接對照成品？一鍵下載 JSON 藍圖匯入 Make",
-        "hint": "在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入後，補綁自己的連線、選取總表並將 #6 收件人改為自己的 Gmail 即可跑通。",
+        "hint": "在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入後，補綁自己的連線、選取總表並將 #6 預設收件人改為自己的 Gmail 即可跑通。",
         "indices": [0],
     },
     "unit-4": {
@@ -118,8 +118,8 @@ UNIT_RESCUE_MAP = {
     },
     "unit-6": {
         "badge": "變體成品下載 · 單元 6",
-        "title": "想直接體驗每日 HTML 日報或 9 顆球批次進階版？點下方下載 JSON 藍圖匯入 Make",
-        "hint": "在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁連線與收件人即可立刻試跑。",
+        "title": "想直接體驗每日 HTML 日報或 10 顆球批次進階版？點下方下載 JSON 藍圖匯入 Make",
+        "hint": "在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁連線並把寄信模組（03 為 #4、04 為 #9）的預設收件人改為自己信箱即可立刻試跑。",
         "indices": [2, 3],
     },
 }
@@ -199,26 +199,26 @@ def render_diagram_svg(plain_body: str):
     # 2. Unit 1: Bundle 1 Output Tree
     if "Bundle 1" in plain_body and "fullTextBody" in plain_body:
         rows = [
-            ("id", '"19ce8a4b2f..."', "信件唯一代碼（用來拼出原信直達連結）"),
-            ("fromName", '"你的名字"', "寄件人顯示名稱"),
-            ("fromEmail", '"yourname@gmail.com"', "寄件人 Email"),
-            ("subject", '"【測試-緊急】下週三跨部門簡報會議改期與資料確認"', "信件主旨"),
-            ("snippet", '"您好，因客戶臨時調整行程..."', "簡短預覽片段"),
-            ("fullTextBody", '"您好，\\n因客戶臨時調整行程，原訂..."', "完整純文字內文（給 AI 讀的主體）"),
+            ("Message ID (id)", '"19ce8a4b2f..."', "信件唯一代碼（拼出原信連結）"),
+            ("From (name) / fromName", '"你的名字"', "寄件人顯示名稱"),
+            ("From (email) / fromEmail", '"yourname@gmail.com"', "寄件人 Email"),
+            ("Subject (subject)", '"【測試-緊急】下週三跨部門簡報..."', "信件主旨"),
+            ("Snippet (snippet)", '"您好，因客戶臨時調整行程..."', "簡短預覽片段"),
+            ("Full text body", '"您好，\\n因客戶臨時調整行程..."', "完整純文字內文（fullTextBody）"),
         ]
         row_svg = []
         for idx, (k, val, desc) in enumerate(rows):
             y = 92 + idx * 36
             row_svg.append(
-                f'''  <line x1="70" y1="{y + 12}" x2="96" y2="{y + 12}" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="{y}" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">{html.escape(k)}</text>
-  <text x="228" y="{y + 16}" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">{html.escape(val)}</text>
-  <rect x="572" y="{y}" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="{y + 16}" font-size="11.5" font-weight="600" fill="#065F46">{html.escape(desc)}</text>'''
+                f'''  <line x1="70" y1="{y + 12}" x2="94" y2="{y + 12}" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="{y}" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">{html.escape(k)}</text>
+  <text x="294" y="{y + 16}" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">{html.escape(val)}</text>
+  <rect x="598" y="{y}" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="{y + 16}" font-size="11.5" font-weight="600" fill="#065F46">{html.escape(desc)}</text>'''
             )
         return (
-            "資料結構示意｜Gmail Output Bundle 1",
+            "資料結構示意｜Gmail Output Bundle 1（畫面顯示名稱 / 底層鍵名）",
             f'''<svg viewBox="0 0 880 318" width="100%" role="img" aria-label="Gmail Output Bundle 1 欄位結構圖" xmlns="http://www.w3.org/2000/svg">
   <rect x="12" y="14" width="90" height="28" rx="8" fill="#1E1B2E"/>
   <text x="57" y="33" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Output</text>
@@ -226,7 +226,7 @@ def render_diagram_svg(plain_body: str):
   <rect x="56" y="50" width="106" height="28" rx="8" fill="#6D28D9"/>
   <text x="109" y="69" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Bundle 1</text>
   <line x1="70" y1="78" x2="70" y2="284" stroke="#C4B5FD" stroke-width="1.8"/>
-  <text x="574" y="69" font-size="11.5" font-weight="700" fill="#0F766E">欄位用途說明</text>
+  <text x="600" y="69" font-size="11.5" font-weight="700" fill="#0F766E">欄位用途說明</text>
 {"".join(row_svg)}
 </svg>''',
         )
@@ -452,16 +452,22 @@ def enhance_html(raw_html: str, sec_id: str):
             copy_btn = ""
             extra_cls = " is-diagram"
         else:
-            if lang == "json":
-                label = "JSON 格式（可直接複製）"
-            elif lang == "markdown":
-                label = "Markdown 交接範本（可直接複製）"
-            elif "\t" in plain_body and "\n" not in plain_body.strip():
-                label = "試算表表頭（一鍵複製後點 A1 貼上）"
+            is_mapping_tpl = ("[點選" in plain_body) or ("[點藍標籤" in plain_body) or ("[點綠標籤" in plain_body)
+            if is_mapping_tpl:
+                label = "Mapping 組合範例（貼入後務必刪除 [點選...] 改點右側彩色標籤）"
+                copy_btn = '<button class="copy-btn" type="button" aria-label="複製固定文字骨架"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">複製文字骨架</span></button>'
+                extra_cls = " is-mapping-tpl"
             else:
-                label = "提示詞／測試內容（可直接複製）"
-            copy_btn = '<button class="copy-btn" type="button" aria-label="複製此區塊內容"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">一鍵複製</span></button>'
-            extra_cls = ""
+                if lang == "json":
+                    label = "JSON 格式（可直接複製）"
+                elif lang == "markdown":
+                    label = "Markdown 交接範本（可直接複製）"
+                elif "\t" in plain_body and "\n" not in plain_body.strip():
+                    label = "試算表表頭（一鍵複製後點 A1 貼上）"
+                else:
+                    label = "提示詞／測試內容（可直接複製）"
+                copy_btn = '<button class="copy-btn" type="button" aria-label="複製此區塊內容"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">一鍵複製</span></button>'
+                extra_cls = ""
 
         return (
             f'<div class="code-card{extra_cls}">'
@@ -504,6 +510,15 @@ def enhance_html(raw_html: str, sec_id: str):
         return f'<blockquote class="callout info">{inner}</blockquote>'
 
     out = re.sub(r"<blockquote>(.*?)</blockquote>", repl_bq, out, flags=re.S)
+
+    # Ensure all external links open in a new tab so learners don't lose the handout page
+    def repl_ext_link(match):
+        tag = match.group(0)
+        if "target=" in tag:
+            return tag
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+
+    out = re.sub(r'<a\s+[^>]*href="https?://[^"]+"[^>]*>', repl_ext_link, out)
 
     return out, h2_list, task_counter[0]
 
@@ -586,7 +601,7 @@ def render_blueprint_modal() -> str:
       <strong>3 步匯入 Make：</strong>
       <span>① 點下方下載 <code>.blueprint.json</code></span>
       <span>② Make 空白畫布底部點 <code>... → Import Blueprint</code></span>
-      <span>③ 補綁連線、選取試算表並刪除 <code>#6</code> 預設 <code>your-email@gmail.com</code> 改填自己信箱</span>
+      <span>③ 補綁連線、選取試算表並刪除寄信模組（01/02 為 <code>#6</code>、03 為 <code>#4</code>、04 為 <code>#9</code>）預設的 <code>your-email@gmail.com</code> 改填自己信箱</span>
     </div>
     <div class="bp-modal-grid">{"".join(cards)}</div>
     <div class="bp-modal-foot">
@@ -849,11 +864,14 @@ def build():
       width: var(--sidebar-w);
       background: var(--surface);
       border-right: 1px solid var(--border);
-      overflow-y: auto;
-      padding: 16px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 14px 12px 14px;
       z-index: 900;
     }}
     .sidebar-label {{
+      flex-shrink: 0;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-muted);
@@ -862,9 +880,12 @@ def build():
       text-transform: uppercase;
     }}
     .nav-list {{
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0 2px 6px 0;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -1138,6 +1159,16 @@ def build():
       border-color: var(--border);
       background: #FAF9F6;
     }}
+    .code-card.is-mapping-tpl {{
+      border-color: #D97706;
+    }}
+    .code-card.is-mapping-tpl .code-card-head {{
+      background: #451A03;
+      border-bottom-color: rgba(251, 191, 36, 0.25);
+    }}
+    .code-card.is-mapping-tpl .code-lang {{
+      color: #FDE68A;
+    }}
     .code-card-head {{
       display: flex;
       align-items: center;
@@ -1316,7 +1347,8 @@ def build():
       color: #fff;
     }}
     .sidebar-rescue {{
-      margin-top: 16px;
+      flex-shrink: 0;
+      margin-top: 10px;
       padding: 12px;
       border-radius: 11px;
       background: linear-gradient(135deg, #F5F0FF, #ECFDF5);
@@ -1543,8 +1575,11 @@ def build():
     .backdrop.show {{ display: block; }}
 
     /* Responsive */
+    @media (max-width: 1180px) {{
+      .brand > span:not(.brand-pill) {{ display: none; }}
+    }}
     @media (max-width: 960px) {{
-      .menu-toggle {{ display: inline-flex; }}
+      .menu-toggle {{ display: inline-flex; flex-shrink: 0; }}
       .sidebar {{
         transform: translateX(-100%);
         transition: transform .22s ease;
@@ -1561,6 +1596,16 @@ def build():
       }}
       .bp-grid, .bp-modal-grid {{ grid-template-columns: 1fr; }}
       .progress-pill {{ display: none; }}
+    }}
+    @media (max-width: 780px) {{
+      .topbar {{ padding: 0 12px; gap: 8px; }}
+      .brand {{ display: none; }}
+      .topbar-right {{ gap: 6px; }}
+      .top-action {{ padding: 6px 9px; font-size: 12.5px; }}
+    }}
+    @media (max-width: 600px) {{
+      #printBtn, .top-action-sheet, .top-action-pdf {{ display: none; }}
+      .top-action {{ padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }}
     }}
 
     @media print {{
@@ -1593,8 +1638,8 @@ def build():
     <div class="topbar-right">
       <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / {total_tasks}</span>
       <a class="top-action" href="./slides.html">課堂簡報</a>
-      <a class="top-action" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
-      <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
+      <a class="top-action top-action-sheet" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
+      <a class="top-action top-action-pdf" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
       <button type="button" class="top-action primary-bp js-open-bp-modal" id="jumpBlueprints">⬇ 下載 JSON 藍圖</button>
       <button type="button" class="top-action" id="printBtn">🖨 列印</button>
     </div>
@@ -1808,6 +1853,8 @@ def build():
       }}
 
       document.querySelectorAll(".copy-btn").forEach(btn => {{
+        const lbl = btn.querySelector(".copy-label");
+        const origLabel = lbl ? lbl.textContent : "一鍵複製";
         btn.addEventListener("click", () => {{
           const card = btn.closest(".code-card");
           const code = card ? card.querySelector("pre code") : null;
@@ -1815,13 +1862,13 @@ def build():
           const raw = code.textContent.replace(/\\n$/, "");
           copyText(raw).then(() => {{
             btn.classList.add("copied");
-            btn.querySelector(".copy-label").textContent = "✓ 已複製";
+            if (lbl) lbl.textContent = "✓ 已複製";
             setTimeout(() => {{
               btn.classList.remove("copied");
-              btn.querySelector(".copy-label").textContent = "一鍵複製";
+              if (lbl) lbl.textContent = origLabel;
             }}, 1800);
           }}).catch(() => {{
-            btn.querySelector(".copy-label").textContent = "請手動 Ctrl+C";
+            if (lbl) lbl.textContent = "請手動 Ctrl+C";
           }});
         }});
       }});

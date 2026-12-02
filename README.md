@@ -30,11 +30,11 @@ Make-6hrs/
 │   ├── 01_行政信件處理中樞_母版.blueprint.json       # 單元 3 黃金母版 A（7 顆球單筆三路分流）
 │   ├── 02_內部報修派工中樞.blueprint.json            # 單元 4～5 跨場景 AI 改裝成品（9 欄位）
 │   ├── 03_每日信件彙報_母版.blueprint.json           # 單元 6 黃金母版 B1（4 顆球 HTML 日報）
-│   └── 04_行政信件處理中樞_批次進階版.blueprint.json # 單元 6 進階變體 B2（9 顆球批次 Aggregator＋Iterator）
+│   └── 04_行政信件處理中樞_批次進階版.blueprint.json # 單元 6 進階變體 B2（10 顆球批次 Aggregator＋Transform to JSON＋Iterator）
 ├── web/
 │   ├── index.html                                  # 互動式學員網頁講義（含 5 張向量 SVG 圖解、26 個一鍵複製鈕、25 項檢核、4 套藍圖直載、簡報與 PDF 入口）
 │   ├── slides.html                                 # 28 頁精準 16:9 課堂簡報（學員公開版，含可點擊 PDF 頁碼、單元跳轉、總覽網格與全螢幕；講師版於 docs/slides-instructor.html）
-│   ├── Make-6hrs-學員講義.pdf                       # 52 頁 A4 完整列印版 PDF 講義（封面目錄含頁碼、實體頁碼＝印刷頁碼）
+│   ├── Make-6hrs-學員講義.pdf                       # 53 頁 A4 完整列印版 PDF 講義（封面目錄含頁碼、實體頁碼＝印刷頁碼）
 │   └── blueprints/                                 # 由 build_web.py 自動同步之 4 套藍圖（供 GitHub Pages 直接下載）
 ├── scripts/
 │   ├── build_web.py                                # 從 Markdown 一鍵重建 web/index.html 並同步藍圖

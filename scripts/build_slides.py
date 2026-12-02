@@ -223,7 +223,7 @@ SLIDES = [
           <div class="step-panel">
             <h3>現場 4 步完成第 1 顆圓球</h3>
             <ol class="big-steps">
-              <li><strong>寄出標準測試信 #1 給自己</strong>：主旨含 <code>【緊急】</code>，確認已出現在收件匣。</li>
+              <li><strong>寄出標準測試信 #1 給自己</strong>：主旨含 <code>測試</code>（例 <code>【測試-緊急】下週三...</code>），確認已出現在收件匣。</li>
               <li><strong>新增模組</strong>：建立 Scenario <code>01_行政信件處理中樞</code> → 搜尋 <code>Gmail</code> → 選 <code>Search Emails</code>。</li>
               <li><strong>設定 3 個關鍵欄位</strong>：
                 <span class="inline-kv">Connection: <code>Sign in with Google</code></span>
@@ -234,13 +234,13 @@ SLIDES = [
             </ol>
           </div>
           <div class="bubble-mock">
-            <div class="mock-head">Bundle 1 — 必認 6 大原始欄位</div>
-            <div class="mock-row"><span class="k">id</span><span class="v">194a8f2c...（組原信連結）</span></div>
-            <div class="mock-row"><span class="k">fromName</span><span class="v">林小明</span></div>
-            <div class="mock-row"><span class="k">fromEmail</span><span class="v">sender@gmail.com</span></div>
-            <div class="mock-row"><span class="k">subject</span><span class="v">【測試-緊急】下週三簡報改期...</span></div>
-            <div class="mock-row"><span class="k">snippet</span><span class="v">前段文字預覽</span></div>
-            <div class="mock-row"><span class="k">fullTextBody</span><span class="v">完整純文字內文（餵 AI）</span></div>
+            <div class="mock-head">Bundle 1 — 必認 6 大原始欄位（畫面名稱 / 鍵名）</div>
+            <div class="mock-row"><span class="k">Message ID (id)</span><span class="v">194a8f2c...（組原信連結）</span></div>
+            <div class="mock-row"><span class="k">From (name)</span><span class="v">林小明（fromName）</span></div>
+            <div class="mock-row"><span class="k">From (email)</span><span class="v">sender@gmail.com（fromEmail）</span></div>
+            <div class="mock-row"><span class="k">Subject</span><span class="v">【測試-緊急】下週三簡報改期...</span></div>
+            <div class="mock-row"><span class="k">Snippet</span><span class="v">前段文字預覽</span></div>
+            <div class="mock-row"><span class="k">Full text body</span><span class="v">完整純文字內文（fullTextBody）</span></div>
           </div>
         </div>
         """,
@@ -267,7 +267,7 @@ SLIDES = [
     # 09
     {
         "unit": "單元 2",
-        "label": "09 分工原則與 JSON 兩大鐵則",
+        "label": "09 分工原則與 JSON 4 點驗收",
         "kind": "standard",
         "notes": "【10 分鐘】務必安撫學員：大家不需要自己手寫 JSON！右側列出的地雷（包 ```json、布林加引號、多餘尾逗號）都是 LLM 生成式 AI 常犯的毛病，學懂規則是為了當驗收主管監督 LLM 吐出的結果。",
         "body": """
@@ -472,8 +472,8 @@ SLIDES = [
               <li><strong>API Key 連線</strong>：從 AI Studio <code>Get API key</code> 複製 <code>AIza...</code> 貼入（全課只建這一次）。</li>
               <li><strong>AI Model</strong>：選 <code>Gemini 3.5 Flash Lite</code>（備援可選 <code>3.1 Flash Lite</code> 或 <code>Flash-Lite Latest</code>）。</li>
               <li><strong>System Instructions</strong>：貼入單元 2 測通的 8 欄位系統提示詞。</li>
-              <li><strong>User Message</strong>：用 Mapping 點進 <code>1. From (name)</code>、<code>1. From (email)</code>、<code>1. Subject</code>、<code>1. Full text body</code>。</li>
-              <li><strong>進階防呆必開</strong>：開啟 <code>Show advanced settings</code> → <code>Temperature = 0.1</code>、<code>Response Format = JSON Output</code>。</li>
+              <li><strong>User Message</strong>：<code>Parts</code> 先選 <code>Message Type = Text</code>，再點 <code>1. From (name)</code>、<code>1. From (email)</code>、<code>1. Subject</code>、<code>1. Full text body</code>。</li>
+              <li><strong>進階防呆必開</strong>：開啟 <code>Show advanced settings</code> → <code>Temperature = 0.1</code>、<code>Response Format = JSON</code>。</li>
             </ul>
             <div class="mini-check">階段小驗收：按 <code>▶ Run once</code>，氣泡看到一整包 <code>{...}</code> 純文字。</div>
           </div>
@@ -513,14 +513,14 @@ SLIDES = [
             <div class="rc-tag">路線 2 · 緊急通報</div>
             <h3>#6 Gmail: Send</h3>
             <div class="rc-filter">Filter：<code>3. need_notify</code> <br>Boolean Equal to <code>true</code></div>
-            <p>To 填自己信箱、Subject 填 <code>【緊急通報】{{1.subject}}</code>、Content 放 <code>3. notify_body</code>＋原信連結。</p>
+            <p>To 填自己信箱、Subject 填 <code>【緊急通報】{{1.subject}}</code>、<code>Body type</code> 維持 <code>Collection of contents</code> 放入 <code>3. notify_body</code>＋原信連結。</p>
             <div class="rc-tip">條件運算子必選 Boolean，不要選成文字。</div>
           </div>
           <div class="route-card r3">
             <div class="rc-tag">路線 3 · 正式存檔</div>
             <h3>#7 Google Docs</h3>
             <div class="rc-filter">Filter：<code>3. need_doc</code> <br>Boolean Equal to <code>true</code></div>
-            <p>Name 填 <code>【信件歸檔】{{1.subject}}</code>，Content 組合摘要、下一步與 <code>3. doc_content</code>。</p>
+            <p>Name 填 <code>【信件歸檔】{{1.subject}}</code>，Content 點選 <code>3. doc_content</code>（已含完整條列內容）。</p>
             <div class="rc-tip">確認雲端硬碟自動建立正式 Google 文件。</div>
           </div>
         </div>
@@ -641,10 +641,10 @@ SLIDES = [
           <h2>動工前先檢查 AI 的「4 大常見規劃盲點」</h2>
         </div>
         <div class="grid-2x2">
-          <div class="blind-card"><div class="b-num">盲點 01</div><h3>漏開新分頁或撞壞舊欄位</h3><p>直接改原本的 <code>信件紀錄</code> 塞欄位 → 應另開 <code>報修紀錄</code> 並把新欄位放最右側 <code>L 欄</code>。</p></div>
-          <div class="blind-card"><div class="b-num">盲點 02</div><h3>只改提示詞，忘了改 Parse JSON</h3><p>AI 吐出第 9 欄 <code>location_or_item</code>，但 <code>#3 Data structure</code> 沒加，後面就點不到標籤。</p></div>
-          <div class="blind-card"><div class="b-num">盲點 03</div><h3>漏改舊情境殘留文案</h3><p>主旨還是寫 <code>【緊急通報】</code> 或 <code>【信件歸檔】</code>，沒換成報修派工用語。</p></div>
-          <div class="blind-card"><div class="b-num">盲點 04</div><h3>亂動 Filter 導致邏輯打架</h3><p>不用改 <code>#4 Router</code> 條件，沿用布林開關 <code>need_notify</code> / <code>need_doc</code> 最穩定。</p></div>
+          <div class="blind-card"><div class="b-num">盲點 01</div><h3>亂加新工具</h3><p>擅自建議加 Slack / LINE / Notion → 嚴格控制在原本 7 顆模組，全部用現有 Google 帳號。</p></div>
+          <div class="blind-card"><div class="b-num">盲點 02</div><h3>忘記連動更新</h3><p>改了 <code>#2</code> 提示詞新增 <code>location_or_item</code>，卻漏提 <code>#3 Parse JSON</code> 與 <code>#5 Sheets</code>（L 欄）要同步改。</p></div>
+          <div class="blind-card"><div class="b-num">盲點 03</div><h3>破壞資料契約</h3><p>把開關寫成 <code>"是"/"否"</code>，或叫 AI 重抄寄件人與時間 → 維持布林值 <code>true/false</code> 與系統原值。</p></div>
+          <div class="blind-card"><div class="b-num">盲點 04</div><h3>一次改太大</h3><p>擅自建議加批次迴圈、Webhook 或自動回覆寄件人 → 先做最小改裝跑通，再逐步升級。</p></div>
         </div>
         <div class="bottom-strip">課後延伸工具（收錄於講義單元 4）：只要填寫「<strong>5 格需求表</strong>」＋貼上萬用提示詞，任何部門流程都能照此複製。</div>
         """,
@@ -692,15 +692,16 @@ SLIDES = [
             </div>
           </div>
           <table class="deck-table compact">
-            <thead><tr><th>資料層常見錯誤</th><th>錯誤線索</th><th>解決方法</th></tr></thead>
+            <thead><tr><th>資料層 4 大病症</th><th>錯誤線索</th><th>解決方法</th></tr></thead>
             <tbody>
-              <tr><td><strong>包了 Markdown 符號</strong></td><td><code>Unexpected token `</code></td><td>開啟 <code>Response Format = application/json</code></td></tr>
-              <tr><td><strong>布林值加了雙引號</strong></td><td>Router Filter 永遠不通過</td><td>提示詞禁加引號；確認輸出是 <code>true</code> 非 <code>"true"</code></td></tr>
-              <tr><td><strong>欄位缺漏或換名</strong></td><td>下個模組拿到空值</td><td>更新 <code>#3 Data structure</code> 並檢查鍵名拼字</td></tr>
-              <tr><td><strong>純 HTML 信空內文</strong></td><td><code>fullTextBody</code> 為空</td><td>改用 <code>ifempty(1.fullTextBody; 1.snippet)</code> 保底</td></tr>
+              <tr><td><strong>1. 夾帶 Markdown 符號</strong></td><td><code>Unexpected token `</code></td><td>開啟 <code>Response Format = JSON</code></td></tr>
+              <tr><td><strong>2. 開關加引號或寫中文</strong></td><td>Router Filter 永遠不通過</td><td>提示詞禁加引號；Filter 選 <code>Boolean → Equal to true</code></td></tr>
+              <tr><td><strong>3. 欄位名打錯或偷刪空欄</strong></td><td>總表某格空白或找不到值</td><td>確認欄位名一致；無動作必填 <code>""</code> 不可省略</td></tr>
+              <tr><td><strong>4. #3 Parse JSON 未更新</strong></td><td>#5 面板找不到新欄位標籤</td><td>進 <code>#3</code> 重跑 <code>Generator</code> 貼入新版範例 JSON</td></tr>
             </tbody>
           </table>
         </div>
+        <div class="bottom-strip">補充防呆：回職場若遇到純 HTML 信導致 <code>fullTextBody</code> 為空，可用 <code>ifempty(1.fullTextBody; 1.snippet)</code> 保底。</div>
         """,
     },
     # 23
@@ -716,13 +717,12 @@ SLIDES = [
         </div>
         <div class="split-2">
           <div class="zone-card safe">
-            <div class="zone-head">✅ 安全可改區（放心交給 AI 改寫）</div>
+            <div class="zone-head">✅ 安全可改區（交給 AI 改）＋ 🔧 匯入後手接區</div>
             <ul>
-              <li><strong>Scenario 名稱</strong>：如改為 <code>02_內部報修派工中樞</code></li>
-              <li><strong>Gemini 系統提示詞</strong>：業務判斷標準、分類詞彙、新增 <code>location_or_item</code></li>
-              <li><strong>信件主旨與文件前綴</strong>：如 <code>【緊急派工】</code>、<code>【報修單】</code></li>
-              <li><strong>Google Sheets 欄位對應</strong>：新增 L 欄 <code>{{3.location_or_item}}</code></li>
-              <li><strong>篩選關鍵字</strong>：如調整測試主旨過濾詞</li>
+              <li><strong>✅ Scenario 名稱</strong>：如改為 <code>02_內部報修派工中樞</code></li>
+              <li><strong>✅ Gemini 系統提示詞</strong>：業務判斷標準、分類詞彙、新增 <code>location_or_item</code></li>
+              <li><strong>✅ 信件主旨與文件前綴</strong>：如 <code>【緊急派工】</code>、<code>【報修單】</code></li>
+              <li><strong>🔧 匯入後手接最快（不叫 AI 猜 ID）</strong>：<code>#3 Parse JSON</code> 的 9 欄結構（<code>udt</code>）與 <code>#5 Google Sheets</code> 切換 <code>報修紀錄</code> 分頁及補接 L 欄</li>
             </ul>
           </div>
           <div class="zone-card danger">
@@ -751,10 +751,10 @@ SLIDES = [
         </div>
         <div class="split-2">
           <div class="panel-card">
-            <h3>匯入新藍圖後，固定做這 3 步體檢</h3>
-            <div class="kit-item"><span>1</span><div><strong>補綁個人連線（驚嘆號圓球）</strong><p>依序點開 Gmail、Gemini、Sheets、Docs 選回自己帳號，確認模型為 <code>Gemini 3.5 Flash-Lite</code>。</p></div></div>
-            <div class="kit-item"><span>2</span><div><strong>指向新分頁與收件人</strong><p><code>#5 Sheets</code> 改選 <code>報修紀錄</code>（確認 A–L 欄對齊）；<code>#6 Gmail</code> 改填自己信箱。</p></div></div>
-            <div class="kit-item"><span>3</span><div><strong>同步 #3 Data structure</strong><p>新建 <code>報修派工AI輸出結構</code> 貼入 9 欄範例，寄出報修測試信按 Run 驗收。</p></div></div>
+            <h3>匯入新藍圖後，固定照順序做這 3 步體檢</h3>
+            <div class="kit-item"><span>1</span><div><strong>補綁個人連線與防干擾檢查</strong><p>點開驚嘆號圓球選回自己帳號，確認 <code>#1 Subject=測試</code>，並刪除 <code>#6</code> 預設 <code>your-email@gmail.com</code> 改填自己信箱。</p></div></div>
+            <div class="kit-item"><span>2</span><div><strong>先更新 #3 Parse JSON（9 欄位結構）</strong><p>新建 <code>報修派工AI輸出結構</code> → <code>Generator</code> 貼 9 欄範例存檔，讓 <code>location_or_item</code> 標籤先出現。</p></div></div>
+            <div class="kit-item"><span>3</span><div><strong>再接 #5 Sheets 報修紀錄分頁與 L 欄</strong><p><code>#5</code> 改選 <code>報修紀錄</code> 並在 L 欄補點 <code>3. location_or_item</code>，寄出報修測試信按 Run 驗收。</p></div></div>
           </div>
           <div class="panel-card dark-card">
             <h3>出現紅字別慌，收集「除錯 3 寶」貼回給 AI</h3>
@@ -782,7 +782,7 @@ SLIDES = [
           <div class="sec-goals">
             <div class="goal-item"><span>01</span>看懂 3 種常用骨架（單筆三路／每日 HTML 日報／批次陣列進階）</div>
             <div class="goal-item"><span>02</span>完成 4 顆球 <code>03_每日信件彙報</code>（HTML 日報）並匯出第 2 份母版</div>
-            <div class="goal-item"><span>03</span>掌握上線 3 大防呆、1,000 次額度帳本、資安紅綠燈與交接 5 件套</div>
+            <div class="goal-item"><span>03</span>掌握上線 4 大防呆、1,000 次額度帳本、資安紅綠燈與交接 5 件套</div>
           </div>
         </div>
         """,
@@ -812,10 +812,10 @@ SLIDES = [
             <div class="sk-use">裝訂機把 5 封信合 1 份，AI 只叫 1 次，寄出清楚好讀的彩色日報。</div>
           </div>
           <div class="skel-card">
-            <div class="sk-badge">骨架 B2 · 進階 04</div>
+            <div class="sk-badge">骨架 B2 · 進階 04（10 顆球）</div>
             <h3>高量批次陣列分流</h3>
-            <p><code>Array Aggregator</code> → <code>Gemini(陣列)</code> → <code>Iterator</code> → <code>Router</code></p>
-            <div class="sk-use">裝訂機合批省額度，再用拆訂書針逐筆進分流。</div>
+            <p><code>Array Aggregator</code> → <code>Transform to JSON</code> → <code>Gemini(陣列)</code> → <code>Iterator</code> → <code>Router</code></p>
+            <div class="sk-use">裝訂機合批＋序列化省額度，再用拆訂書針逐筆進分流。</div>
           </div>
         </div>
         <div class="callout-bar teal">
@@ -827,22 +827,22 @@ SLIDES = [
     # 27
     {
         "unit": "單元 6",
-        "label": "27 上線排程 3 大防呆、額度帳本與資安紅綠燈",
+        "label": "27 上線排程 4 大防呆、額度帳本與資安紅綠燈",
         "kind": "standard",
         "notes": "【10 分鐘】這頁是企業與主管最關心的風險控制！務必強調：免費版超額不會扣錢、公司正式上線要綁 Paid Tier 商用條款（不拿資料訓練模型）。",
         "body": """
         <div class="slide-head">
           <span class="unit-tag">UNIT 06 · PRODUCTION GUARDRAILS</span>
-          <h2>正式打開 <code>Scheduling ON</code> 前：防呆・額度・資安</h2>
+          <h2>正式打開 <code>Scheduling ON</code> 前：4 大防呆・額度・資安</h2>
         </div>
         <div class="split-2">
           <div class="panel-card">
-            <h3>上線必檢 3 大防呆 ＋ 1,000 次額度帳本</h3>
+            <h3>上線必檢 4 大防呆 ＋ 1,000 次額度帳本</h3>
             <ul class="clean-list">
-              <li><strong>防重複寄信</strong>：Gmail 查詢改勾 <code>Only unread</code>（或搭已讀標記）。</li>
-              <li><strong>防單次爆量</strong>：<code>Limit</code> 控在 <code>5–10</code>，避免連假後一口氣吃光額度。</li>
-              <li><strong>防靜默停機</strong>：Make 連續失敗 3 次會自動關閉排程，必看錯誤通知信。</li>
-              <li><strong>免費額度精算</strong>：<code>03 每日彙報</code> 每天跑 1 次 × 4 顆球 ≈ <strong>每月僅 120 次</strong>（免費 1,000 次綽綽有餘，超額只暫停不扣款）。</li>
+              <li><strong>1. 防重複讀信</strong>：單筆版改 <code>Watch Emails</code> 或 <code>Only unread messages</code>（日報版改撈近 24 小時）。</li>
+              <li><strong>2. 防自己寄自己無限迴圈</strong>：清空測試用 <code>Subject=測試</code>，寄給團隊信箱或加 Filter 排除通報主旨。</li>
+              <li><strong>3. 守住免費額度</strong>：合理排程頻率＋<code>Limit 5–10</code>；<code>03 日報</code> 每天 1 次 ≈ <strong>每月僅 120 次</strong>（超額只暫停不扣款）。</li>
+              <li><strong>4. 防靜默停機</strong>：Make 連續失敗 3 次會自動關閉排程，留意 <code>Execution error</code> 通知信。</li>
             </ul>
           </div>
           <div class="panel-card">
@@ -903,11 +903,11 @@ SLIDES = [
 
 
 # Exact mapping from 1-indexed slide number to (display range, target physical PDF page)
-# Verified directly against web/Make-6hrs-學員講義.pdf (52 pages: p.1 Cover, p.2-52 Body).
+# Verified directly against web/Make-6hrs-學員講義.pdf (53 pages: p.1 Cover, p.2-53 Body).
 PDF_REFS = {
     1:  ("p.1", 1),
     2:  ("p.1（目錄）", 1),
-    3:  ("p.49–50", 49),
+    3:  ("p.50–51", 50),
     4:  ("p.2–7", 2),
     5:  ("p.2–3", 2),
     6:  ("p.4", 4),
@@ -925,14 +925,14 @@ PDF_REFS = {
     18: ("p.27–28", 27),
     19: ("p.28–30", 28),
     20: ("p.30–32", 30),
-    21: ("p.33–40", 33),
+    21: ("p.33–41", 33),
     22: ("p.33–34", 33),
     23: ("p.34", 34),
-    24: ("p.35–40", 35),
-    25: ("p.41–48", 41),
-    26: ("p.41–45", 41),
-    27: ("p.45–46、52", 45),
-    28: ("p.46–49", 46),
+    24: ("p.35–41", 35),
+    25: ("p.42–49", 42),
+    26: ("p.42–46", 42),
+    27: ("p.46–47、53", 46),
+    28: ("p.47–50", 47),
 }
 
 

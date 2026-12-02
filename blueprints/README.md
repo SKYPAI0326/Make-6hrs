@@ -11,7 +11,7 @@
 | **`01_行政信件處理中樞_母版.blueprint.json`** | 單元 3<br>*(黃金母版 A)* | 7 顆 | `#1 Gmail(Limit=1, Subject=測試)` → `#2 Gemini(JSON, 8 欄契約)` → `#3 Parse JSON` → `#4 Router` → 路線 1 `#5 Google Sheets(信件紀錄, 11 欄)` ／ 路線 2 Filter `需要緊急通報` `#6 Gmail` ／ 路線 3 Filter `需要正式歸檔` `#7 Google Docs` |
 | **`02_內部報修派工中樞.blueprint.json`** | 單元 4～5<br>*(AI 改裝成品)* | 7 顆 | 沿用母版 A 骨架：`#2 Gemini` 升級 9 欄報修派工契約（新增 `location_or_item`）、`#5 Google Sheets` 對接 `報修紀錄` 分頁 12 欄（L 欄放 `{{3.location_or_item}}`）、`#6` 主旨改 `【緊急派工】`、`#7` 檔名改 `【報修單】` |
 | **`03_每日信件彙報_母版.blueprint.json`** | 單元 6<br>*(黃金母版 B1)* | 4 顆 | `#1 Gmail(Limit=5, Subject=測試)` → `#2 Tools: Text Aggregator` → `#3 Gemini(HTML 日報，不開 JSON)` → `#4 Gmail(bodyType: rawHtml)` |
-| **`04_行政信件處理中樞_批次進階版.blueprint.json`** | 總藍圖／單元 6<br>*(進階變體 B2)* | 9 顆 | `#1 Gmail(Limit=5, Only unread)` → `#2 Array Aggregator` → `#3 Gemini(Filter: 有信件才處理，輸出 `{"items":[...]}` 批次陣列 JSON)` → `#4 Parse JSON` → `#5 Iterator({{4.items}})` → `#6 Router` → `#7 Sheets` ／ `#8 Gmail` ／ `#9 Docs` |
+| **`04_行政信件處理中樞_批次進階版.blueprint.json`** | 總藍圖／單元 6<br>*(進階變體 B2)* | 10 顆 | `#1 Gmail(Limit=5, Subject=測試)` → `#2 Array Aggregator` → `#3 JSON: Transform to JSON(Filter: 有信件才處理)` → `#4 Gemini(輸出 {"items":[...]} 批次陣列 JSON)` → `#5 Parse JSON` → `#6 Iterator({{5.items}})` → `#7 Router` → `#8 Sheets` ／ `#9 Gmail` ／ `#10 Docs` |
 
 ---
 

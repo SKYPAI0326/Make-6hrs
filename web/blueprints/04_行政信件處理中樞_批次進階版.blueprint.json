@@ -15,8 +15,8 @@
         "limit": "5",
         "folder": "INBOX",
         "format": "full",
-        "subject": "",
-        "criteria": "is:unread",
+        "subject": "測試",
+        "criteria": "all",
         "filterType": "simpleSearch",
         "hasAttachment": false,
         "includeHtmlBody": false
@@ -50,7 +50,7 @@
             },
             "criteria": {
               "mode": "chose",
-              "label": "Only unread messages"
+              "label": "All messages"
             },
             "labelIds": {
               "mode": "chose"
@@ -524,6 +524,41 @@
     },
     {
       "id": 3,
+      "module": "json:TransformToJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "object": "{{2.array}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "expect": [
+          {
+            "name": "object",
+            "type": "any",
+            "label": "Object",
+            "required": true
+          }
+        ]
+      },
+      "filter": {
+        "name": "有信件才處理",
+        "conditions": [
+          [
+            {
+              "a": "{{2.array}}",
+              "b": "0",
+              "o": "array:greater"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
       "module": "gemini-ai:createACompletionGeminiPro",
       "version": 1,
       "parameters": {},
@@ -534,7 +569,7 @@
             "role": "user",
             "parts": [
               {
-                "text": "請批次分析以下信件陣列並輸出純 JSON（最外層包含 items 陣列）：\n{{2.array}}",
+                "text": "請批次分析以下信件 JSON 陣列並輸出純 JSON（最外層包含 items 陣列）：\n{{3.json}}",
                 "type": "text"
               }
             ]
@@ -556,7 +591,7 @@
       },
       "metadata": {
         "designer": {
-          "x": 600,
+          "x": 900,
           "y": 0
         },
         "restore": {
@@ -1066,33 +1101,21 @@
             "label": "File Search Store Context"
           }
         ]
-      },
-      "filter": {
-        "name": "有信件才處理",
-        "conditions": [
-          [
-            {
-              "a": "{{2.array}}",
-              "b": "0",
-              "o": "array:greater"
-            }
-          ]
-        ]
       }
     },
     {
-      "id": 4,
+      "id": 5,
       "module": "json:ParseJSON",
       "version": 1,
       "parameters": {
         "type": ""
       },
       "mapper": {
-        "json": "{{3.candidates[].content.parts[].text}}"
+        "json": "{{4.candidates[].content.parts[].text}}"
       },
       "metadata": {
         "designer": {
-          "x": 900,
+          "x": 1200,
           "y": 0
         },
         "restore": {
@@ -1120,16 +1143,16 @@
       }
     },
     {
-      "id": 5,
+      "id": 6,
       "module": "builtin:BasicFeeder",
       "version": 1,
       "parameters": {},
       "mapper": {
-        "array": "{{4.items}}"
+        "array": "{{5.items}}"
       },
       "metadata": {
         "designer": {
-          "x": 1200,
+          "x": 1500,
           "y": 0
         },
         "restore": {
@@ -1151,13 +1174,13 @@
       }
     },
     {
-      "id": 6,
+      "id": 7,
       "module": "builtin:BasicRouter",
       "version": 1,
       "mapper": null,
       "metadata": {
         "designer": {
-          "x": 1500,
+          "x": 1800,
           "y": 0
         }
       },
@@ -1165,7 +1188,7 @@
         {
           "flow": [
             {
-              "id": 7,
+              "id": 8,
               "module": "google-sheets:addRow",
               "version": 2,
               "parameters": {},
@@ -1174,15 +1197,15 @@
                 "mode": "select",
                 "values": {
                   "0": "{{now}}",
-                  "1": "{{5.from_info}}",
-                  "2": "{{5.subject}}",
-                  "3": "{{5.category}}",
-                  "4": "{{5.priority}}",
-                  "5": "{{5.summary}}",
-                  "6": "{{5.next_action}}",
-                  "7": "{{5.need_notify}}",
-                  "8": "{{5.need_doc}}",
-                  "9": "https://mail.google.com/mail/u/0/#all/{{5.id}}",
+                  "1": "{{6.from_info}}",
+                  "2": "{{6.subject}}",
+                  "3": "{{6.category}}",
+                  "4": "{{6.priority}}",
+                  "5": "{{6.summary}}",
+                  "6": "{{6.next_action}}",
+                  "7": "{{6.need_notify}}",
+                  "8": "{{6.need_doc}}",
+                  "9": "https://mail.google.com/mail/u/0/#all/{{6.id}}",
                   "10": ""
                 },
                 "sheetId": "信件紀錄",
@@ -1195,7 +1218,7 @@
               },
               "metadata": {
                 "designer": {
-                  "x": 1800,
+                  "x": 2100,
                   "y": -300
                 },
                 "restore": {
@@ -1565,7 +1588,7 @@
         {
           "flow": [
             {
-              "id": 8,
+              "id": 9,
               "module": "google-email:sendAnEmail",
               "version": 4,
               "parameters": {},
@@ -1573,18 +1596,18 @@
                 "to": [
                   "your-email@gmail.com"
                 ],
-                "subject": "【緊急通報】{{5.subject}}",
+                "subject": "【緊急通報】{{6.subject}}",
                 "bodyType": "collection",
                 "contents": [
                   {
-                    "text": "{{5.notify_body}}\n\n原信直達連結：https://mail.google.com/mail/u/0/#all/{{5.id}}",
+                    "text": "{{6.notify_body}}\n\n原信直達連結：https://mail.google.com/mail/u/0/#all/{{6.id}}",
                     "image": {}
                   }
                 ]
               },
               "metadata": {
                 "designer": {
-                  "x": 1800,
+                  "x": 2100,
                   "y": 0
                 },
                 "restore": {
@@ -1806,7 +1829,7 @@
                 "conditions": [
                   [
                     {
-                      "a": "{{5.need_notify}}",
+                      "a": "{{6.need_notify}}",
                       "b": "{{true}}",
                       "o": "boolean:equal"
                     }
@@ -1819,21 +1842,21 @@
         {
           "flow": [
             {
-              "id": 9,
+              "id": 10,
               "module": "google-docs:createADocument",
               "version": 1,
               "parameters": {},
               "mapper": {
-                "name": "【信件歸檔】{{5.subject}}",
+                "name": "【信件歸檔】{{6.subject}}",
                 "footer": false,
                 "header": false,
-                "content": "{{5.doc_content}}",
+                "content": "{{6.doc_content}}",
                 "folderId": "/",
                 "destination": "drive"
               },
               "metadata": {
                 "designer": {
-                  "x": 1800,
+                  "x": 2100,
                   "y": 300
                 },
                 "restore": {
@@ -1917,7 +1940,7 @@
                 "conditions": [
                   [
                     {
-                      "a": "{{5.need_doc}}",
+                      "a": "{{6.need_doc}}",
                       "b": "{{true}}",
                       "o": "boolean:equal"
                     }

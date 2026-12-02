@@ -99,6 +99,9 @@
 
 等待約 15～30 秒，Gemini 就會輸出一份完整的藍圖 JSON 程式碼區塊，以及下方一小段 9 欄位範例 JSON。
 
+> **若免費版網頁 Gemini 輸出太長被截斷怎麼辦？**
+> 因為母版藍圖約有 1,800 行，免費網頁版 Gemini 偶爾會在後半段自動截斷或寫 `// ... 略過`。如果要求重出仍被截斷，可以改開 **[Google AI Studio](https://aistudio.google.com)**（輸出上限較高）上傳母版執行同一段指令，或直接點本頁頂部的「**跟不上救援包**」下載 `02_內部報修派工中樞.blueprint.json`，接著體驗下面的匯入與 3 步體檢。
+
 ---
 
 ### 步驟 2：正確存成 `02_內部報修派工中樞.blueprint.json`（4 分鐘）
@@ -123,7 +126,7 @@
 
 ### 步驟 3：匯入 Make 畫布（3 分鐘）
 
-1. 回到 Make（`https://www.make.com`），點左側 **Scenarios** → 右上角紫色按鈕 **`+ Create a new scenario`**，打開一張**全新空白畫布**（不要蓋掉上午做好的 `01_行政信件處理中樞`）。
+1. 回到 Make（[https://www.make.com](https://www.make.com)），點左側 **Scenarios** → 右上角紫色按鈕 **`+ Create a new scenario`**，打開一張**全新空白畫布**（不要蓋掉上午做好的 `01_行政信件處理中樞`）。
 2. 看畫面**最下方工具列**，點選右側的 **`...`（三個點，More）** → 點選 **`Import Blueprint`**（匯入藍圖）。
 3. 點擊 **`Choose File`**，從桌面選擇剛剛存好的 **`02_內部報修派工中樞.blueprint.json`**，然後點右下角 **`Save`**。
    - *預期畫面*：不到 2 秒，畫布上會自動建立出 **7 顆圓球**，左上角名稱自動變成 **`02_內部報修派工中樞`**。
@@ -140,7 +143,7 @@
 2. 點開 **`#1 Gmail: Search Emails`**，確認 **`Limit`**（抓取上限，舊介面稱 `Maximum number of results`）為 **`1`**，開啟下方 **`Show advanced settings`** 確認 **`Subject`** 欄已填入 **`測試`**。
 3. 點開 **`#2 Google Gemini AI`**，確認兩件事：
    - **`System Instructions`** 已經換成「內部報修派工」的新規（包含 `location_or_item`）。
-   - 開啟下方 **`Show advanced settings`** 展開 **`Generation configurations`**，確認 **`Temperature`** 是 **`0.1`**、**`Response Format`** 仍是 **`JSON Output`**。確認無誤按 **`Save`**。
+   - 開啟下方 **`Show advanced settings`** 展開 **`Generation configurations`**，確認 **`Temperature`** 是 **`0.1`**、**`Response Format`** 仍是 **`JSON`**（對應 `application/json`，部分舊介面顯示 `JSON Output`）。確認無誤按 **`Save`**。
 4. 若匯入的是去敏藍圖，點開 **`#6 Gmail: Send an Email`** 時，請把 `To` 欄位裡預設的 **`your-email@gmail.com` 整個刪除**再改填自己的 Gmail（切勿殘留原預設項目，否則會觸發退信）。
 
 #### 體檢 ②：親身體驗「病症 4」並更新 `#3 Parse JSON` 9 欄位結構（4 分鐘）
@@ -184,7 +187,7 @@
 | **表頭文字** | 與 `信件紀錄` 完全相同 | `人工覆核備註`（留空） | **`報修地點/項目`** |
 
 > **為什麼建議把新欄位加在最後一欄 L1？**
-> Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的。把新欄位放在最尾端的 `L1`，等一下切換分頁時，**原本 A～K 欄的 10 個映射都能直接沿用，補點 L 欄這 1 格就完工。**
+> Make 的 Google Sheets 模組是照 **欄位字母（A、B、C…）** 對照的。把新欄位放在最尾端的 `L1`，等一下切換分頁時，**原本 A～K 欄的 10 個映射都能直接沿用，補點 L 欄這 1 格就完工。**
 
 4. 回到 Make 畫布，點開 **`#5 Google Sheets: Add a Row`**：
    - **`Spreadsheet ID`** 維持 `01_行政信件追蹤總表`。
