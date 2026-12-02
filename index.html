@@ -168,11 +168,14 @@
       width: var(--sidebar-w);
       background: var(--surface);
       border-right: 1px solid var(--border);
-      overflow-y: auto;
-      padding: 16px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 14px 12px 14px;
       z-index: 900;
     }
     .sidebar-label {
+      flex-shrink: 0;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-muted);
@@ -181,9 +184,12 @@
       text-transform: uppercase;
     }
     .nav-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0 2px 6px 0;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -457,6 +463,16 @@
       border-color: var(--border);
       background: #FAF9F6;
     }
+    .code-card.is-mapping-tpl {
+      border-color: #D97706;
+    }
+    .code-card.is-mapping-tpl .code-card-head {
+      background: #451A03;
+      border-bottom-color: rgba(251, 191, 36, 0.25);
+    }
+    .code-card.is-mapping-tpl .code-lang {
+      color: #FDE68A;
+    }
     .code-card-head {
       display: flex;
       align-items: center;
@@ -635,7 +651,8 @@
       color: #fff;
     }
     .sidebar-rescue {
-      margin-top: 16px;
+      flex-shrink: 0;
+      margin-top: 10px;
       padding: 12px;
       border-radius: 11px;
       background: linear-gradient(135deg, #F5F0FF, #ECFDF5);
@@ -862,8 +879,11 @@
     .backdrop.show { display: block; }
 
     /* Responsive */
+    @media (max-width: 1180px) {
+      .brand > span:not(.brand-pill) { display: none; }
+    }
     @media (max-width: 960px) {
-      .menu-toggle { display: inline-flex; }
+      .menu-toggle { display: inline-flex; flex-shrink: 0; }
       .sidebar {
         transform: translateX(-100%);
         transition: transform .22s ease;
@@ -880,6 +900,16 @@
       }
       .bp-grid, .bp-modal-grid { grid-template-columns: 1fr; }
       .progress-pill { display: none; }
+    }
+    @media (max-width: 780px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .brand { display: none; }
+      .topbar-right { gap: 6px; }
+      .top-action { padding: 6px 9px; font-size: 12.5px; }
+    }
+    @media (max-width: 600px) {
+      #printBtn, .top-action-sheet, .top-action-pdf { display: none; }
+      .top-action { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
     }
 
     @media print {
@@ -912,8 +942,8 @@
     <div class="topbar-right">
       <span class="progress-pill" id="progressPill">✓ 檢核進度 0 / 25</span>
       <a class="top-action" href="./slides.html">課堂簡報</a>
-      <a class="top-action" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
-      <a class="top-action" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
+      <a class="top-action top-action-sheet" href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">複製總表範本</a>
+      <a class="top-action top-action-pdf" href="./Make-6hrs-學員講義.pdf" download="Make-6hrs-學員講義.pdf">下載 PDF</a>
       <button type="button" class="top-action primary-bp js-open-bp-modal" id="jumpBlueprints">⬇ 下載 JSON 藍圖</button>
       <button type="button" class="top-action" id="printBtn">🖨 列印</button>
     </div>
@@ -966,7 +996,7 @@
     <span class="nav-text">流程變體與交接</span>
     <span class="nav-dur">60 分</span>
   </button>
-  <ul class="sub-nav"><li><a href="#unit-6-h2-1" class="sub-link" data-sec="unit-6">單元學習目標</a></li><li><a href="#unit-6-h2-2" class="sub-link" data-sec="unit-6">一、流程演進地圖：一次看懂行政自動化 3 種常用骨架（8 分鐘）</a></li><li><a href="#unit-6-h2-3" class="sub-link" data-sec="unit-6">二、實戰變體：手做「03_每日信件彙報（HTML 日報）」並存下第 2 份母版（22 分鐘）</a></li><li><a href="#unit-6-h2-4" class="sub-link" data-sec="unit-6">三、從「測試版」上線成「定時自動跑」：必檢 3 大防呆項目（10 分鐘）</a></li><li><a href="#unit-6-h2-5" class="sub-link" data-sec="unit-6">四、建立職場可帶走的「AI 改裝母版交接包（5 件套）」（13 分鐘）</a></li><li><a href="#unit-6-h2-6" class="sub-link" data-sec="unit-6">五、全課成果盤點與結業檢核（7 分鐘）</a></li></ul>
+  <ul class="sub-nav"><li><a href="#unit-6-h2-1" class="sub-link" data-sec="unit-6">單元學習目標</a></li><li><a href="#unit-6-h2-2" class="sub-link" data-sec="unit-6">一、流程演進地圖：一次看懂行政自動化 3 種常用骨架（8 分鐘）</a></li><li><a href="#unit-6-h2-3" class="sub-link" data-sec="unit-6">二、實戰變體：手做「03_每日信件彙報（HTML 日報）」並存下第 2 份母版（22 分鐘）</a></li><li><a href="#unit-6-h2-4" class="sub-link" data-sec="unit-6">三、從「測試版」上線成「定時自動跑」：必檢 4 大防呆項目（10 分鐘）</a></li><li><a href="#unit-6-h2-5" class="sub-link" data-sec="unit-6">四、建立職場可帶走的「AI 改裝母版交接包（5 件套）」（13 分鐘）</a></li><li><a href="#unit-6-h2-6" class="sub-link" data-sec="unit-6">五、全課成果盤點與結業檢核（7 分鐘）</a></li></ul>
 </li><li class="nav-group" data-sec="appendix">
   <button type="button" class="nav-btn" data-target="appendix" aria-current="false">
     <span class="nav-badge">附錄</span>
@@ -1127,7 +1157,7 @@
 </li>
 <li><strong>新手最常誤解的一點</strong>：
 <ul>
-<li>Make 的 Router 採**「由上而下逐條檢查」機制：只要路線上的條件通過就會執行**，並不會因為走了路線 A 就跳過路線 B。</li>
+<li>Make 的 Router 採「<strong>由上而下逐條檢查</strong>」機制：<strong>只要路線上的條件通過就會執行</strong>，並不會因為走了路線 A 就跳過路線 B。</li>
 <li>舉例：一封「緊急且需要存檔」的信件，可以<strong>同時</strong>通過路線 1（寫入 Sheets）、路線 2（寄出通報信）、路線 3（建立 Docs 存檔）。</li>
 </ul>
 </li>
@@ -1182,7 +1212,7 @@
 <h3>操作步驟：建立並執行 <code>Gmail: Search Emails</code>（10 分鐘）</h3>
 <h4>步驟 1：新增 Scenario 並命名</h4>
 <ol>
-<li>登入 Make（<code>https://www.make.com</code>），點選左側功能列的 <strong>Scenarios</strong>。</li>
+<li>登入 Make（<a href="https://www.make.com" target="_blank" rel="noopener">https://www.make.com</a>），點選左側功能列的 <strong>Scenarios</strong>。</li>
 <li>點擊畫面右上角的紫色按鈕 <strong>+ Create a new scenario</strong>，進入空白畫布。</li>
 <li>點擊畫布左上角的預設名稱 <code>New scenario</code>，將它改名為：<strong><code>01_行政信件處理中樞</code></strong>，按 Enter 確認。</li>
 </ol>
@@ -1220,7 +1250,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>Criteria</strong></td>
-<td style="text-align:left"><code>All messages</code>（或 <code>All emails</code>）</td>
+<td style="text-align:left"><code>All messages</code>（舊介面顯示為 <code>All emails</code>）</td>
 <td style="text-align:left">確保剛剛寄給自己的測試信就算已點開閱讀，依然能被搜到。</td>
 </tr>
 <tr>
@@ -1245,48 +1275,49 @@
 <hr />
 <h3>關鍵判讀：打開氣泡，看懂你的第一份 Bundle（3 分鐘）</h3>
 <p>點擊 Gmail 模組右上角的白色數字氣泡 <strong><code>1</code></strong>，畫面會彈出這次執行的詳細檢查視窗。請依序展開：<strong><code>Output</code> → <code>Bundle 1</code></strong>，你會看到類似下面的結構：</p>
-<figure class="svg-diagram-card"><figcaption class="svg-diagram-head"><span>資料結構示意｜Gmail Output Bundle 1</span></figcaption><div class="svg-diagram-body"><svg viewBox="0 0 880 318" width="100%" role="img" aria-label="Gmail Output Bundle 1 欄位結構圖" xmlns="http://www.w3.org/2000/svg">
+<figure class="svg-diagram-card"><figcaption class="svg-diagram-head"><span>資料結構示意｜Gmail Output Bundle 1（畫面顯示名稱 / 底層鍵名）</span></figcaption><div class="svg-diagram-body"><svg viewBox="0 0 880 318" width="100%" role="img" aria-label="Gmail Output Bundle 1 欄位結構圖" xmlns="http://www.w3.org/2000/svg">
   <rect x="12" y="14" width="90" height="28" rx="8" fill="#1E1B2E"/>
   <text x="57" y="33" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Output</text>
   <path d="M36,42 V64 H54" fill="none" stroke="#6D28D9" stroke-width="2"/>
   <rect x="56" y="50" width="106" height="28" rx="8" fill="#6D28D9"/>
   <text x="109" y="69" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Bundle 1</text>
   <line x1="70" y1="78" x2="70" y2="284" stroke="#C4B5FD" stroke-width="1.8"/>
-  <text x="574" y="69" font-size="11.5" font-weight="700" fill="#0F766E">欄位用途說明</text>
-  <line x1="70" y1="104" x2="96" y2="104" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="92" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="108" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">id</text>
-  <text x="228" y="108" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;19ce8a4b2f...&quot;</text>
-  <rect x="572" y="92" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="108" font-size="11.5" font-weight="600" fill="#065F46">信件唯一代碼（用來拼出原信直達連結）</text>  <line x1="70" y1="140" x2="96" y2="140" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="128" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="144" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">fromName</text>
-  <text x="228" y="144" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;你的名字&quot;</text>
-  <rect x="572" y="128" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="144" font-size="11.5" font-weight="600" fill="#065F46">寄件人顯示名稱</text>  <line x1="70" y1="176" x2="96" y2="176" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="164" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="180" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">fromEmail</text>
-  <text x="228" y="180" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;yourname@gmail.com&quot;</text>
-  <rect x="572" y="164" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="180" font-size="11.5" font-weight="600" fill="#065F46">寄件人 Email</text>  <line x1="70" y1="212" x2="96" y2="212" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="200" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="216" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">subject</text>
-  <text x="228" y="216" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;【測試-緊急】下週三跨部門簡報會議改期與資料確認&quot;</text>
-  <rect x="572" y="200" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="216" font-size="11.5" font-weight="600" fill="#065F46">信件主旨</text>  <line x1="70" y1="248" x2="96" y2="248" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="236" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="252" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">snippet</text>
-  <text x="228" y="252" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;您好，因客戶臨時調整行程...&quot;</text>
-  <rect x="572" y="236" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="252" font-size="11.5" font-weight="600" fill="#065F46">簡短預覽片段</text>  <line x1="70" y1="284" x2="96" y2="284" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="98" y="272" width="118" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="157" y="288" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5B21B6">fullTextBody</text>
-  <text x="228" y="288" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;您好，\n因客戶臨時調整行程，原訂...&quot;</text>
-  <rect x="572" y="272" width="294" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="584" y="288" font-size="11.5" font-weight="600" fill="#065F46">完整純文字內文（給 AI 讀的主體）</text>
+  <text x="600" y="69" font-size="11.5" font-weight="700" fill="#0F766E">欄位用途說明</text>
+  <line x1="70" y1="104" x2="94" y2="104" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="92" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="108" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">Message ID (id)</text>
+  <text x="294" y="108" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;19ce8a4b2f...&quot;</text>
+  <rect x="598" y="92" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="108" font-size="11.5" font-weight="600" fill="#065F46">信件唯一代碼（拼出原信連結）</text>  <line x1="70" y1="140" x2="94" y2="140" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="128" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="144" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">From (name) / fromName</text>
+  <text x="294" y="144" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;你的名字&quot;</text>
+  <rect x="598" y="128" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="144" font-size="11.5" font-weight="600" fill="#065F46">寄件人顯示名稱</text>  <line x1="70" y1="176" x2="94" y2="176" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="164" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="180" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">From (email) / fromEmail</text>
+  <text x="294" y="180" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;yourname@gmail.com&quot;</text>
+  <rect x="598" y="164" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="180" font-size="11.5" font-weight="600" fill="#065F46">寄件人 Email</text>  <line x1="70" y1="212" x2="94" y2="212" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="200" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="216" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">Subject (subject)</text>
+  <text x="294" y="216" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;【測試-緊急】下週三跨部門簡報...&quot;</text>
+  <rect x="598" y="200" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="216" font-size="11.5" font-weight="600" fill="#065F46">信件主旨</text>  <line x1="70" y1="248" x2="94" y2="248" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="236" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="252" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">Snippet (snippet)</text>
+  <text x="294" y="252" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;您好，因客戶臨時調整行程...&quot;</text>
+  <rect x="598" y="236" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="252" font-size="11.5" font-weight="600" fill="#065F46">簡短預覽片段</text>  <line x1="70" y1="284" x2="94" y2="284" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="96" y="272" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="190" y="288" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">Full text body</text>
+  <text x="294" y="288" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">&quot;您好，\n因客戶臨時調整行程...&quot;</text>
+  <rect x="598" y="272" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="288" font-size="11.5" font-weight="600" fill="#065F46">完整純文字內文（fullTextBody）</text>
 </svg></div></figure>
 <blockquote class="callout info">
-<p><strong>請在自己的畫面上確認</strong>：你是否看得到 <code>subject</code>、<code>fromEmail</code> 與 <code>fullTextBody</code> 這三個欄位，而且裡面的文字正是剛剛那封「會議改期」測試信？
+<p><strong>畫面名稱對照小提醒</strong>：新版 Gmail（V4）在氣泡與映射面板上會顯示友善名稱（例如 <code>Message ID</code>、<code>From (name)</code>、<code>From (email)</code>、<code>Subject</code>、<code>Full text body</code>），對應到底層語法則分別是 <code>id</code>、<code>fromName</code>、<code>fromEmail</code>、<code>subject</code>、<code>fullTextBody</code>，兩者指的是同一個欄位。</p>
+<p><strong>請在自己的畫面上確認</strong>：你是否看得到 <code>Subject</code>（<code>subject</code>）、<code>From (email)</code>（<code>fromEmail</code>）與 <code>Full text body</code>（<code>fullTextBody</code>）這三個欄位，而且裡面的文字正是剛剛那封「會議改期」測試信？
 看得到這三個欄位，就代表<strong>第一層（資料來源）已經設定成功</strong>。</p>
 </blockquote>
 <hr />
@@ -1336,13 +1367,13 @@
 <tbody>
 <tr>
 <td style="text-align:left">執行完沒有錯誤，但打開氣泡發現 <strong>Output 是空的</strong></td>
-<td style="text-align:left">① <code>Criteria</code> 誤選為 <code>Only unread</code>，而測試信已讀過<br>② <code>Folder</code> 選錯資料夾</td>
-<td style="text-align:left">打開模組設定，確認 <code>Folder</code> = <code>INBOX</code>、<code>Criteria</code> = <code>All emails</code>，存檔後重按 <strong>Run once</strong>。</td>
+<td style="text-align:left">① <code>Criteria</code> 誤選為 <code>Only unread</code>，而測試信已讀過<br>② <code>Folder</code> 選錯資料夾<br>③ 測試信主旨漏打「測試」二字</td>
+<td style="text-align:left">打開模組設定，確認 <code>Folder</code> = <code>INBOX</code>、<code>Criteria</code> = <code>All messages</code>（舊介面為 <code>All emails</code>），並確認收件匣測試信主旨含 <code>測試</code>，存檔後重按 <strong>Run once</strong>。</td>
 </tr>
 <tr>
-<td style="text-align:left">抓到收件匣裡的廣告信，且 <code>fullTextBody</code> 是空的</td>
-<td style="text-align:left">收件匣最新一封信是純圖片 EDM</td>
-<td style="text-align:left">確認剛寄給自己的測試信已出現在收件匣最上方；或暫時在 <code>Subject</code> 篩選欄填入 <code>緊急</code>，就能只抓到該封測試信。</td>
+<td style="text-align:left">抓到收件匣裡的廣告信，且 <code>Full text body</code>（<code>fullTextBody</code>）是空的</td>
+<td style="text-align:left">收件匣最新一封信是純圖片 EDM，或漏填主旨關鍵字</td>
+<td style="text-align:left">確認剛寄給自己的測試信已出現在收件匣最上方；並展開下方 <code>Show advanced settings</code>，在 <code>Subject</code> 篩選欄填入 <strong><code>測試</code></strong>，就能只抓到本課測試信。</td>
 </tr>
 <tr>
 <td style="text-align:left">出現紅字錯誤：<code>401</code> / <code>403</code> / <code>Invalid Credentials</code></td>
@@ -1543,12 +1574,12 @@
 <h2 id="unit-2-h2-4">三、動手實作 1：建立 Google Sheets 追蹤總表（10 分鐘）</h2>
 <blockquote class="callout info">
 <p><strong>快速建立範本（不想手動貼表頭，可直接複製現成空白總表）</strong>：
-點擊 <strong><a href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy">一鍵建立 <code>01_行政信件追蹤總表</code> 副本</a></strong> → 按藍色 <strong><code>建立副本</code></strong>，就會直接複製一份含 <strong><code>信件紀錄</code>（11 欄）</strong> 與 <strong><code>報修紀錄</code>（12 欄）</strong> 的標準空白總表到你的 Google 雲端硬碟（記得把左上角檔名前方的「<code>副本</code>」兩字刪掉，保留 <code>01_行政信件追蹤總表</code>）。想從頭手建熟悉步驟的同學，請照下方步驟 1～4 操作：</p>
+點擊 <strong><a href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">一鍵建立 <code>01_行政信件追蹤總表</code> 副本</a></strong> → 按藍色 <strong><code>建立副本</code></strong>，就會直接複製一份含 <strong><code>信件紀錄</code>（11 欄）</strong> 與 <strong><code>報修紀錄</code>（12 欄）</strong> 的標準空白總表到你的 Google 雲端硬碟（記得把左上角檔名前方的「<code>副本</code>」兩字刪掉，保留 <code>01_行政信件追蹤總表</code>）。想從頭手建熟悉步驟的同學，請照下方步驟 1～4 操作：</p>
 </blockquote>
 <p>接下來，我們先把未來所有信件都要登記進去的「總表」蓋好。請跟著以下步驟，<strong>一步做一個動作</strong>：</p>
 <h3>步驟 1：建立新的試算表並命名</h3>
 <ol>
-<li>打開瀏覽器，在網址列輸入 <code>https://sheets.new</code> 後按 Enter（系統會直接用你的個人 Gmail 開一份全新空白試算表）。</li>
+<li>打開瀏覽器，點擊或前往 <a href="https://sheets.new" target="_blank" rel="noopener">https://sheets.new</a>（系統會直接用你的個人 Gmail 開一份全新空白試算表）。</li>
 <li>看畫面<strong>左上角</strong>，找到灰色字 <code>未命名的試算表</code>（或 <code>Untitled spreadsheet</code>），點它一下。</li>
 <li>將名稱改為：<strong><code>01_行政信件追蹤總表</code></strong>，按 Enter 確認。
 <ul>
@@ -1658,7 +1689,7 @@
 因為網頁版 Gemini 像是「聊天室」，會自動附帶客套話；而 <strong>Google AI Studio</strong> 是「工程調校台」，它可以把<strong>規則（System Instructions）<strong>跟</strong>要處理的信件</strong>分開擺放，還能把 AI 的創意度調低，測出來的結果跟之後在 Make 裡面跑的最接近。</p>
 <h3>步驟 1：進入 Google AI Studio 並建立新測試畫面</h3>
 <ol>
-<li>打開瀏覽器新分頁，前往網址：<strong><code>https://aistudio.google.com</code></strong>。</li>
+<li>打開瀏覽器新分頁，前往 <strong><a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a></strong>。</li>
 <li>點選畫面上的登入按鈕，用你<strong>原本的個人 Gmail 帳號</strong>登入。
 <ul>
 <li><em>若第一次登入跳出服務條款視窗</em>：勾選同意並按繼續即可。</li>
@@ -1891,7 +1922,7 @@
   </nav>
 </article><article class="unit-panel" id="panel-unit-3" data-sec="unit-3">
   
-  <aside class="unit-rescue web-only" aria-label="跟不上救援包 · 單元 3"><div class="rescue-top"><span class="rescue-badge">跟不上救援包 · 單元 3</span><strong>手拉模組跟不上或想直接對照成品？一鍵下載 JSON 藍圖匯入 Make</strong></div><p class="rescue-hint">在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入後，補綁自己的連線、選取總表並將 #6 收件人改為自己的 Gmail 即可跑通。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 01_行政信件處理中樞_母版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
+  <aside class="unit-rescue web-only" aria-label="跟不上救援包 · 單元 3"><div class="rescue-top"><span class="rescue-badge">跟不上救援包 · 單元 3</span><strong>手拉模組跟不上或想直接對照成品？一鍵下載 JSON 藍圖匯入 Make</strong></div><p class="rescue-hint">在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入後，補綁自己的連線、選取總表並將 #6 預設收件人改為自己的 Gmail 即可跑通。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/01_行政信件處理中樞_母版.blueprint.json" download="01_行政信件處理中樞_母版.blueprint.json" data-bp-file="01_行政信件處理中樞_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 01_行政信件處理中樞_母版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
   <div class="prose"><h1>單元 3：實作範例流程（90 分鐘）</h1>
 <blockquote class="callout info">
 <p><strong>單元定位</strong>：本單元會把單元 1 的 Gmail 起點、單元 2 的 Google Sheets 總表與 AI 提示詞接在一起，完成一條能實際執行的自動化工作流。測試通過後，把成品<strong>匯出成「標準母版 <code>.blueprint.json</code>」</strong>，作為下午（單元 4～6）讓 AI 協助改裝新流程的範本檔案。</p>
@@ -1997,7 +2028,7 @@
 <blockquote class="callout info">
 <p><strong>操作前注意（2 個重要習慣）</strong>：</p>
 <ol>
-<li>凡是看到講義寫 <code>點選標籤 1. subject</code>，<strong>不要自己用鍵盤打 <code>{{1.subject}}</code></strong>。請點一下輸入框，再從跳出的彩色面板裡用滑鼠點那個標籤。</li>
+<li>凡是看到講義寫 <code>點選標籤 1. Subject</code>，<strong>不要自己用鍵盤打 <code>{{1.subject}}</code></strong>。請點一下輸入框，再從跳出的彩色面板裡用滑鼠點那個標籤（新版 Gmail V4 面板顯示友善名稱，例如 <code>Message ID</code>、<code>From (name)</code>、<code>From (email)</code>、<code>Subject</code>、<code>Full text body</code>）。</li>
 <li>每接完一顆圓球、測通一次，就順手按一次 <strong><code>Ctrl+S</code>（Mac 按 <code>Cmd+S</code>）</strong> 存檔。</li>
 </ol>
 </blockquote>
@@ -2007,7 +2038,7 @@
 <h3>步驟 1：先到 Google AI Studio 拿一把「API Key（通行證）」</h3>
 <p>Make 要呼叫你的 Gemini，需要一組像密碼一樣的通行證（API Key），只要申請一次以後就能一直用：</p>
 <ol>
-<li>切換到 <strong>Google AI Studio</strong>（<code>https://aistudio.google.com</code>）分頁。</li>
+<li>切換到 <strong>Google AI Studio</strong>（<a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a>）分頁。</li>
 <li>看畫面<strong>左下角或左側選單</strong>，找到並點擊 <strong><code>Get API key</code></strong>（取得 API 金鑰）。</li>
 <li>點擊畫面上的藍色按鈕 <strong><code>Create API key</code></strong>（建立 API 金鑰）。
 <ul>
@@ -2061,12 +2092,12 @@
 </tr>
 <tr>
 <td style="text-align:left">↳ <strong>Parts</strong></td>
-<td style="text-align:left">點選 <strong><code>+ Add item</code></strong>，在出現的 <strong>Text</strong> 框裡填入下方文字（彩色區塊請用滑鼠從面板點選）：</td>
-<td style="text-align:left">見下方「Messages → Text 填入範例」。</td>
+<td style="text-align:left">點選 <strong><code>+ Add item</code></strong> → 先在 <strong><code>Message Type</code></strong> 下拉選擇 <strong><code>Text</code></strong> → 在下方展開的 <strong><code>Text</code></strong> 框裡填入下方文字（彩色區塊請用滑鼠從面板點選）：</td>
+<td style="text-align:left"><strong>必選步驟</strong>：必須先選 <code>Message Type = Text</code>，才會出現 <code>Text</code> 輸入框；詳見下方「Messages → Parts → Text 填入範例」。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>System Instructions</strong></td>
-<td style="text-align:left">展開後點選 <strong>Prompts</strong> 下的 <strong><code>+ Add item</code></strong>，把<strong>單元 2 的整段系統提示詞</strong>完整複製貼上</td>
+<td style="text-align:left">展開後點選 <strong>Prompts</strong> 下的 <strong><code>+ Add item</code></strong>，在出現的 <strong><code>Value</code></strong> 框裡把<strong>單元 2 的整段系統提示詞</strong>完整複製貼上</td>
 <td style="text-align:left">就是單元 2 實測過的那段規則，一字不改。</td>
 </tr>
 <tr>
@@ -2081,7 +2112,7 @@
 </tr>
 <tr>
 <td style="text-align:left">↳ <strong>Response Format</strong></td>
-<td style="text-align:left">下拉選擇 <strong><code>JSON Output</code></strong>（對應底層 <code>application/json</code>）</td>
+<td style="text-align:left">下拉選擇 <strong><code>JSON</code></strong>（對應底層 <code>application/json</code>，部分舊介面顯示 <code>JSON Output</code>）</td>
 <td style="text-align:left"><strong>重要設定</strong>：強制 AI 只輸出純 JSON，避免前後多出 <code>```json</code>。</td>
 </tr>
 </tbody>
@@ -2091,12 +2122,12 @@
 畫面上看到的 <code>Safety Settings</code>、<code>Tools</code>、<code>Tool Config</code>、<code>Grounding</code>、<code>Thinking Config</code>、<code>Max Output Tokens</code> 等進階格，<strong>全部保持空白預設，千萬不要去點</strong>。</p>
 </blockquote>
 <h4><code>Messages → Parts → Text</code> 填入對照範例</h4>
-<p>請先把下面固定文字打進（或貼進）<code>Text</code> 框，再把 <code>[點選藍標籤：...]</code> 換成從右側跳出面板點選的 <code>#1 Gmail</code> 藍色標籤：</p>
-<div class="code-card"><div class="code-card-head"><span class="code-lang">提示詞／測試內容（可直接複製）</span><button class="copy-btn" type="button" aria-label="複製此區塊內容"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">一鍵複製</span></button></div><pre><code class="language-text">請分析以下信件並輸出純 JSON：
-寄件人：[點選藍標籤：1. fromName] &lt;[點選藍標籤：1. fromEmail]&gt;
-主旨：[點選藍標籤：1. subject]
+<p>請先把下面固定文字打進（或貼進）<code>Text</code> 框，再<strong>把每個 <code>[點選藍標籤：...]</code> 刪掉，改從右側跳出面板用滑鼠點選對應的 <code>#1 Gmail</code> 藍色藥丸標籤</strong>：</p>
+<div class="code-card is-mapping-tpl"><div class="code-card-head"><span class="code-lang">Mapping 組合範例（貼入後務必刪除 [點選...] 改點右側彩色標籤）</span><button class="copy-btn" type="button" aria-label="複製固定文字骨架"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">複製文字骨架</span></button></div><pre><code class="language-text">請分析以下信件並輸出純 JSON：
+寄件人：[點選藍標籤：1. From (name)] &lt;[點選藍標籤：1. From (email)]&gt;
+主旨：[點選藍標籤：1. Subject]
 內文：
-[點選藍標籤：1. fullTextBody]
+[點選藍標籤：1. Full text body]
 </code></pre></div>
 <div class="table-wrap"><table>
 <thead>
@@ -2109,8 +2140,8 @@
 <tbody>
 <tr>
 <td style="text-align:left">放進輸入框的樣子</td>
-<td style="text-align:left">看到<strong>有底色的彩色小藥丸標籤</strong>（如 <code>1. subject</code>）</td>
-<td style="text-align:left">自己用鍵盤手打出灰黑色的純文字 <code>{{1.subject}}</code></td>
+<td style="text-align:left">看到<strong>有底色的彩色小藥丸標籤</strong>（如 <code>1. Subject</code>）</td>
+<td style="text-align:left">留著中文字 <code>[點選藍標籤：...]</code>，或自己用鍵盤手打灰黑純文字 <code>{{1.subject}}</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -2217,16 +2248,16 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Search Method</strong></td>
-<td style="text-align:left"><code>Select from all</code>（預設）</td>
-<td style="text-align:left">直接用下拉選單挑選，最不容易打錯字。</td>
+<td style="text-align:left"><code>Select from all</code> 或 <code>Search by path</code>（保持預設即可）</td>
+<td style="text-align:left">兩者都可用下拉挑選；選 <code>Select from all</code> 時下方欄位叫 <code>Spreadsheet ID</code>，選 <code>Search by path</code> 時叫 <code>Spreadsheet Name</code>。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Choose a Drive</strong></td>
+<td style="text-align:left"><strong>Choose a Drive</strong>（或 <code>Drive</code>）</td>
 <td style="text-align:left"><code>My Drive</code></td>
 <td style="text-align:left">你的個人雲端硬碟。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Spreadsheet ID</strong></td>
+<td style="text-align:left"><strong>Spreadsheet ID</strong>（或 <code>Spreadsheet Name</code>）</td>
 <td style="text-align:left">下拉選擇 <strong><code>01_行政信件追蹤總表</code></strong></td>
 <td style="text-align:left">單元 2 建好的試算表。</td>
 </tr>
@@ -2239,6 +2270,11 @@
 <td style="text-align:left"><strong>Table contains headers</strong></td>
 <td style="text-align:left">選 <strong><code>Yes</code></strong></td>
 <td style="text-align:left"><strong>必選</strong>。選了之後，下方會自動出現 A～K 共 11 欄輸入框。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Use column headers as IDs of the columns</strong></td>
+<td style="text-align:left">保持 <strong><code>No</code></strong>（預設）</td>
+<td style="text-align:left">以欄位字母（A、B、C…）對照，與後續單元 5 切換分頁及範本藍圖一致。</td>
 </tr>
 </tbody>
 </table></div>
@@ -2262,12 +2298,12 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>B：寄件人</strong></td>
-<td style="text-align:left">點藍標籤 <strong><code>1. fromName</code></strong> → 空一格打 <code>&lt;</code> → 點 <strong><code>1. fromEmail</code></strong> → 打 <code>&gt;</code></td>
+<td style="text-align:left">點藍標籤 <strong><code>1. From (name)</code></strong>（底層 <code>fromName</code>）→ 空一格打 <code>&lt;</code> → 點 <strong><code>1. From (email)</code></strong>（底層 <code>fromEmail</code>）→ 打 <code>&gt;</code></td>
 <td style="text-align:left">Gmail 原值（不用 AI 重抄）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>C：信件主旨</strong></td>
-<td style="text-align:left">點藍標籤 <strong><code>1. subject</code></strong></td>
+<td style="text-align:left">點藍標籤 <strong><code>1. Subject</code></strong>（底層 <code>subject</code>）</td>
 <td style="text-align:left">Gmail 原值</td>
 </tr>
 <tr>
@@ -2302,7 +2338,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>J：原信直達連結</strong></td>
-<td style="text-align:left">先貼上固定網址 <code>https://mail.google.com/mail/u/0/#all/</code>，緊接著點藍標籤 <strong><code>1. id</code></strong></td>
+<td style="text-align:left">先貼上固定網址 <code>https://mail.google.com/mail/u/0/#all/</code>，緊接著點藍標籤 <strong><code>1. Message ID</code></strong>（底層 <code>id</code>）</td>
 <td style="text-align:left">點了可直接跳回 Gmail 原信</td>
 </tr>
 <tr>
@@ -2312,6 +2348,9 @@
 </tr>
 </tbody>
 </table></div>
+<blockquote class="callout info">
+<p><strong>多帳號瀏覽器小提醒（J 欄連結）</strong>：若你的 Chrome 同時登入公司與個人多個 Google 帳號，<code>/u/0/</code> 會開啟預設第 1 個帳號；若個人信箱是第 2 個帳號，點擊後找不到信時，可將 <code>/u/0/</code> 改成 <code>/u/1/</code>（或省略改寫成 <code>https://mail.google.com/mail/#all/</code>）。</p>
+</blockquote>
 <ol start="6">
 <li>點擊右下角 <strong><code>Save</code></strong> 完成 <code>#5 Google Sheets</code>。</li>
 </ol>
@@ -2324,7 +2363,7 @@
 <li>點左下角 <strong><code>▶ Run once</code></strong> 執行一次（若 <code>#4 Router</code> 還留著第 2 條空白虛線，不影響執行）。</li>
 <li>切換到 Google Sheets 的 <strong><code>01_行政信件追蹤總表</code></strong> → <strong><code>信件紀錄</code></strong> 分頁。
 <ul>
-<li><em>預期畫面</em>：第 2 列自動多出一筆完整資料（A～J 欄皆有值，K 欄留空）。確認寫入成功後，你可以先保留這筆測試列或將第 2 列清空，接著回來完成路線 2 與路線 3。</li>
+<li><em>預期畫面</em>：第 2 列自動多出一筆完整資料（A～J 欄皆有值，K 欄留空）。確認寫入成功後，你可以保留這筆測試列，或<strong>對列號 <code>2</code> 按右鍵選「刪除列」</strong>（建議用刪除列而非只按 Delete 清空文字，避免殘留格式影響判讀），接著回來完成路線 2 與路線 3。</li>
 </ul>
 </li>
 </ol>
@@ -2357,20 +2396,20 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>Subject</strong></td>
-<td style="text-align:left">先打字 <code>【緊急通報】</code>，再點藍標籤 <strong><code>1. subject</code></strong></td>
+<td style="text-align:left">先打字 <code>【緊急通報】</code>，再點藍標籤 <strong><code>1. Subject</code></strong>（底層 <code>subject</code>）</td>
 <td style="text-align:left">例如：<code>【緊急通報】【測試-緊急】下週三...</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Body type</strong></td>
-<td style="text-align:left">保持預設（<code>Collection of contents</code>）或改選 <code>Plain text</code></td>
-<td style="text-align:left">若為 <code>Collection of contents</code>：展開 <strong>Body contents</strong> → 點 <strong><code>+ Add item</code></strong> → 在 <strong>Text</strong> 欄填入下方內容。<br>若為 <code>Plain text</code>：直接在 <strong>Content</strong> 欄填入下方內容。</td>
+<td style="text-align:left">保持預設 <strong><code>Collection of contents (text, images, etc.)</code></strong></td>
+<td style="text-align:left">新版 Gmail V4 只提供 <code>Collection of contents</code> 與 <code>Raw HTML</code> 兩種（沒有 <code>Plain text</code>）；本步保持預設，接著展開下方 <strong><code>Body contents</code></strong> → 點 <strong><code>+ Add item</code></strong> → 在 <strong><code>Text</code></strong> 欄填入下方內容。</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>信件內文（Text / Content）填入內容</strong>：<div class="code-card"><div class="code-card-head"><span class="code-lang">提示詞／測試內容（可直接複製）</span><button class="copy-btn" type="button" aria-label="複製此區塊內容"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">一鍵複製</span></button></div><pre><code class="language-text">[點選綠標籤：3. notify_body]
+<li><strong>信件內文（<code>Body contents → Text</code>）填入內容</strong>（記得把 <code>[點選...]</code> 刪掉改點面板上的彩色藥丸標籤）：<div class="code-card is-mapping-tpl"><div class="code-card-head"><span class="code-lang">Mapping 組合範例（貼入後務必刪除 [點選...] 改點右側彩色標籤）</span><button class="copy-btn" type="button" aria-label="複製固定文字骨架"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">複製文字骨架</span></button></div><pre><code class="language-text">[點選綠標籤：3. notify_body]
 
-原信直達連結：https://mail.google.com/mail/u/0/#all/[點選藍標籤：1. id]
+原信直達連結：https://mail.google.com/mail/u/0/#all/[點選藍標籤：1. Message ID]
 </code></pre></div>
 </li>
 </ul>
@@ -2409,8 +2448,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>Condition 第 3 格</strong></td>
-<td style="text-align:left">在面板切換到<strong>一般／紫色分頁（General functions）</strong>，點選 <strong><code>true</code></strong> 標籤（或直接輸入小寫 <code>true</code>）</td>
-<td style="text-align:left"><strong>不要加雙引號。</strong></td>
+<td style="text-align:left">在面板切換到<strong>一般／紫色分頁（General functions → Keywords）</strong>，點選 <strong><code>true</code></strong> 標籤（或直接輸入小寫 <code>true</code>）</td>
+<td style="text-align:left"><strong>不要加雙引號，也不要大寫開頭。</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -2458,7 +2497,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Name</strong></td>
-<td style="text-align:left">先打字 <code>【信件歸檔】</code>，再點藍標籤 <strong><code>1. subject</code></strong></td>
+<td style="text-align:left">先打字 <code>【信件歸檔】</code>，再點藍標籤 <strong><code>1. Subject</code></strong>（底層 <code>subject</code>）</td>
 <td style="text-align:left">新建文件的檔名。</td>
 </tr>
 <tr>
@@ -2571,7 +2610,7 @@
 <tbody>
 <tr>
 <td style="text-align:center"><strong>第 1 輪</strong></td>
-<td style="text-align:left"><strong>測試信 #1（緊急改期信）</strong><br><em>(確認它是收件匣最新一封主旨含 <code>【</code> 的信；若不確定或已隔很久，直接重寄一次最穩)</em></td>
+<td style="text-align:left"><strong>測試信 #1（緊急改期信）</strong><br><em>(確認它是收件匣最新一封主旨含「<code>測試</code>」的信；若不確定或已隔很久，直接重寄一次最穩)</em></td>
 <td style="text-align:left">三條路線<strong>全部亮綠燈通過</strong>（<code>#5</code>、<code>#6</code>、<code>#7</code> 氣泡都是 <code>1</code>）</td>
 <td style="text-align:left">1. Google Sheets 新增一列（<code>高</code> / <code>緊急處理</code> / H與I皆 <code>TRUE</code>）<br>2. Gmail 收到 <code>【緊急通報】...</code><br>3. Google 雲端硬碟多出 <code>【信件歸檔】...</code> 文件</td>
 </tr>
@@ -2736,7 +2775,7 @@
 <h3>用「裝潢房子」記住單元 4 與單元 5 的分工</h3>
 <ul>
 <li><strong>單元 3（上午）</strong>：你已經蓋好一間水電管線全部通順的<strong>標準樣品屋</strong>（<code>01_行政信件處理中樞_母版.blueprint.json</code>）。</li>
-<li><strong>單元 4（現在）</strong>：拿著<strong>原屋平面圖（母版檔案）＋ 裝潢紅線（講義規則）＋ 你的新需求</strong>，先請設計師（AI）列出**「改裝施工清單」**，你確認沒問題再動工。</li>
+<li><strong>單元 4（現在）</strong>：拿著<strong>原屋平面圖（母版檔案）＋ 裝潢紅線（講義規則）＋ 你的新需求</strong>，先請設計師（AI）列出「<strong>改裝施工清單</strong>」，你確認沒問題再動工。</li>
 <li><strong>單元 5（下一堂）</strong>：確認清單沒漏洞後，再讓 AI <strong>直接動手修改 <code>.blueprint.json</code></strong>，匯進 Make 測試與除錯。</li>
 </ul>
 <blockquote class="callout info">
@@ -2801,7 +2840,7 @@
 <h3>操作步驟：上傳母版並請 AI 產出「改裝施工清單」</h3>
 <h4>步驟 1：打開 Gemini 並上傳母版檔案</h4>
 <ol>
-<li>打開瀏覽器，進入你習慣的 <strong>網頁版 Gemini（<code>https://gemini.google.com</code>）</strong> 或 <strong>Google AI Studio（<code>https://aistudio.google.com</code>）</strong>，開啟一個<strong>全新對話</strong>。</li>
+<li>打開瀏覽器，進入你習慣的 <strong>網頁版 Gemini（<a href="https://gemini.google.com" target="_blank" rel="noopener">https://gemini.google.com</a>）</strong> 或 <strong>Google AI Studio（<a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a>）</strong>，開啟一個<strong>全新對話</strong>。</li>
 <li>看對話輸入框旁邊，點選 <strong><code>+</code>（加入檔案 / 上傳）</strong> 按鈕。</li>
 <li>從你的電腦（桌面或下載資料夾）選擇單元 3 匯出的 <strong><code>01_行政信件處理中樞_母版.blueprint.json</code></strong>，點擊開啟。
 <ul>
@@ -3128,6 +3167,10 @@
    - 在程式碼區塊下方，順便給我一段「新版 9 欄位 JSON 範例資料（Sample data）」，方便我匯入 Make 後直接貼進 #3 Parse JSON 的 Generator。
 </code></pre></div>
 <p>等待約 15～30 秒，Gemini 就會輸出一份完整的藍圖 JSON 程式碼區塊，以及下方一小段 9 欄位範例 JSON。</p>
+<blockquote class="callout info">
+<p><strong>若免費版網頁 Gemini 輸出太長被截斷怎麼辦？</strong>
+因為母版藍圖約有 1,800 行，免費網頁版 Gemini 偶爾會在後半段自動截斷或寫 <code>// ... 略過</code>。如果要求重出仍被截斷，可以改開 <strong><a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a></strong>（輸出上限較高）上傳母版執行同一段指令，或直接點本頁頂部的「<strong>跟不上救援包</strong>」下載 <code>02_內部報修派工中樞.blueprint.json</code>，接著體驗下面的匯入與 3 步體檢。</p>
+</blockquote>
 <hr />
 <h3>步驟 2：正確存成 <code>02_內部報修派工中樞.blueprint.json</code>（4 分鐘）</h3>
 <p>這一步新手最容易存錯格式：<strong>千萬不要把 JSON 存成 Word 檔、RTF 檔，或不小心變成 <code>.json.txt</code>。</strong> 請依你的電腦系統照步驟操作：</p>
@@ -3167,7 +3210,7 @@
 <hr />
 <h3>步驟 3：匯入 Make 畫布（3 分鐘）</h3>
 <ol>
-<li>回到 Make（<code>https://www.make.com</code>），點左側 <strong>Scenarios</strong> → 右上角紫色按鈕 <strong><code>+ Create a new scenario</code></strong>，打開一張<strong>全新空白畫布</strong>（不要蓋掉上午做好的 <code>01_行政信件處理中樞</code>）。</li>
+<li>回到 Make（<a href="https://www.make.com" target="_blank" rel="noopener">https://www.make.com</a>），點左側 <strong>Scenarios</strong> → 右上角紫色按鈕 <strong><code>+ Create a new scenario</code></strong>，打開一張<strong>全新空白畫布</strong>（不要蓋掉上午做好的 <code>01_行政信件處理中樞</code>）。</li>
 <li>看畫面<strong>最下方工具列</strong>，點選右側的 <strong><code>...</code>（三個點，More）</strong> → 點選 <strong><code>Import Blueprint</code></strong>（匯入藍圖）。</li>
 <li>點擊 <strong><code>Choose File</code></strong>，從桌面選擇剛剛存好的 <strong><code>02_內部報修派工中樞.blueprint.json</code></strong>，然後點右下角 <strong><code>Save</code></strong>。
 <ul>
@@ -3186,7 +3229,7 @@
 <li>點開 <strong><code>#2 Google Gemini AI</code></strong>，確認兩件事：
 <ul>
 <li><strong><code>System Instructions</code></strong> 已經換成「內部報修派工」的新規（包含 <code>location_or_item</code>）。</li>
-<li>開啟下方 <strong><code>Show advanced settings</code></strong> 展開 <strong><code>Generation configurations</code></strong>，確認 <strong><code>Temperature</code></strong> 是 <strong><code>0.1</code></strong>、<strong><code>Response Format</code></strong> 仍是 <strong><code>JSON Output</code></strong>。確認無誤按 <strong><code>Save</code></strong>。</li>
+<li>開啟下方 <strong><code>Show advanced settings</code></strong> 展開 <strong><code>Generation configurations</code></strong>，確認 <strong><code>Temperature</code></strong> 是 <strong><code>0.1</code></strong>、<strong><code>Response Format</code></strong> 仍是 <strong><code>JSON</code></strong>（對應 <code>application/json</code>，部分舊介面顯示 <code>JSON Output</code>）。確認無誤按 <strong><code>Save</code></strong>。</li>
 </ul>
 </li>
 <li>若匯入的是去敏藍圖，點開 <strong><code>#6 Gmail: Send an Email</code></strong> 時，請把 <code>To</code> 欄位裡預設的 <strong><code>your-email@gmail.com</code> 整個刪除</strong>再改填自己的 Gmail（切勿殘留原預設項目，否則會觸發退信）。</li>
@@ -3247,7 +3290,7 @@
 </table></div>
 <blockquote class="callout info">
 <p><strong>為什麼建議把新欄位加在最後一欄 L1？</strong>
-Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的。把新欄位放在最尾端的 <code>L1</code>，等一下切換分頁時，<strong>原本 A～K 欄的 10 個映射都能直接沿用，補點 L 欄這 1 格就完工。</strong></p>
+Make 的 Google Sheets 模組是照 <strong>欄位字母（A、B、C…）</strong> 對照的。把新欄位放在最尾端的 <code>L1</code>，等一下切換分頁時，<strong>原本 A～K 欄的 10 個映射都能直接沿用，補點 L 欄這 1 格就完工。</strong></p>
 </blockquote>
 <ol start="4">
 <li>回到 Make 畫布，點開 <strong><code>#5 Google Sheets: Add a Row</code></strong>：
@@ -3417,17 +3460,17 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
   </nav>
 </article><article class="unit-panel" id="panel-unit-6" data-sec="unit-6">
   
-  <aside class="unit-rescue web-only" aria-label="變體成品下載 · 單元 6"><div class="rescue-top"><span class="rescue-badge">變體成品下載 · 單元 6</span><strong>想直接體驗每日 HTML 日報或 9 顆球批次進階版？點下方下載 JSON 藍圖匯入 Make</strong></div><p class="rescue-hint">在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁連線與收件人即可立刻試跑。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json" data-bp-file="03_每日信件彙報_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 03_每日信件彙報_母版.blueprint.json</span></a><a class="rescue-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 04_行政信件處理中樞_批次進階版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
+  <aside class="unit-rescue web-only" aria-label="變體成品下載 · 單元 6"><div class="rescue-top"><span class="rescue-badge">變體成品下載 · 單元 6</span><strong>想直接體驗每日 HTML 日報或 10 顆球批次進階版？點下方下載 JSON 藍圖匯入 Make</strong></div><p class="rescue-hint">在 Make 空白畫布點底部 <code>... → Import Blueprint</code> 匯入，補綁連線並把寄信模組（03 為 #4、04 為 #9）的預設收件人改為自己信箱即可立刻試跑。</p><div class="rescue-actions"><a class="rescue-btn js-bp-dl" href="./blueprints/03_每日信件彙報_母版.blueprint.json" download="03_每日信件彙報_母版.blueprint.json" data-bp-file="03_每日信件彙報_母版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 03_每日信件彙報_母版.blueprint.json</span></a><a class="rescue-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json"><span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 04_行政信件處理中樞_批次進階版.blueprint.json</span></a><button type="button" class="rescue-btn ghost js-open-bp-modal">查看全部 4 套藍圖與匯入步驟</button></div></aside>
   <div class="prose"><h1>單元 6：流程變體與交接（60 分鐘）</h1>
 <blockquote class="callout info">
-<p><strong>單元定位</strong>：最後 1 小時，我們要再建一條不同用途的常用流程：<strong>「每日 HTML 信件彙報（4 顆球）」</strong>，讓你同時帶走 <strong>2 種標準母版</strong>；接著說明<strong>開啟定時排程前的 3 大防呆檢查</strong>，並整理一份「三個月後自己看得懂、同事 10 分鐘就能接手」的<strong>職場交接包</strong>。</p>
+<p><strong>單元定位</strong>：最後 1 小時，我們要再建一條不同用途的常用流程：<strong>「每日 HTML 信件彙報（4 顆球）」</strong>，讓你同時帶走 <strong>2 種標準母版</strong>；接著說明<strong>開啟定時排程前的 4 大防呆檢查</strong>，並整理一份「三個月後自己看得懂、同事 10 分鐘就能接手」的<strong>職場交接包</strong>。</p>
 </blockquote>
 <h2 id="unit-6-h2-1">單元學習目標</h2>
 <p>完成本單元後，你將能夠：</p>
 <ol>
 <li>用一張對照表，分辨行政自動化最常見的 3 種骨架：<strong>單筆分流（A 版）</strong>、<strong>多封每日彙報（變體 1）</strong>、<strong>批次分流（B 版）</strong>，知道什麼工作該挑哪一種。</li>
 <li>沿用既有 Gmail 與 Gemini 連線，15 分鐘內完成 4 顆模組的 <strong><code>03_每日信件彙報</code></strong>，實際寄出一封排版清楚的 HTML 每日摘要信，並匯出第 2 份標準母版 <strong><code>03_每日信件彙報_母版.blueprint.json</code></strong>。</li>
-<li>說出把測試流程切換成「定時自動排程（Scheduling）」前必檢的 <strong>3 大防呆項目</strong>，避免重複讀信、無限迴圈寄信或耗盡免費額度。</li>
+<li>說出把測試流程切換成「定時自動排程（Scheduling）」前必檢的 <strong>4 大防呆項目</strong>，避免重複讀信、無限迴圈寄信、耗盡免費額度或靜默停機。</li>
 <li>套用講義中的「<strong>1 頁式職場交接規格書</strong>」，建立好維護、可交接、可持續用 AI 擴充的標準交接包。</li>
 </ol>
 <hr />
@@ -3457,7 +3500,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </tr>
 <tr>
 <td style="text-align:left"><strong>骨架 B2：批次逐筆分流</strong><br><em>(進階升級路線圖)</em></td>
-<td style="text-align:left"><code>Gmail (Limit=5)</code> → <code>Array Aggregator</code> → <code>Filter (有信才跑)</code> → <code>Gemini (陣列 JSON)</code> → <code>Parse JSON</code> → <strong><code>Iterator</code></strong> → <code>Router</code></td>
+<td style="text-align:left"><code>Gmail (Limit=5)</code> → <code>Array Aggregator</code> → <code>Filter (有信才跑)</code> → <code>Transform to JSON</code> → <code>Gemini (陣列 JSON)</code> → <code>Parse JSON</code> → <strong><code>Iterator</code></strong> → <code>Router</code></td>
 <td style="text-align:left"><strong>一次讀多封信、只呼叫 1 次 AI 省額度，再拆回逐筆寫入總表與分流</strong>：信件量很大的客服或團購訂單統整。</td>
 <td style="text-align:center">🗺️ 掌握原理，未來需要時再請 AI 協助升級</td>
 </tr>
@@ -3550,7 +3593,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </tr>
 <tr>
 <td style="text-align:left"><strong>Criteria</strong></td>
-<td style="text-align:left"><code>All emails</code></td>
+<td style="text-align:left"><code>All messages</code>（舊介面顯示為 <code>All emails</code>）</td>
 <td style="text-align:left">測試期抓全部測試信。</td>
 </tr>
 <tr>
@@ -3597,12 +3640,12 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </tr>
 </tbody>
 </table></div>
-<h4><code>Text</code> 欄位填入範例</h4>
-<div class="code-card"><div class="code-card-head"><span class="code-lang">提示詞／測試內容（可直接複製）</span><button class="copy-btn" type="button" aria-label="複製此區塊內容"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">一鍵複製</span></button></div><pre><code class="language-text">--- 信件開始 ---
-寄件人：[點藍標籤：1. fromName] &lt;[點藍標籤：1. fromEmail]&gt;
-主旨：[點藍標籤：1. subject]
+<h4><code>Text</code> 欄位填入範例（貼入後記得把 <code>[點選藍標籤：...]</code> 刪掉，改點右側面板的彩色藥丸）</h4>
+<div class="code-card is-mapping-tpl"><div class="code-card-head"><span class="code-lang">Mapping 組合範例（貼入後務必刪除 [點選...] 改點右側彩色標籤）</span><button class="copy-btn" type="button" aria-label="複製固定文字骨架"><span class="copy-icon" aria-hidden="true">⧉</span><span class="copy-label">複製文字骨架</span></button></div><pre><code class="language-text">--- 信件開始 ---
+寄件人：[點選藍標籤：1. From (name)] &lt;[點選藍標籤：1. From (email)]&gt;
+主旨：[點選藍標籤：1. Subject]
 內文：
-[點藍標籤：1. fullTextBody]
+[點選藍標籤：1. Full text body]
 --- 信件結束 ---
 
 </code></pre></div>
@@ -3649,17 +3692,17 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </tr>
 <tr>
 <td style="text-align:left"><strong>Messages → Role</strong></td>
-<td style="text-align:left"><strong><code>User</code></strong></td>
+<td style="text-align:left">點 <code>+ Add item</code> → <strong><code>User</code></strong></td>
 <td style="text-align:left"></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Messages → Parts → Text</strong></td>
-<td style="text-align:left">先打字 <code>請將以下多封信件彙整成一份每日 HTML 摘要報告：</code> 換行後點紫標籤 <strong><code>2. text</code></strong></td>
-<td style="text-align:left">一次把 5 封信交給 AI。</td>
+<td style="text-align:left"><strong>Messages → Parts → Message Type / Text</strong></td>
+<td style="text-align:left">點 <code>+ Add item</code> → <code>Message Type</code> 選 <strong><code>Text</code></strong> → 在展開的 <code>Text</code> 框先打字 <code>請將以下多封信件彙整成一份每日 HTML 摘要報告：</code> 換行後點紫標籤 <strong><code>2. text</code></strong></td>
+<td style="text-align:left">必須先選 <code>Message Type = Text</code> 才會出現輸入框；一次把 5 封信交給 AI。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>System Instructions → Prompts</strong></td>
-<td style="text-align:left">完整複製貼上下方「HTML 日報系統提示詞」</td>
+<td style="text-align:left">點 <code>+ Add item</code> → 在 <code>Value</code> 框完整複製貼上下方「HTML 日報系統提示詞」</td>
 <td style="text-align:left">確保版面乾淨、不夾雜程式碼標記。</td>
 </tr>
 <tr>
@@ -3726,9 +3769,14 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 <td style="text-align:left">清楚醒目。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Body type / Content</strong></td>
-<td style="text-align:left">選擇 <strong><code>HTML</code></strong>（或預設支援 HTML 的 Content 框），點選 <code>#3 Gemini</code> 的 <strong><code>Result</code></strong> 標籤（若無 Result 則展開 <code>Candidates[] → Content → Parts[] → Text</code>）</td>
-<td style="text-align:left">若寄出後信件裡直接顯示 <code>&lt;h2&gt;</code> 原始碼字樣，代表選成了 <code>Plain text</code>，改回 <code>HTML</code> 即可。</td>
+<td style="text-align:left"><strong>Body type</strong></td>
+<td style="text-align:left">下拉選擇 <strong><code>Raw HTML</code></strong></td>
+<td style="text-align:left"><strong>必選項目</strong>：新版 Gmail V4 只有 <code>Collection of contents</code> 與 <code>Raw HTML</code> 兩種；一定要改選 <strong><code>Raw HTML</code></strong>，若保留預設 <code>Collection of contents</code> 會直接印出 <code>&lt;h2&gt;</code> 原始碼。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Content</strong></td>
+<td style="text-align:left">展開 <code>#3 Google Gemini AI</code> 的 <strong><code>Candidates[]</code> → <code>Content</code> → <code>Parts[]</code> → 點選 <code>Text</code></strong>（若舊版介面直接提供 <code>Result</code> 標籤，點 <code>Result</code> 亦可）</td>
+<td style="text-align:left">對應底層 <code>{{3.candidates[].content.parts[].text}}</code>。</td>
 </tr>
 </tbody>
 </table></div>
@@ -3753,7 +3801,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 以後想做「逐筆登記與派工」，就拿 <strong><code>01_母版</code></strong> 給 AI 改裝；想做「每週專案進度總結／每月客訴趨勢日報」，就拿 <strong><code>03_母版</code></strong> 給 AI 改裝。單元 4～5 的 AI 改裝步驟對兩份母版都適用。</p>
 </blockquote>
 <hr />
-<h2 id="unit-6-h2-4">三、從「測試版」上線成「定時自動跑」：必檢 3 大防呆項目（10 分鐘）</h2>
+<h2 id="unit-6-h2-4">三、從「測試版」上線成「定時自動跑」：必檢 4 大防呆項目（10 分鐘）</h2>
 <p>到目前為止，我們都是手動按左下角 <strong><code>▶ Run once</code></strong>。
 如果回到公司後，想讓流程每天自動跑、不用手動按按鈕，設定就在畫布<strong>右上角</strong>的<strong>排程區</strong>（舊版介面位於左下角 <code>▶ Run once</code> 旁）：</p>
 <ul>
@@ -3776,8 +3824,8 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 <tbody>
 <tr>
 <td style="text-align:left"><strong>防呆 1：防「重複讀同一封舊信」</strong></td>
-<td style="text-align:left">測試期我們把 <code>Criteria</code> 設為 <strong><code>All emails</code></strong>。如果每 15 分鐘自動跑一次，它會<strong>每 15 分鐘把同一封已經看過的信再寄一次緊急通報、再寫一次總表</strong>。</td>
-<td style="text-align:left">・<strong>單筆分流版（01／02）</strong>：上線前將 <code>#1 Gmail</code> 換成只抓新信的 <strong><code>Watch Emails</code></strong>，或將 <code>Criteria</code> 改為 <strong><code>Only unread</code></strong>（並搭配後段標記已讀／加標籤）。<br>・<strong>每日彙報版（03）</strong>：維持 <code>Search Emails</code>，但在日期條件設定「只抓過去 24 小時內的信」，每天只跑 1 次。</td>
+<td style="text-align:left">測試期我們把 <code>Criteria</code> 設為 <strong><code>All messages</code></strong>（舊介面稱 <code>All emails</code>）。如果每 15 分鐘自動跑一次，它會<strong>每 15 分鐘把同一封已經看過的信再寄一次緊急通報、再寫一次總表</strong>。</td>
+<td style="text-align:left">・<strong>單筆分流版（01／02）</strong>：上線前將 <code>#1 Gmail</code> 換成只抓新信的 <strong><code>Watch Emails</code></strong>，或將 <code>Criteria</code> 改為 <strong><code>Only unread messages</code></strong>（並搭配後段標記已讀／加標籤）。<br>・<strong>每日彙報版（03）</strong>：維持 <code>Search Emails</code>，但在日期條件設定「只抓過去 24 小時內的信」，每天只跑 1 次。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>防呆 2：防「自己寄給自己」變無限迴圈</strong></td>
@@ -3935,13 +3983,13 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </ol>
 </li>
 <li>✅ <strong>2 份不同骨架的標準母版 <code>.blueprint.json</code></strong>：單筆分流母版 ＋ 多筆彙報母版。</li>
-<li>✅ <strong>1 套職場可延續的 AI 交接包</strong>：5 格需求表、3 組萬用提示詞、3 步匯入體檢、3 大上線防呆、1 頁交接規格書。</li>
+<li>✅ <strong>1 套職場可延續的 AI 交接包</strong>：5 格需求表、3 組萬用提示詞、3 步匯入體檢、4 大上線防呆、1 頁交接規格書。</li>
 </ul>
 <h3>結業自我檢核（最後確認這 4 項）</h3>
 <ul class="task-list">
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-6-task-1"><span class="task-text"><strong>變體跑通</strong>：已完成 <code>03_每日信件彙報</code>（4 顆球）並成功在自己的 Gmail 收到排版乾淨的 HTML 每日信件彙報。</span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-6-task-2"><span class="task-text"><strong>雙母版存檔</strong>：電腦裡已妥善收好 <strong><code>01_行政信件處理中樞_母版.blueprint.json</code></strong> 與 <strong><code>03_每日信件彙報_母版.blueprint.json</code></strong>。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-6-task-3"><span class="task-text"><strong>上線安全觀念</strong>：能說出為什麼不能在「<code>All emails</code> ＋ 寄信給自己」的測試狀態下直接把 <code>Scheduling</code> 打開成 <code>ON</code> <em>(答案：會重複讀同一封舊信，甚至自己寄出的通報信又觸發自己，造成無限迴圈用光額度)</em>。</span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-6-task-3"><span class="task-text"><strong>上線安全觀念</strong>：能說出為什麼不能在「<code>All messages</code> ＋ 寄信給自己」的測試狀態下直接把 <code>Scheduling</code> 打開成 <code>Active / ON</code> <em>(答案：會重複讀同一封舊信，甚至自己寄出的通報信又觸發自己，造成無限迴圈用光額度)</em>。</span></label></li>
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="unit-6-task-4"><span class="task-text"><strong>交接與擴充能力</strong>：知道回到職場後，只要帶走「母版＋講義提示詞＋1 頁交接規格書」，就能不斷用 AI 改裝出下一個自動化流程。</span></label></li>
 </ul>
 <blockquote class="callout info">
@@ -3978,7 +4026,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </div><div class="bp-card">
   <div class="bp-tag">批次進階 B2 · 延伸參考</div>
   <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
-  <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
+  <p class="bp-desc">10 顆球高量批次進階版（Array Aggregator → Filter → Transform to JSON → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
   <a class="bp-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json">
     <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
@@ -4019,19 +4067,19 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 <tr>
 <td style="text-align:center"><strong>3</strong></td>
 <td style="text-align:left"><strong>註冊 Make 免費帳號</strong></td>
-<td style="text-align:left">前往 <code>https://www.make.com</code> → 點 <strong>Get started free</strong> → 建議直接點 <strong><code>Sign up with Google</code></strong> 用同一個個人 Gmail 登入</td>
+<td style="text-align:left">前往 <a href="https://www.make.com" target="_blank" rel="noopener">https://www.make.com</a> → 點 <strong>Get started free</strong> → 建議直接點 <strong><code>Sign up with Google</code></strong> 用同一個個人 Gmail 登入</td>
 <td style="text-align:left">免費方案每月含 <strong>1,000 次 Operations</strong>，完全足夠本課 6 小時與課後練習。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>4</strong></td>
 <td style="text-align:left"><strong>確認登入 Google AI Studio</strong></td>
-<td style="text-align:left">前往 <code>https://aistudio.google.com</code> → 用同一個個人 Gmail 登入並同意服務條款</td>
+<td style="text-align:left">前往 <a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a> → 用同一個個人 Gmail 登入並同意服務條款</td>
 <td style="text-align:left">確認畫面能正常進入 Chat 介面，且左側看得到 <strong><code>Get API key</code></strong>。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>5</strong></td>
 <td style="text-align:left"><strong>確認登入網頁版 Gemini 與雲端硬碟</strong></td>
-<td style="text-align:left">確認可開啟 <code>https://gemini.google.com</code> 與 <code>https://sheets.new</code></td>
+<td style="text-align:left">確認可開啟 <a href="https://gemini.google.com" target="_blank" rel="noopener">https://gemini.google.com</a> 與 <a href="https://sheets.new" target="_blank" rel="noopener">https://sheets.new</a></td>
 <td style="text-align:left">單元 2 會建試算表、單元 4～5 會用網頁版 Gemini 協助規劃與修改藍圖 JSON。</td>
 </tr>
 </tbody>
@@ -4039,9 +4087,9 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 <h3>開課前打勾確認</h3>
 <ul class="task-list">
 <li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-1"><span class="task-text">已在瀏覽器登入自己的<strong>個人 <code>@gmail.com</code></strong> 帳號。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-2"><span class="task-text">已成功登入 <strong>Make</strong>（<code>https://www.make.com</code>）並看得到左側 <code>Scenarios</code> 選單。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-3"><span class="task-text">已成功登入 <strong>Google AI Studio</strong>（<code>https://aistudio.google.com</code>）。</span></label></li>
-<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-4"><span class="task-text">已確認 <strong>網頁版 Gemini</strong>（<code>https://gemini.google.com</code>）與 <strong>Google Sheets</strong>（<code>https://sheets.new</code>）皆可正常開啟。</span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-2"><span class="task-text">已成功登入 <strong>Make</strong>（<a href="https://www.make.com" target="_blank" rel="noopener">https://www.make.com</a>）並看得到左側 <code>Scenarios</code> 選單。</span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-3"><span class="task-text">已成功登入 <strong>Google AI Studio</strong>（<a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a>）。</span></label></li>
+<li class="task-item"><label class="task-label"><input type="checkbox" class="task-cb" data-task-id="appendix-task-4"><span class="task-text">已確認 <strong>網頁版 Gemini</strong>（<a href="https://gemini.google.com" target="_blank" rel="noopener">https://gemini.google.com</a>）與 <strong>Google Sheets</strong>（<a href="https://sheets.new" target="_blank" rel="noopener">https://sheets.new</a>）皆可正常開啟。</span></label></li>
 </ul>
 <hr />
 <h2 id="appendix-h2-2">附錄二：Make 帳號連線授權速查（Gmail / Sheets / Docs / Gemini）</h2>
@@ -4065,7 +4113,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </blockquote>
 <h3>2. Google Gemini AI（API Key 連線，單元 3 建立一次即可全課共用）</h3>
 <ol>
-<li>打開 <strong>Google AI Studio</strong>（<code>https://aistudio.google.com</code>）→ 點左下角 <strong><code>Get API key</code></strong> → <strong><code>Create API key</code></strong>。</li>
+<li>打開 <strong>Google AI Studio</strong>（<a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a>）→ 點左下角 <strong><code>Get API key</code></strong> → <strong><code>Create API key</code></strong>。</li>
 <li>複製畫面上 <code>AIza...</code> 開頭的金鑰密碼（像門禁卡一樣，勿張貼到公開群組）。</li>
 <li>回到 Make 的 Gemini 模組 → <strong>Connection</strong> 點 <strong><code>Add</code></strong> → 貼上 API Key → 按 <strong><code>Save</code></strong>。</li>
 </ol>
@@ -4098,7 +4146,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </tr>
 <tr>
 <td style="text-align:left"><strong>Mapping</strong></td>
-<td style="text-align:left">從跳出面板點選彩色標籤（如 <code>1. subject</code>），讓資料自動流動（不要手打 <code>{{}}</code>）</td>
+<td style="text-align:left">從跳出面板點選彩色標籤（如 <code>1. Subject</code>），讓資料自動流動（不要手打 <code>{{}}</code>）</td>
 <td style="text-align:center">單元 1、3</td>
 </tr>
 <tr>
@@ -4168,7 +4216,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Google Sheets 總表</strong></td>
-<td style="text-align:left"><code>01_行政信件追蹤總表</code>（<a href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy">點此一鍵建立副本</a>）</td>
+<td style="text-align:left"><code>01_行政信件追蹤總表</code>（<a href="https://docs.google.com/spreadsheets/d/1ioAiFLA2nDrIIHzJfMBHRlBfEG8fh-PlfFlQSD3Nf3Q/copy" target="_blank" rel="noopener">點此一鍵建立副本</a>）</td>
 <td style="text-align:left">分頁 1 <code>信件紀錄</code>（A1:K1 共 11 欄）<br>分頁 2 <code>報修紀錄</code>（A1:L1 共 12 欄，L1 新增 <code>報修地點/項目</code>）</td>
 <td style="text-align:center">單元 2、5</td>
 </tr>
@@ -4193,16 +4241,16 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 <tr>
 <td style="text-align:left"><strong>工作流 #4（批次進階 B2）</strong></td>
 <td style="text-align:left"><code>04_行政信件處理中樞_批次進階版</code><br><code>04_行政信件處理中樞_批次進階版.blueprint.json</code></td>
-<td style="text-align:left">9 顆球批次彙整＋陣列 JSON＋<code>Iterator</code> 逐筆分流</td>
-<td style="text-align:center">總藍圖、單元 6</td>
+<td style="text-align:left">10 顆球批次彙整＋<code>Transform to JSON</code> 序列化＋陣列 JSON＋<code>Iterator</code> 逐筆分流</td>
+<td style="text-align:center">單元 6</td>
 </tr>
 </tbody>
 </table></div>
 <h3>4. 全課 3 套 AI 萬用提示詞快速索引</h3>
 <ol>
-<li><strong>規劃改裝清單（先列清單不寫壞）</strong>：見 <code>units/04-AI協同設計.md</code> 第五節「空白 5 格需求表 ＋ 萬用改裝規劃提示詞」。</li>
-<li><strong>正式改寫 <code>.blueprint.json</code>（含 5 條安全紅線）</strong>：見 <code>units/05-JSON修改與除錯.md</code> 第四節步驟 1「藍圖改裝動工提示詞」。</li>
-<li><strong>Make 出錯協助排錯（除錯 3 寶流程）</strong>：見 <code>units/05-JSON修改與除錯.md</code> 第五節「Make 報錯急救提示詞」。</li>
+<li><strong>規劃改裝清單（先列清單不寫壞）</strong>：見 <strong>單元 4 第五節</strong>「空白 5 格需求表 ＋ 萬用改裝規劃提示詞」。</li>
+<li><strong>正式改寫 <code>.blueprint.json</code>（含 5 條安全紅線）</strong>：見 <strong>單元 5 第四節步驟 1</strong>「藍圖改裝動工提示詞」。</li>
+<li><strong>Make 出錯協助排錯（除錯 3 寶流程）</strong>：見 <strong>單元 5 第五節</strong>「Make 報錯急救提示詞」。</li>
 </ol>
 <hr />
 <h2 id="appendix-h2-4">附錄四：職場資安紅綠燈（免費 AI Studio API vs. 付費 API／企業版）</h2>
@@ -4279,7 +4327,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
       <strong>3 步匯入 Make：</strong>
       <span>① 點下方下載 <code>.blueprint.json</code></span>
       <span>② Make 空白畫布底部點 <code>... → Import Blueprint</code></span>
-      <span>③ 補綁連線、選取試算表並刪除 <code>#6</code> 預設 <code>your-email@gmail.com</code> 改填自己信箱</span>
+      <span>③ 補綁連線、選取試算表並刪除寄信模組（01/02 為 <code>#6</code>、03 為 <code>#4</code>、04 為 <code>#9</code>）預設的 <code>your-email@gmail.com</code> 改填自己信箱</span>
     </div>
     <div class="bp-modal-grid"><div class="bp-modal-card">
   <div class="bp-tag">母版 A · 單元 3</div>
@@ -4305,7 +4353,7 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
 </div><div class="bp-modal-card">
   <div class="bp-tag">批次進階 B2 · 延伸參考</div>
   <div class="bp-title">04_行政信件處理中樞_批次進階版</div>
-  <p class="bp-desc">9 顆球高量批次進階版（Array Aggregator → Filter → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
+  <p class="bp-desc">10 顆球高量批次進階版（Array Aggregator → Filter → Transform to JSON → Gemini 陣列 JSON → Parse JSON → Iterator → Router）。</p>
   <a class="bp-btn js-bp-dl" href="./blueprints/04_行政信件處理中樞_批次進階版.blueprint.json" download="04_行政信件處理中樞_批次進階版.blueprint.json" data-bp-file="04_行政信件處理中樞_批次進階版.blueprint.json">
     <span aria-hidden="true">⬇</span> <span class="bp-btn-label">下載 .blueprint.json</span>
   </a>
@@ -4503,6 +4551,8 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
       }
 
       document.querySelectorAll(".copy-btn").forEach(btn => {
+        const lbl = btn.querySelector(".copy-label");
+        const origLabel = lbl ? lbl.textContent : "一鍵複製";
         btn.addEventListener("click", () => {
           const card = btn.closest(".code-card");
           const code = card ? card.querySelector("pre code") : null;
@@ -4510,13 +4560,13 @@ Make 的 Google Sheets 模組是照**欄位字母（A、B、C…）**對照的�
           const raw = code.textContent.replace(/\n$/, "");
           copyText(raw).then(() => {
             btn.classList.add("copied");
-            btn.querySelector(".copy-label").textContent = "✓ 已複製";
+            if (lbl) lbl.textContent = "✓ 已複製";
             setTimeout(() => {
               btn.classList.remove("copied");
-              btn.querySelector(".copy-label").textContent = "一鍵複製";
+              if (lbl) lbl.textContent = origLabel;
             }, 1800);
           }).catch(() => {
-            btn.querySelector(".copy-label").textContent = "請手動 Ctrl+C";
+            if (lbl) lbl.textContent = "請手動 Ctrl+C";
           });
         });
       });
