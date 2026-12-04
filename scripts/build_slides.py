@@ -942,7 +942,7 @@ SLIDES = [
             <h3>🏠 蓋好標準樣品屋</h3>
             <p style="margin-bottom:0;">水電管線全通順的 <code>01_行政信件處理中樞_母版.blueprint.json</code>。</p>
           </div>
-          <div class="route-card" style="border-color:var(--violet); background:#FAF8FF;">
+          <div class="route-card" style="border-color:var(--violet); background:#F2FBFD;">
             <div class="rc-tag">單元 4（現在）</div>
             <h3>📋 先列改裝施工清單</h3>
             <p style="margin-bottom:0;">拿原屋平面圖＋紅線＋新需求，請 AI 先開清單讓你審核確認。</p>
@@ -974,7 +974,7 @@ SLIDES = [
             <div class="kit-item"><span>2</span><div><strong>講義裡的 4 條改裝紅線</strong><p>直接寫進提示詞約束 AI，防止 AI 亂加工具或破壞結構。</p></div></div>
             <div class="kit-item"><span>3</span><div><strong>白話寫的 3–5 句新需求</strong><p>講清楚「改做什麼事、分哪幾類、什麼算緊急、要多記哪 1 欄」。</p></div></div>
           </div>
-          <div class="zone-card danger" style="border-color:#C4B5FD;">
+          <div class="zone-card danger" style="border-color:#3AC9D9;">
             <div class="zone-head" style="background:var(--violet-soft); color:var(--violet-dark);">必寫進提示詞的 4 條改裝紅線</div>
             <ul style="font-size:22px; gap:14px;">
               <li><strong>紅線 1｜不動工具與連線</strong>：只沿用原 7 顆 Google 模組，禁加 Slack / LINE / Notion。</li>
@@ -1291,12 +1291,12 @@ SLIDES = [
             <h3>補綁連線＋檢查設定</h3>
             <p>點有驚嘆號圓球選回自己帳號；確認 <code>#1 Limit=1, Subject=測試</code>、<code>#2</code> 已換報修詞且 <code>JSON</code> 模式開啟；<strong>若用救援包，必刪 <code>#6</code> 預設 <code>your-email@gmail.com</code> 改自己信箱</strong>。</p>
           </div>
-          <div class="route-card" style="border-color:var(--violet); background:#FAF8FF;">
+          <div class="route-card" style="border-color:var(--violet); background:#F2FBFD;">
             <div class="rc-tag">體檢 ②｜親身治好病症 4（4 分）</div>
             <h3>升級 <code>#3</code> 成 9 欄位</h3>
             <p>先瞄一眼 <code>#5</code>（此時還找不到 <code>location_or_item</code>）→ 點開 <code>#3 Parse JSON</code> → <code>Add</code> 建 <strong><code>報修派工AI輸出結構</code></strong> → <code>Generator</code> 貼 9 欄報修範例 JSON → 兩次 <code>Save</code>。</p>
           </div>
-          <div class="route-card" style="border-color:var(--teal); background:#F4FDFA;">
+          <div class="route-card" style="border-color:var(--teal); background:#F2FAF9;">
             <div class="rc-tag">體檢 ③｜L 欄防位移（5 分）</div>
             <h3>切換 <code>報修紀錄</code> 補 L 欄</h3>
             <p>Sheets 確認已有 <code>報修紀錄</code> 分頁（A1:L1，新欄放最尾 <strong><code>L1 報修地點/項目</code></strong>）→ 回 <code>#5</code> 把 <code>Sheet Name</code> 改 <code>報修紀錄</code> → 最底下 L 欄點 <code>3. location_or_item</code> → <code>Save</code>。</p>
@@ -1841,23 +1841,23 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
   <meta name="description" content="{deck_desc}">
   <style>
     :root {{
-      --stage-bg: #161412;
-      --paper: #F7F6F2;
+      --stage-bg: #2B241F;
+      --paper: #F5F3F2;
       --surface: #FFFFFF;
-      --surface-soft: #FAF9F6;
-      --ink: #1C1917;
-      --muted: #57534E;
-      --border: #E5E1D8;
-      --violet: #6D28D9;
-      --violet-dark: #5B21B6;
-      --violet-soft: #F3EEFE;
-      --teal: #0F766E;
-      --teal-soft: #ECFDF5;
+      --surface-soft: #FAF8F8;
+      --ink: #3E352D;
+      --muted: #6E655E;
+      --border: #DED8D5;
+      --violet: #159CAE;
+      --violet-dark: #0C6C7A;
+      --violet-soft: #E8F8FA;
+      --teal: #1E7E78;
+      --teal-soft: #EAF7F5;
       --warn: #B45309;
-      --warn-soft: #FFFBEB;
+      --warn-soft: #FDF7EA;
       --red: #B91C1C;
       --red-soft: #FEF2F2;
-      --dark-card: #1E1B2E;
+      --dark-card: #3E352D;
       --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
     }}
@@ -1880,7 +1880,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       position: fixed;
       top: 0; left: 0; right: 0;
       height: 52px;
-      background: rgba(22, 20, 18, 0.94);
+      background: rgba(43, 36, 31, 0.96);
       border-bottom: 1px solid rgba(255,255,255,0.1);
       display: flex;
       align-items: center;
@@ -1921,8 +1921,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     }}
     .unit-pill:hover {{ color: #fff; background: rgba(255,255,255,0.08); }}
     .unit-pill.active {{
-      background: var(--violet);
-      color: #fff;
+      background: #3AC9D9;
+      color: #3E352D;
     }}
     .ctrl-btn {{
       border: 1px solid rgba(255,255,255,0.16);
@@ -1980,7 +1980,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       position: fixed;
       bottom: 0; left: 0; right: 0;
       height: 44px;
-      background: rgba(22, 20, 18, 0.96);
+      background: rgba(43, 36, 31, 0.97);
       border-top: 1px solid rgba(255,255,255,0.1);
       display: flex;
       align-items: center;
@@ -1998,7 +1998,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     }}
     .progress-fill {{
       height: 100%;
-      background: var(--violet);
+      background: #3AC9D9;
       width: 0%;
       transition: width .22s ease;
     }}
@@ -2010,8 +2010,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       position: fixed;
       left: 0; right: 0; bottom: 44px;
       height: 120px;
-      background: #1C1917;
-      border-top: 2px solid var(--teal);
+      background: #2B241F;
+      border-top: 2px solid #3AC9D9;
       padding: 14px 28px;
       color: #F5F5F4;
       z-index: 480;
@@ -2022,7 +2022,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: #5EEAD4;
+      color: #3AC9D9;
       text-transform: uppercase;
       margin-bottom: 6px;
     }}
@@ -2033,7 +2033,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       display: none;
       position: fixed;
       inset: 52px 0 44px 0;
-      background: rgba(22, 20, 18, 0.96);
+      background: rgba(43, 36, 31, 0.97);
       z-index: 600;
       padding: 28px 36px;
       overflow-y: auto;
@@ -2054,8 +2054,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     }}
     .ov-card {{
       text-align: left;
-      background: #262320;
-      border: 1px solid #3D3833;
+      background: #3E352D;
+      border: 1px solid #564B41;
       border-radius: 10px;
       padding: 13px 15px;
       color: #F5F5F4;
@@ -2066,18 +2066,18 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       gap: 6px;
       transition: border-color .15s, background .15s;
     }}
-    .ov-card:hover {{ border-color: #A78BFA; background: #2F2A3A; }}
-    .ov-card.current {{ border-color: var(--violet); background: #332654; }}
+    .ov-card:hover {{ border-color: #3AC9D9; background: #4B4037; }}
+    .ov-card.current {{ border-color: #3AC9D9; background: #21535B; }}
     .ov-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }}
     .ov-right-tags {{ display: flex; align-items: center; gap: 6px; }}
-    .ov-num {{ font-family: var(--font-mono); font-size: 12px; color: #C4B5FD; font-weight: 700; }}
+    .ov-num {{ font-family: var(--font-mono); font-size: 12px; color: #7AE6F2; font-weight: 700; }}
     .ov-role {{ font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }}
-    .ov-r-concept {{ background: rgba(139,92,246,0.22); color: #DDD6FE; }}
-    .ov-r-handson {{ background: rgba(20,184,166,0.22); color: #99F6E4; }}
+    .ov-r-concept {{ background: rgba(58,201,217,0.24); color: #9CF0FA; }}
+    .ov-r-handson {{ background: rgba(172,163,156,0.28); color: #EDE9E9; }}
     .ov-r-pitfall {{ background: rgba(245,158,11,0.22); color: #FDE68A; }}
     .ov-r-checkpoint {{ background: rgba(59,130,246,0.22); color: #BFDBFE; }}
     .ov-pdf {{ font-family: var(--font-mono); font-size: 11px; color: #FDE68A; background: rgba(251,191,36,0.14); padding: 2px 7px; border-radius: 999px; font-weight: 700; }}
-    .ov-unit {{ font-size: 11.5px; color: #5EEAD4; font-weight: 700; }}
+    .ov-unit {{ font-size: 11.5px; color: #3AC9D9; font-weight: 700; }}
     .ov-title {{ font-size: 14.5px; font-weight: 700; line-height: 1.38; }}
 
     /* ================= SLIDE CANVAS STYLES (1920x1080) ================= */
@@ -2093,7 +2093,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     .slide.active {{ display: flex; }}
     .slide.kind-section {{
       background: var(--dark-card);
-      color: #F8F7FC;
+      color: #FAF8F8;
     }}
     .slide-inner {{
       flex: 1;
@@ -2114,7 +2114,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       padding-top: 12px;
     }}
     .slide.kind-section .slide-foot {{
-      color: #A7A2C2;
+      color: #ACA39C;
       border-top-color: rgba(255,255,255,0.14);
     }}
     .foot-right {{
@@ -2129,7 +2129,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-weight: 700;
       color: var(--violet-dark);
       background: var(--violet-soft);
-      border: 1.5px solid #DDD6FE;
+      border: 1.5px solid #9CE4ED;
       padding: 4px 16px;
       border-radius: 999px;
       transition: background .15s, color .15s;
@@ -2140,9 +2140,9 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       border-color: var(--violet);
     }}
     .slide.kind-section .foot-pdf {{
-      color: #CCFBF1;
-      background: rgba(15, 118, 110, 0.35);
-      border-color: rgba(94, 234, 212, 0.45);
+      color: #E8F8FA;
+      background: rgba(58, 201, 217, 0.22);
+      border-color: rgba(58, 201, 217, 0.55);
     }}
     .slide.kind-section .foot-pdf:hover {{
       background: var(--teal);
@@ -2153,14 +2153,14 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     code {{
       font-family: var(--font-mono);
       font-size: 0.88em;
-      background: #EFECE6;
+      background: #EDE9E9;
       color: var(--violet-dark);
       padding: 2px 8px;
       border-radius: 6px;
     }}
     .slide.kind-section code {{
-      background: rgba(167, 139, 250, 0.18);
-      color: #DDD6FE;
+      background: rgba(58, 201, 217, 0.22);
+      color: #9CF0FA;
     }}
 
     /* Headings + Slide Archetype Badges */
@@ -2187,8 +2187,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       border-radius: 999px;
       letter-spacing: 0.04em;
     }}
-    .rb-concept {{ background: var(--violet-soft); color: var(--violet-dark); border: 1.5px solid #DDD6FE; }}
-    .rb-handson {{ background: var(--teal-soft); color: #0F766E; border: 1.5px solid #99F6E4; }}
+    .rb-concept {{ background: var(--violet-soft); color: var(--violet-dark); border: 1.5px solid #9CE4ED; }}
+    .rb-handson {{ background: var(--teal-soft); color: #0F766E; border: 1.5px solid #97D8D1; }}
     .rb-pitfall {{ background: var(--warn-soft); color: var(--warn); border: 1.5px solid #FCD34D; }}
     .rb-checkpoint {{ background: #EFF6FF; color: #1D4ED8; border: 1.5px solid #BFDBFE; }}
     .slide-head h2 {{
@@ -2203,8 +2203,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     /* Copy Guide Strip */
     .copy-guide {{
       margin-top: 18px;
-      background: #FFFDF7;
-      border: 2px dashed #C4B5FD;
+      background: #FAF8F8;
+      border: 2px dashed #3AC9D9;
       border-radius: 12px;
       padding: 12px 22px;
       font-size: 20px;
@@ -2257,8 +2257,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     }}
     .tool-row {{ display: flex; flex-wrap: wrap; gap: 14px; }}
     .pill-solid {{
-      background: var(--violet);
-      color: #fff;
+      background: #3AC9D9;
+      color: #3E352D;
       font-size: 22px;
       font-weight: 700;
       padding: 10px 24px;
@@ -2300,7 +2300,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: #5EEAD4;
+      color: #3AC9D9;
       margin-bottom: 20px;
     }}
     .sec-title {{
@@ -2314,7 +2314,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       margin: 0 0 48px;
       font-size: 31px;
       line-height: 1.55;
-      color: #D6D3E6;
+      color: #EDE9E9;
       max-width: 1280px;
     }}
     .sec-goals {{
@@ -2332,14 +2332,14 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       border: 1px solid rgba(255,255,255,0.12);
       padding: 20px 28px;
       border-radius: 16px;
-      color: #F4F3FA;
+      color: #FAF8F8;
     }}
     .goal-item span {{
       font-family: var(--font-mono);
       font-weight: 800;
       font-size: 22px;
-      color: #C4B5FD;
-      background: rgba(109,40,217,0.35);
+      color: #7AE6F2;
+      background: rgba(58,201,217,0.28);
       padding: 6px 14px;
       border-radius: 10px;
       flex-shrink: 0;
@@ -2364,8 +2364,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-weight: 800;
       color: #fff;
     }}
-    .half-banner.violet {{ background: var(--violet); }}
-    .half-banner.teal {{ background: var(--teal); }}
+    .half-banner.violet {{ background: #3AC9D9; color: #3E352D; }}
+    .half-banner.teal {{ background: #3E352D; color: #FFFFFF; }}
     .timeline-list {{ padding: 22px 26px; display: flex; flex-direction: column; gap: 20px; }}
     .tl-item {{ display: flex; gap: 18px; align-items: flex-start; }}
     .tl-time {{
@@ -2406,7 +2406,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       border-radius: 18px;
       padding: 24px 22px;
     }}
-    .check-card.highlight-v {{ border-color: #C4B5FD; background: #FAF8FF; }}
+    .check-card.highlight-v {{ border-color: #7AE6F2; background: #F2FBFD; }}
     .tool-card {{ padding: 18px 20px; }}
     .tc-icon {{
       display: inline-flex;
@@ -2441,8 +2441,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       flex-direction: column;
       gap: 6px;
     }}
-    .callout-bar.teal {{ background: var(--teal-soft); border: 2px solid #99F6E4; color: #115E59; }}
-    .callout-bar.violet {{ background: var(--violet-soft); border: 2px solid #DDD6FE; color: var(--violet-dark); }}
+    .callout-bar.teal {{ background: var(--teal-soft); border: 2px solid #97D8D1; color: #115E59; }}
+    .callout-bar.violet {{ background: var(--violet-soft); border: 2px solid #9CE4ED; color: var(--violet-dark); }}
     .callout-bar.warn {{ background: var(--warn-soft); border: 2px solid #FCD34D; color: #92400E; }}
 
     /* 4-layer flow */
@@ -2461,8 +2461,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       display: flex;
       flex-direction: column;
     }}
-    .flow-stage.s2 {{ border-color: #C4B5FD; background: #FAF8FF; }}
-    .flow-stage.s3 {{ border-color: #99F6E4; background: #F3FDFA; }}
+    .flow-stage.s2 {{ border-color: #7AE6F2; background: #F2FBFD; }}
+    .flow-stage.s3 {{ border-color: #97D8D1; background: #F2FAF9; }}
     .stage-no {{ font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }}
     .flow-stage h3 {{ margin: 0 0 6px; font-size: 28px; }}
     .stage-meta {{ font-size: 20px; font-weight: 700; color: var(--violet); margin-bottom: 12px; }}
@@ -2509,8 +2509,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       border-radius: 20px;
       padding: 32px 34px;
     }}
-    .vocab-card.highlight-v {{ border-color: #C4B5FD; background: #FAF8FF; }}
-    .vocab-card.highlight-t {{ border-color: #99F6E4; background: #F4FDFA; }}
+    .vocab-card.highlight-v {{ border-color: #7AE6F2; background: #F2FBFD; }}
+    .vocab-card.highlight-t {{ border-color: #97D8D1; background: #F2FAF9; }}
     .vocab-top {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }}
     .vocab-en {{ font-family: var(--font-mono); font-size: 34px; font-weight: 800; color: var(--violet); }}
     .vocab-zh {{ font-size: 23px; font-weight: 700; color: var(--ink); }}
@@ -2548,14 +2548,14 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
 
     .bubble-mock {{
       background: var(--dark-card);
-      color: #F4F3FA;
+      color: #FAF8F8;
       border-radius: 20px;
       padding: 26px 30px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }}
-    .mock-head {{ font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #5EEAD4; margin-bottom: 18px; }}
+    .mock-head {{ font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #3AC9D9; margin-bottom: 18px; }}
     .mock-row {{
       display: flex;
       justify-content: space-between;
@@ -2565,8 +2565,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-size: 20px;
     }}
     .mock-row:last-child {{ border-bottom: none; }}
-    .mock-row .k {{ font-family: var(--font-mono); color: #C4B5FD; font-weight: 700; }}
-    .mock-row .v {{ color: #E7E5F2; text-align: right; }}
+    .mock-row .k {{ font-family: var(--font-mono); color: #7AE6F2; font-weight: 700; }}
+    .mock-row .v {{ color: #EDE9E9; text-align: right; }}
 
     /* Role boxes & Code Compare */
     .role-box {{
@@ -2593,7 +2593,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       margin: 0;
       padding: 14px 18px;
       background: var(--dark-card);
-      color: #F4F3FA;
+      color: #FAF8F8;
       font-family: var(--font-mono);
       font-size: 19px;
       line-height: 1.5;
@@ -2614,7 +2614,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     .deck-table.compact {{ font-size: 19.5px; }}
     .deck-table.micro {{ font-size: 18.5px; line-height: 1.4; }}
     .deck-table thead th {{
-      background: #EFECE6;
+      background: #EDE9E9;
       text-align: left;
       padding: 13px 18px;
       font-weight: 800;
@@ -2628,8 +2628,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     .deck-table.micro thead th {{ padding: 10px 14px; }}
     .deck-table.micro tbody td {{ padding: 10px 14px; }}
     .deck-table tbody tr:last-child td {{ border-bottom: none; }}
-    .deck-table tr.row-v td {{ background: #FAF8FF; }}
-    .deck-table tr.row-t td {{ background: #F2FDF9; }}
+    .deck-table tr.row-v td {{ background: #F2FBFD; }}
+    .deck-table tr.row-t td {{ background: #F2FAF9; }}
     .deck-table.big-matrix {{ margin-bottom: 24px; font-size: 23px; }}
     .deck-table.big-matrix td, .deck-table.big-matrix th {{ padding: 18px 22px; }}
     .deck-table td.yes {{ color: #065F46; font-weight: 800; }}
@@ -2683,7 +2683,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       border-radius: 10px;
     }}
     .flag.on {{ background: var(--teal-soft); color: #065F46; }}
-    .flag.off {{ background: #F1EFEA; color: var(--muted); }}
+    .flag.off {{ background: #EDE9E9; color: var(--muted); }}
 
     /* Architecture canvas */
     .arch-canvas {{
@@ -2738,14 +2738,14 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     }}
     .mod-node.wide span {{ margin-bottom: 0; }}
     .mod-node.wide strong {{ margin-bottom: 0; font-size: 22px; min-width: 280px; }}
-    .arch-line {{ flex: 0 0 32px; height: 4px; background: #C4B5FD; }}
+    .arch-line {{ flex: 0 0 32px; height: 4px; background: #ACA39C; }}
     .arch-line.short {{ flex: 0 0 42px; }}
     .arch-branches {{
       display: flex;
       flex-direction: column;
       gap: 14px;
       padding-left: 54px;
-      border-left: 4px dashed #C4B5FD;
+      border-left: 4px dashed #ACA39C;
     }}
     .branch-row {{ display: flex; align-items: center; gap: 0; }}
     .filter-pill {{
@@ -2759,7 +2759,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     }}
     .filter-pill.f-all {{ background: #F0FDF4; border-color: #86EFAC; color: #166534; }}
     .filter-pill.f-warn {{ background: var(--warn-soft); border-color: #FCD34D; color: #92400E; }}
-    .filter-pill.f-teal {{ background: var(--violet-soft); border-color: #C4B5FD; color: var(--violet-dark); }}
+    .filter-pill.f-teal {{ background: var(--violet-soft); border-color: #7AE6F2; color: var(--violet-dark); }}
 
     /* Lists & badges */
     .step-badge {{
@@ -2772,7 +2772,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       color: #fff;
     }}
     .step-badge.violet {{ background: var(--violet); }}
-    .step-badge.teal {{ background: var(--teal); }}
+    .step-badge.teal {{ background: #3E352D; }}
     .clean-list {{
       margin: 0 0 16px;
       padding-left: 26px;
@@ -2843,10 +2843,10 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
     /* Dark Cards, Before/After, Tree */
     .panel-card.dark-card {{
       background: var(--dark-card);
-      border-color: #35304D;
-      color: #F4F3FA;
+      border-color: #564B41;
+      color: #FAF8F8;
     }}
-    .panel-card.dark-card h3 {{ color: #5EEAD4; }}
+    .panel-card.dark-card h3 {{ color: #3AC9D9; }}
     .dark-steps {{
       margin: 0 0 22px;
       padding-left: 28px;
@@ -2856,11 +2856,11 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-size: 22px;
       line-height: 1.5;
     }}
-    .panel-card.dark-card code {{ background: rgba(167,139,250,0.2); color: #DDD6FE; }}
+    .panel-card.dark-card code {{ background: rgba(167,139,250,0.2); color: #9CE4ED; }}
     .dark-tip {{
-      background: rgba(94, 234, 212, 0.14);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      color: #CCFBF1;
+      background: rgba(58, 201, 217, 0.16);
+      border: 1px solid rgba(58, 201, 217, 0.45);
+      color: #E8F8FA;
       padding: 15px 20px;
       border-radius: 12px;
       font-size: 20px;
@@ -2877,9 +2877,9 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       background: rgba(16,185,129,0.12);
       border-color: rgba(52,211,153,0.4);
     }}
-    .ba-label {{ font-size: 18px; font-weight: 800; color: #C4B5FD; margin-bottom: 6px; }}
-    .before-after-box.ok .ba-label {{ color: #5EEAD4; }}
-    .before-after-box p {{ margin: 0; font-size: 20px; line-height: 1.5; color: #F4F3FA; }}
+    .ba-label {{ font-size: 18px; font-weight: 800; color: #7AE6F2; margin-bottom: 6px; }}
+    .before-after-box.ok .ba-label {{ color: #3AC9D9; }}
+    .before-after-box p {{ margin: 0; font-size: 20px; line-height: 1.5; color: #FAF8F8; }}
 
     .tree-list {{ display: flex; flex-direction: column; gap: 12px; }}
     .tree-row {{
@@ -2895,17 +2895,17 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       font-family: var(--font-mono);
       font-size: 18px;
       font-weight: 800;
-      color: #5EEAD4;
-      background: rgba(15,118,110,0.35);
+      color: #3AC9D9;
+      background: rgba(58,201,217,0.24);
       padding: 4px 10px;
       border-radius: 8px;
       flex-shrink: 0;
     }}
     .tree-row strong {{ font-size: 21px; display: block; margin-bottom: 2px; color: #fff; }}
-    .tree-row p {{ margin: 0; font-size: 18px; color: #D6D3E6; line-height: 1.4; }}
+    .tree-row p {{ margin: 0; font-size: 18px; color: #EDE9E9; line-height: 1.4; }}
 
     /* Skeleton featured */
-    .skel-card.featured {{ border-color: var(--violet); background: #FAF8FF; }}
+    .skel-card.featured {{ border-color: var(--violet); background: #F2FBFD; }}
     .sk-badge {{ color: var(--violet); }}
     .sk-use {{
       background: var(--paper);
@@ -2974,8 +2974,8 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       gap: 30px;
     }}
     .closing-cta h3 {{ margin: 0 0 10px; font-size: 28px; color: #fff; }}
-    .closing-cta p {{ margin: 0; font-size: 21px; color: #D6D3E6; line-height: 1.5; }}
-    .closing-cta code {{ background: rgba(167,139,250,0.22); color: #DDD6FE; }}
+    .closing-cta p {{ margin: 0; font-size: 21px; color: #EDE9E9; line-height: 1.5; }}
+    .closing-cta code {{ background: rgba(167,139,250,0.22); color: #9CE4ED; }}
     .closing-links {{ display: flex; gap: 14px; flex-shrink: 0; }}
     .cta-btn {{
       text-decoration: none;
@@ -2984,7 +2984,7 @@ def render_deck(include_notes: bool = False, asset_prefix: str = ".") -> str:
       padding: 15px 24px;
       border-radius: 12px;
     }}
-    .cta-btn.primary {{ background: var(--violet); color: #fff; }}
+    .cta-btn.primary {{ background: #3AC9D9; color: #3E352D; }}
     .cta-btn.ghost {{ border: 2px solid rgba(255,255,255,0.35); color: #fff; }}
 
     @media (max-width: 900px) {{

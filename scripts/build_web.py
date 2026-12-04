@@ -136,62 +136,62 @@ def render_diagram_svg(plain_body: str):
             '''<svg viewBox="0 0 880 268" width="100%" role="img" aria-label="工作流四層骨架：資料來源、處理流程、控制邏輯、後續動作" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/>
+      <path d="M0,1 L9,5 L0,9 z" fill="#159CAE"/>
     </marker>
   </defs>
   <!-- Stage 1 -->
   <g transform="translate(10,12)">
-    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#E5E1D8" stroke-width="1.5"/>
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#DED8D5" stroke-width="1.5"/>
     <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#FEF2F2"/>
     <line x1="0" y1="62" x2="194" y2="62" stroke="#FECACA" stroke-width="1.2"/>
     <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">1. 資料來源</text>
     <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#DC2626">Source</text>
-    <text x="16" y="92" font-size="12.5" font-weight="700" fill="#1C1917">Gmail:</text>
-    <text x="16" y="112" font-size="12.5" font-weight="700" fill="#1C1917">Search Emails</text>
-    <text x="16" y="138" font-size="12" fill="#57534E">（讀取信件進來）</text>
+    <text x="16" y="92" font-size="12.5" font-weight="700" fill="#3E352D">Gmail:</text>
+    <text x="16" y="112" font-size="12.5" font-weight="700" fill="#3E352D">Search Emails</text>
+    <text x="16" y="138" font-size="12" fill="#6E655E">（讀取信件進來）</text>
   </g>
-  <line x1="206" y1="134" x2="228" y2="134" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-v)"/>
+  <line x1="206" y1="134" x2="228" y2="134" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-v)"/>
 
   <!-- Stage 2 -->
   <g transform="translate(232,12)">
-    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
-    <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#F3EEFE"/>
-    <line x1="0" y1="62" x2="194" y2="62" stroke="#DDD6FE" stroke-width="1.2"/>
-    <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">2. 處理流程</text>
-    <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6D28D9">Process</text>
-    <text x="16" y="92" font-size="12.5" font-weight="700" fill="#1C1917">Gemini（分析與摘要）</text>
-    <text x="88" y="122" font-size="15" font-weight="700" fill="#6D28D9">↓</text>
-    <text x="16" y="150" font-size="12.5" font-weight="700" fill="#1C1917">JSON: Parse JSON</text>
-    <text x="16" y="174" font-size="12" fill="#57534E">（把文字拆成可用欄位）</text>
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#9CE4ED" stroke-width="1.5"/>
+    <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#E8F8FA"/>
+    <line x1="0" y1="62" x2="194" y2="62" stroke="#9CE4ED" stroke-width="1.2"/>
+    <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0C6C7A">2. 處理流程</text>
+    <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#159CAE">Process</text>
+    <text x="16" y="92" font-size="12.5" font-weight="700" fill="#3E352D">Gemini（分析與摘要）</text>
+    <text x="88" y="122" font-size="15" font-weight="700" fill="#159CAE">↓</text>
+    <text x="16" y="150" font-size="12.5" font-weight="700" fill="#3E352D">JSON: Parse JSON</text>
+    <text x="16" y="174" font-size="12" fill="#6E655E">（把文字拆成可用欄位）</text>
   </g>
-  <line x1="428" y1="134" x2="450" y2="134" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-v)"/>
+  <line x1="428" y1="134" x2="450" y2="134" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-v)"/>
 
   <!-- Stage 3 -->
   <g transform="translate(454,12)">
     <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
     <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#ECFDF5"/>
-    <line x1="0" y1="62" x2="194" y2="62" stroke="#A7F3D0" stroke-width="1.2"/>
+    <line x1="0" y1="62" x2="194" y2="62" stroke="#97D8D1" stroke-width="1.2"/>
     <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">3. 控制邏輯</text>
     <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0D9488">Control</text>
-    <text x="16" y="96" font-size="12.5" font-weight="700" fill="#1C1917">Router（分岔路口）</text>
-    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#1C1917">+ Filter（過濾條件）</text>
-    <text x="16" y="156" font-size="12" fill="#57534E">決定每封信要走哪幾條路</text>
+    <text x="16" y="96" font-size="12.5" font-weight="700" fill="#3E352D">Router（分岔路口）</text>
+    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#3E352D">+ Filter（過濾條件）</text>
+    <text x="16" y="156" font-size="12" fill="#6E655E">決定每封信要走哪幾條路</text>
   </g>
-  <line x1="650" y1="134" x2="672" y2="134" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-v)"/>
+  <line x1="650" y1="134" x2="672" y2="134" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-v)"/>
 
   <!-- Stage 4 -->
   <g transform="translate(676,12)">
-    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#E5E1D8" stroke-width="1.5"/>
+    <rect width="194" height="244" rx="12" fill="#FFFFFF" stroke="#DED8D5" stroke-width="1.5"/>
     <path d="M12,0 H182 A12,12 0 0 1 194,12 V62 H0 V12 A12,12 0 0 1 12,0 Z" fill="#FFFBEB"/>
     <line x1="0" y1="62" x2="194" y2="62" stroke="#FDE68A" stroke-width="1.2"/>
     <text x="97" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">4. 後續動作</text>
     <text x="97" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#D97706">Action</text>
     <text x="14" y="88" font-size="12" font-weight="700" fill="#15803D">路線 1：Google Sheets</text>
-    <text x="22" y="106" font-size="11.5" fill="#57534E">（一律寫入總表）</text>
+    <text x="22" y="106" font-size="11.5" fill="#6E655E">（一律寫入總表）</text>
     <text x="14" y="138" font-size="12" font-weight="700" fill="#DC2626">路線 2：Gmail 寄信</text>
-    <text x="22" y="156" font-size="11.5" fill="#57534E">（緊急才寄）</text>
+    <text x="22" y="156" font-size="11.5" fill="#6E655E">（緊急才寄）</text>
     <text x="14" y="188" font-size="12" font-weight="700" fill="#1D4ED8">路線 3：Google Docs</text>
-    <text x="22" y="206" font-size="11.5" fill="#57534E">（需歸檔才建）</text>
+    <text x="22" y="206" font-size="11.5" fill="#6E655E">（需歸檔才建）</text>
   </g>
 </svg>''',
         )
@@ -210,22 +210,22 @@ def render_diagram_svg(plain_body: str):
         for idx, (k, val, desc) in enumerate(rows):
             y = 92 + idx * 36
             row_svg.append(
-                f'''  <line x1="70" y1="{y + 12}" x2="94" y2="{y + 12}" stroke="#C4B5FD" stroke-width="1.8"/>
-  <rect x="96" y="{y}" width="188" height="24" rx="6" fill="#F3EEFE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="190" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">{html.escape(k)}</text>
-  <text x="294" y="{y + 16}" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#44403C">{html.escape(val)}</text>
-  <rect x="598" y="{y}" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+                f'''  <line x1="70" y1="{y + 12}" x2="94" y2="{y + 12}" stroke="#3AC9D9" stroke-width="1.8"/>
+  <rect x="96" y="{y}" width="188" height="24" rx="6" fill="#E8F8FA" stroke="#9CE4ED" stroke-width="1"/>
+  <text x="190" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#0C6C7A">{html.escape(k)}</text>
+  <text x="294" y="{y + 16}" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#5A4F45">{html.escape(val)}</text>
+  <rect x="598" y="{y}" width="268" height="24" rx="6" fill="#ECFDF5" stroke="#97D8D1" stroke-width="1"/>
   <text x="610" y="{y + 16}" font-size="11.5" font-weight="600" fill="#065F46">{html.escape(desc)}</text>'''
             )
         return (
             "資料結構示意｜Gmail Output Bundle 1（畫面顯示名稱 / 底層鍵名）",
             f'''<svg viewBox="0 0 880 318" width="100%" role="img" aria-label="Gmail Output Bundle 1 欄位結構圖" xmlns="http://www.w3.org/2000/svg">
-  <rect x="12" y="14" width="90" height="28" rx="8" fill="#1E1B2E"/>
+  <rect x="12" y="14" width="90" height="28" rx="8" fill="#3E352D"/>
   <text x="57" y="33" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Output</text>
-  <path d="M36,42 V64 H54" fill="none" stroke="#6D28D9" stroke-width="2"/>
-  <rect x="56" y="50" width="106" height="28" rx="8" fill="#6D28D9"/>
+  <path d="M36,42 V64 H54" fill="none" stroke="#159CAE" stroke-width="2"/>
+  <rect x="56" y="50" width="106" height="28" rx="8" fill="#159CAE"/>
   <text x="109" y="69" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">Bundle 1</text>
-  <line x1="70" y1="78" x2="70" y2="284" stroke="#C4B5FD" stroke-width="1.8"/>
+  <line x1="70" y1="78" x2="70" y2="284" stroke="#3AC9D9" stroke-width="1.8"/>
   <text x="600" y="69" font-size="11.5" font-weight="700" fill="#0F766E">欄位用途說明</text>
 {"".join(row_svg)}
 </svg>''',
@@ -238,7 +238,7 @@ def render_diagram_svg(plain_body: str):
             '''<svg viewBox="0 0 880 250" width="100%" role="img" aria-label="A 版 7 顆球三路分流流程架構圖" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr-u3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/>
+      <path d="M0,1 L9,5 L0,9 z" fill="#159CAE"/>
     </marker>
   </defs>
   <!-- Left main chain: #1 -> #2 -> #3 -> #4 -->
@@ -246,41 +246,41 @@ def render_diagram_svg(plain_body: str):
     <rect width="104" height="74" rx="11" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
     <rect x="34" y="8" width="36" height="19" rx="9" fill="#DC2626"/>
     <text x="52" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#1</text>
-    <text x="52" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1917">Gmail</text>
-    <text x="52" y="63" text-anchor="middle" font-size="10.5" fill="#57534E">讀最新 1 封</text>
+    <text x="52" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3E352D">Gmail</text>
+    <text x="52" y="63" text-anchor="middle" font-size="10.5" fill="#6E655E">讀最新 1 封</text>
   </g>
-  <line x1="116" y1="125" x2="132" y2="125" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u3)"/>
+  <line x1="116" y1="125" x2="132" y2="125" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-u3)"/>
 
   <g transform="translate(136,88)">
     <rect width="114" height="74" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
     <rect x="39" y="8" width="36" height="19" rx="9" fill="#2563EB"/>
     <text x="57" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#2</text>
-    <text x="57" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1917">Gemini AI</text>
-    <text x="57" y="63" text-anchor="middle" font-size="10.5" fill="#57534E">AI 判斷輸出 JSON</text>
+    <text x="57" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3E352D">Gemini AI</text>
+    <text x="57" y="63" text-anchor="middle" font-size="10.5" fill="#6E655E">AI 判斷輸出 JSON</text>
   </g>
-  <line x1="252" y1="125" x2="268" y2="125" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u3)"/>
+  <line x1="252" y1="125" x2="268" y2="125" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-u3)"/>
 
   <g transform="translate(272,88)">
     <rect width="112" height="74" rx="11" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
     <rect x="38" y="8" width="36" height="19" rx="9" fill="#D97706"/>
     <text x="56" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#3</text>
-    <text x="56" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1917">Parse JSON</text>
-    <text x="56" y="63" text-anchor="middle" font-size="10.5" fill="#57534E">拆成 8 個欄位</text>
+    <text x="56" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3E352D">Parse JSON</text>
+    <text x="56" y="63" text-anchor="middle" font-size="10.5" fill="#6E655E">拆成 8 個欄位</text>
   </g>
-  <line x1="386" y1="125" x2="402" y2="125" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u3)"/>
+  <line x1="386" y1="125" x2="402" y2="125" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-u3)"/>
 
   <g transform="translate(406,88)">
-    <rect width="94" height="74" rx="11" fill="#F3EEFE" stroke="#6D28D9" stroke-width="1.8"/>
-    <rect x="29" y="8" width="36" height="19" rx="9" fill="#6D28D9"/>
+    <rect width="94" height="74" rx="11" fill="#E8F8FA" stroke="#159CAE" stroke-width="1.8"/>
+    <rect x="29" y="8" width="36" height="19" rx="9" fill="#159CAE"/>
     <text x="47" y="21" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#4</text>
-    <text x="47" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">Router</text>
-    <text x="47" y="63" text-anchor="middle" font-size="10.5" fill="#5B21B6">分岔路口</text>
+    <text x="47" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0C6C7A">Router</text>
+    <text x="47" y="63" text-anchor="middle" font-size="10.5" fill="#0C6C7A">分岔路口</text>
   </g>
 
   <!-- Branches -->
-  <path d="M500,125 H522 V42 H674" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arr-u3)"/>
-  <line x1="500" y1="125" x2="674" y2="125" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arr-u3)"/>
-  <path d="M500,125 H522 V208 H674" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arr-u3)"/>
+  <path d="M500,125 H522 V42 H674" fill="none" stroke="#159CAE" stroke-width="1.8" marker-end="url(#arr-u3)"/>
+  <line x1="500" y1="125" x2="674" y2="125" stroke="#159CAE" stroke-width="1.8" marker-end="url(#arr-u3)"/>
+  <path d="M500,125 H522 V208 H674" fill="none" stroke="#159CAE" stroke-width="1.8" marker-end="url(#arr-u3)"/>
 
   <!-- Filter Pills -->
   <rect x="530" y="28" width="134" height="28" rx="8" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1.2"/>
@@ -289,32 +289,32 @@ def render_diagram_svg(plain_body: str):
   <rect x="530" y="111" width="134" height="28" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
   <text x="597" y="129" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#92400E">need_notify = true</text>
 
-  <rect x="530" y="194" width="134" height="28" rx="8" fill="#F3EEFE" stroke="#C4B5FD" stroke-width="1.2"/>
-  <text x="597" y="212" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5B21B6">need_doc = true</text>
+  <rect x="530" y="194" width="134" height="28" rx="8" fill="#E8F8FA" stroke="#3AC9D9" stroke-width="1.2"/>
+  <text x="597" y="212" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#0C6C7A">need_doc = true</text>
 
   <!-- Target Action Nodes -->
   <g transform="translate(680,12)">
     <rect width="190" height="60" rx="11" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
     <rect x="12" y="19" width="32" height="22" rx="9" fill="#15803D"/>
     <text x="28" y="34" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#5</text>
-    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#1C1917">Google Sheets</text>
-    <text x="52" y="46" font-size="11" fill="#57534E">寫入總表</text>
+    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#3E352D">Google Sheets</text>
+    <text x="52" y="46" font-size="11" fill="#6E655E">寫入總表</text>
   </g>
 
   <g transform="translate(680,95)">
     <rect width="190" height="60" rx="11" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
     <rect x="12" y="19" width="32" height="22" rx="9" fill="#DC2626"/>
     <text x="28" y="34" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#6</text>
-    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#1C1917">Gmail</text>
-    <text x="52" y="46" font-size="11" fill="#57534E">寄緊急通報</text>
+    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#3E352D">Gmail</text>
+    <text x="52" y="46" font-size="11" fill="#6E655E">寄緊急通報</text>
   </g>
 
   <g transform="translate(680,178)">
     <rect width="190" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
     <rect x="12" y="19" width="32" height="22" rx="9" fill="#1D4ED8"/>
     <text x="28" y="34" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">#7</text>
-    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#1C1917">Google Docs</text>
-    <text x="52" y="46" font-size="11" fill="#57534E">建立歸檔文件</text>
+    <text x="52" y="27" font-size="12.5" font-weight="700" fill="#3E352D">Google Docs</text>
+    <text x="52" y="46" font-size="11" fill="#6E655E">建立歸檔文件</text>
   </g>
 </svg>''',
         )
@@ -326,42 +326,42 @@ def render_diagram_svg(plain_body: str):
             '''<svg viewBox="0 0 880 124" width="100%" role="img" aria-label="4 顆球每日信件彙報流程圖" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr-u6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/>
+      <path d="M0,1 L9,5 L0,9 z" fill="#159CAE"/>
     </marker>
   </defs>
   <g transform="translate(10,16)">
     <rect width="190" height="92" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
     <rect x="74" y="10" width="42" height="20" rx="10" fill="#DC2626"/>
     <text x="95" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#1</text>
-    <text x="95" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1917">Gmail</text>
-    <text x="95" y="75" text-anchor="middle" font-size="12" fill="#57534E">撈最新 5 封</text>
+    <text x="95" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#3E352D">Gmail</text>
+    <text x="95" y="75" text-anchor="middle" font-size="12" fill="#6E655E">撈最新 5 封</text>
   </g>
-  <line x1="202" y1="62" x2="228" y2="62" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u6)"/>
+  <line x1="202" y1="62" x2="228" y2="62" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-u6)"/>
 
   <g transform="translate(234,16)">
-    <rect width="196" height="92" rx="12" fill="#FAF8FF" stroke="#C4B5FD" stroke-width="1.8"/>
-    <rect x="77" y="10" width="42" height="20" rx="10" fill="#6D28D9"/>
+    <rect width="196" height="92" rx="12" fill="#F2FBFD" stroke="#3AC9D9" stroke-width="1.8"/>
+    <rect x="77" y="10" width="42" height="20" rx="10" fill="#159CAE"/>
     <text x="98" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#2</text>
-    <text x="98" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">Text Aggregator</text>
-    <text x="98" y="75" text-anchor="middle" font-size="12" fill="#57534E">裝訂成 1 份清單</text>
+    <text x="98" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#0C6C7A">Text Aggregator</text>
+    <text x="98" y="75" text-anchor="middle" font-size="12" fill="#6E655E">裝訂成 1 份清單</text>
   </g>
-  <line x1="432" y1="62" x2="458" y2="62" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u6)"/>
+  <line x1="432" y1="62" x2="458" y2="62" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-u6)"/>
 
   <g transform="translate(464,16)">
     <rect width="190" height="92" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
     <rect x="74" y="10" width="42" height="20" rx="10" fill="#2563EB"/>
     <text x="95" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#3</text>
-    <text x="95" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1917">Gemini AI</text>
-    <text x="95" y="75" text-anchor="middle" font-size="12" fill="#57534E">產出 HTML 日報</text>
+    <text x="95" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#3E352D">Gemini AI</text>
+    <text x="95" y="75" text-anchor="middle" font-size="12" fill="#6E655E">產出 HTML 日報</text>
   </g>
-  <line x1="656" y1="62" x2="682" y2="62" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-u6)"/>
+  <line x1="656" y1="62" x2="682" y2="62" stroke="#159CAE" stroke-width="2" marker-end="url(#arr-u6)"/>
 
   <g transform="translate(688,16)">
     <rect width="182" height="92" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
     <rect x="70" y="10" width="42" height="20" rx="10" fill="#0F766E"/>
     <text x="91" y="24" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" font-weight="700" fill="#FFF">#4</text>
-    <text x="91" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1917">Gmail</text>
-    <text x="91" y="75" text-anchor="middle" font-size="12" fill="#57534E">Raw HTML 寄給自己</text>
+    <text x="91" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#3E352D">Gmail</text>
+    <text x="91" y="75" text-anchor="middle" font-size="12" fill="#6E655E">Raw HTML 寄給自己</text>
   </g>
 </svg>''',
         )
@@ -383,25 +383,25 @@ def render_diagram_svg(plain_body: str):
             y = 58 + idx * 33
             x = 58 if lvl == 1 else 96
             branch_x = 34 if lvl == 1 else 70
-            icon_fill = "#6D28D9" if kind == "folder" else ("#0F766E" if kind == "json" else "#B45309")
+            icon_fill = "#159CAE" if kind == "folder" else ("#0F766E" if kind == "json" else "#B45309")
             icon_lbl = "DIR" if kind == "folder" else ("JSON" if kind == "json" else "DOC")
             name_font = 'font-family="JetBrains Mono, Menlo, monospace" font-size="11.5"' if kind == "json" else 'font-size="12.5" font-weight="700"'
             rows.append(
-                f'''  <line x1="{branch_x}" y1="{y + 12}" x2="{x - 4}" y2="{y + 12}" stroke="#C4B5FD" stroke-width="1.6"/>
+                f'''  <line x1="{branch_x}" y1="{y + 12}" x2="{x - 4}" y2="{y + 12}" stroke="#3AC9D9" stroke-width="1.6"/>
   <rect x="{x}" y="{y + 2}" width="38" height="20" rx="5" fill="{icon_fill}"/>
   <text x="{x + 19}" y="{y + 16}" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="9.5" font-weight="700" fill="#FFF">{icon_lbl}</text>
-  <text x="{x + 46}" y="{y + 16}" {name_font} fill="#1C1917">{html.escape(name)}</text>
-  <rect x="530" y="{y + 1}" width="336" height="22" rx="6" fill="#F7F6F2" stroke="#E5E1D8" stroke-width="1"/>
-  <text x="542" y="{y + 16}" font-size="11.5" fill="#44403C">{html.escape(note)}</text>'''
+  <text x="{x + 46}" y="{y + 16}" {name_font} fill="#3E352D">{html.escape(name)}</text>
+  <rect x="530" y="{y + 1}" width="336" height="22" rx="6" fill="#F5F3F2" stroke="#DED8D5" stroke-width="1"/>
+  <text x="542" y="{y + 16}" font-size="11.5" fill="#5A4F45">{html.escape(note)}</text>'''
             )
         return (
             "目錄結構示意｜職場交接包 5 件套",
             f'''<svg viewBox="0 0 880 334" width="100%" role="img" aria-label="部門 AI 自動化交接包 5 件套目錄結構圖" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="14" width="236" height="30" rx="8" fill="#1E1B2E"/>
+  <rect x="14" y="14" width="236" height="30" rx="8" fill="#3E352D"/>
   <text x="132" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">部門AI自動化_交接包/</text>
-  <text x="532" y="34" font-size="11.5" font-weight="700" fill="#6D28D9">檔案用途與對照說明</text>
-  <line x1="34" y1="44" x2="34" y2="302" stroke="#C4B5FD" stroke-width="1.6"/>
-  <line x1="70" y1="80" x2="70" y2="170" stroke="#C4B5FD" stroke-width="1.6"/>
+  <text x="532" y="34" font-size="11.5" font-weight="700" fill="#159CAE">檔案用途與對照說明</text>
+  <line x1="34" y1="44" x2="34" y2="302" stroke="#3AC9D9" stroke-width="1.6"/>
+  <line x1="70" y1="80" x2="70" y2="170" stroke="#3AC9D9" stroke-width="1.6"/>
 {"".join(rows)}
 </svg>''',
         )
@@ -706,22 +706,22 @@ def build():
   <meta property="og:type" content="website">
   <style>
     :root {{
-      --bg: #F7F6F2;
+      --bg: #F5F3F2;
       --surface: #FFFFFF;
-      --surface-soft: #FAF9F6;
-      --ink: #1C1917;
-      --ink-muted: #57534E;
-      --border: #E6E3DB;
-      --primary: #6D28D9;
-      --primary-soft: #F3EEFE;
-      --primary-dark: #5B21B6;
-      --teal: #0F766E;
-      --teal-soft: #ECFDF5;
+      --surface-soft: #FAF8F8;
+      --ink: #3E352D;
+      --ink-muted: #6E655E;
+      --border: #DED8D5;
+      --primary: #159CAE;
+      --primary-soft: #E8F8FA;
+      --primary-dark: #0C6C7A;
+      --teal: #1E7E78;
+      --teal-soft: #EAF7F5;
       --warn: #B45309;
-      --warn-soft: #FFFBEB;
-      --code-bg: #1E1B2E;
-      --code-head: #2B2740;
-      --code-ink: #F4F3FA;
+      --warn-soft: #FDF7EA;
+      --code-bg: #3E352D;
+      --code-head: #2B241F;
+      --code-ink: #FAF8F8;
       --radius: 12px;
       --sidebar-w: 296px;
       --topbar-h: 60px;
@@ -825,7 +825,7 @@ def build():
       font-weight: 600;
       color: var(--teal);
       background: var(--teal-soft);
-      border: 1px solid #A7F3D0;
+      border: 1px solid #97D8D1;
       padding: 5px 12px;
       border-radius: 999px;
     }}
@@ -846,7 +846,7 @@ def build():
     }}
     .top-action:hover {{
       background: var(--primary-soft);
-      border-color: #C4B5FD;
+      border-color: #3AC9D9;
       color: var(--primary-dark);
     }}
 
@@ -912,7 +912,7 @@ def build():
     }}
     .nav-btn.active {{
       background: var(--primary-soft);
-      border-color: #DDD6FE;
+      border-color: #9CE4ED;
       color: var(--primary-dark);
       font-weight: 700;
     }}
@@ -922,7 +922,7 @@ def build():
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
-      background: #F1EFEA;
+      background: #EDE9E9;
       color: var(--ink-muted);
     }}
     .nav-btn.active .nav-badge {{
@@ -944,7 +944,7 @@ def build():
       list-style: none;
       margin: 4px 0 8px 18px;
       padding: 0 0 0 12px;
-      border-left: 2px solid #E9D5FF;
+      border-left: 2px solid #9CE4ED;
     }}
     .nav-group.open .sub-nav {{ display: block; }}
     .sub-link {{
@@ -976,14 +976,14 @@ def build():
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 36px 42px 44px;
-      box-shadow: 0 4px 20px rgba(28, 25, 23, 0.04);
+      box-shadow: 0 4px 20px rgba(62, 53, 45, 0.05);
     }}
     .unit-panel.active {{ display: block; }}
 
     /* Blueprint Download Cards */
     .bp-section {{
-      background: linear-gradient(135deg, #F5F3FF 0%, #F0FDFA 100%);
-      border: 1px solid #DDD6FE;
+      background: linear-gradient(135deg, #E8F8FA 0%, #F5F3F2 100%);
+      border: 1px solid #9CE4ED;
       border-radius: 14px;
       padding: 22px 24px;
       margin-bottom: 30px;
@@ -1093,13 +1093,13 @@ def build():
     .prose code {{
       font-family: var(--font-mono);
       font-size: 0.88em;
-      background: #F3F1EC;
-      color: #5B21B6;
+      background: #EDE9E9;
+      color: #0C6C7A;
       padding: 2px 6px;
       border-radius: 5px;
       word-break: break-word;
     }}
-    .prose strong {{ color: #111827; }}
+    .prose strong {{ color: #3E352D; }}
 
     /* Callouts */
     .callout {{
@@ -1132,7 +1132,7 @@ def build():
       min-width: 520px;
     }}
     .prose thead th {{
-      background: #F4F2EC;
+      background: #EDE9E9;
       color: var(--ink);
       font-weight: 700;
       padding: 11px 14px;
@@ -1141,23 +1141,23 @@ def build():
     }}
     .prose tbody td {{
       padding: 11px 14px;
-      border-bottom: 1px solid #EFECE4;
+      border-bottom: 1px solid #EDE9E9;
       vertical-align: top;
     }}
     .prose tbody tr:last-child td {{ border-bottom: none; }}
-    .prose tbody tr:nth-child(even) {{ background: #FCFBFA; }}
+    .prose tbody tr:nth-child(even) {{ background: #FAF8F8; }}
 
     /* Code Cards with One-Click Copy */
     .code-card {{
       margin: 16px 0 20px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #35304D;
+      border: 1px solid #564B41;
       background: var(--code-bg);
     }}
     .code-card.is-diagram {{
       border-color: var(--border);
-      background: #FAF9F6;
+      background: #FAF8F8;
     }}
     .code-card.is-mapping-tpl {{
       border-color: #D97706;
@@ -1179,13 +1179,13 @@ def build():
       gap: 10px;
     }}
     .code-card.is-diagram .code-card-head {{
-      background: #F1EFEA;
+      background: #EDE9E9;
       border-bottom-color: var(--border);
     }}
     .code-lang {{
       font-size: 12px;
       font-weight: 700;
-      color: #DDD6FE;
+      color: #9CE4ED;
       letter-spacing: 0.03em;
     }}
     .code-card.is-diagram .code-lang {{ color: var(--ink-muted); }}
@@ -1234,14 +1234,14 @@ def build():
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #FAF9F6;
+      background: #FAF8F8;
     }}
     .svg-diagram-head {{
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 8px 14px;
-      background: #F1EFEA;
+      background: #EDE9E9;
       border-bottom: 1px solid var(--border);
       font-size: 12px;
       font-weight: 700;
@@ -1250,7 +1250,7 @@ def build():
     }}
     .svg-diagram-body {{
       padding: 14px 12px;
-      background: #FAF9F6;
+      background: #FAF8F8;
       overflow-x: auto;
     }}
     .svg-diagram-body svg {{
@@ -1276,7 +1276,7 @@ def build():
     }}
     .task-item.done {{
       background: var(--teal-soft);
-      border-color: #A7F3D0;
+      border-color: #97D8D1;
     }}
     .task-label {{
       display: flex;
@@ -1321,7 +1321,7 @@ def build():
     }}
     .pager-btn:hover {{
       background: var(--primary-soft);
-      border-color: #C4B5FD;
+      border-color: #3AC9D9;
       color: var(--primary-dark);
     }}
     .pager-btn.next {{
@@ -1351,8 +1351,8 @@ def build():
       margin-top: 10px;
       padding: 12px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #F5F0FF, #ECFDF5);
-      border: 1px solid #DDD6FE;
+      background: linear-gradient(135deg, #E8F8FA, #ECFDF5);
+      border: 1px solid #9CE4ED;
     }}
     .sidebar-rescue-title {{
       font-size: 12.5px;
@@ -1385,8 +1385,8 @@ def build():
       margin: 0 0 24px;
       padding: 16px 18px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #F5F0FF 0%, #F0FDF9 100%);
-      border: 1px solid #DDD6FE;
+      background: linear-gradient(135deg, #E8F8FA 0%, #F5F3F2 100%);
+      border: 1px solid #9CE4ED;
     }}
     .rescue-top {{
       display: flex;
@@ -1403,8 +1403,8 @@ def build():
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--primary-dark);
-      background: #EDE9FE;
-      border: 1px solid #DDD6FE;
+      background: #E8F8FA;
+      border: 1px solid #9CE4ED;
       padding: 2px 8px;
       border-radius: 999px;
     }}
@@ -1417,7 +1417,7 @@ def build():
     .rescue-hint code {{
       font-family: var(--font-mono);
       font-size: 12.5px;
-      background: rgba(109,40,217,0.08);
+      background: rgba(58,201,217,0.12);
       color: var(--primary-dark);
       padding: 1px 5px;
       border-radius: 4px;
@@ -1448,7 +1448,7 @@ def build():
     .rescue-btn.ghost {{
       background: #fff;
       color: var(--primary-dark);
-      border-color: #C4B5FD;
+      border-color: #3AC9D9;
       font-weight: 600;
     }}
     .rescue-btn.ghost:hover {{ background: var(--primary-soft); color: var(--primary-dark); }}
@@ -1466,7 +1466,7 @@ def build():
     .bp-modal-backdrop {{
       position: absolute;
       inset: 0;
-      background: rgba(28, 25, 23, 0.56);
+      background: rgba(62, 53, 45, 0.56);
       backdrop-filter: blur(2px);
     }}
     .bp-modal-dialog {{
@@ -1569,7 +1569,7 @@ def build():
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(28,25,23,0.4);
+      background: rgba(62,53,45,0.4);
       z-index: 850;
     }}
     .backdrop.show {{ display: block; }}

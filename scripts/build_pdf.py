@@ -30,7 +30,7 @@ html, body {
   margin: 0;
   padding: 0;
   background: #FFFFFF;
-  color: #1C1917;
+  color: #3E352D;
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   font-size: 9.8pt;
   line-height: 1.62;
@@ -43,7 +43,7 @@ html, body {
   width: 210mm;
   height: 297mm;
   padding: 26mm 22mm 22mm;
-  background: #F7F6F2;
+  background: #F5F3F2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -55,28 +55,28 @@ html, body {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 7mm;
-  background: #6D28D9;
+  background: #159CAE;
 }
 .cov-eyebrow {
   font-family: "JetBrains Mono", Menlo, monospace;
   font-size: 9.5pt;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #6D28D9;
+  color: #159CAE;
   margin-bottom: 10mm;
 }
 .cov-title {
   font-size: 30pt;
   font-weight: 900;
   line-height: 1.2;
-  color: #1C1917;
+  color: #3E352D;
   margin: 0 0 6mm;
 }
-.cov-title span { color: #6D28D9; }
+.cov-title span { color: #159CAE; }
 .cov-sub {
   font-size: 13pt;
   line-height: 1.65;
-  color: #57534E;
+  color: #6E655E;
   margin: 0 0 12mm;
 }
 .cov-pills {
@@ -91,24 +91,24 @@ html, body {
   padding: 4px 11px;
   border-radius: 999px;
   background: #FFFFFF;
-  border: 1px solid #D6D3CB;
-  color: #1C1917;
+  border: 1px solid #ACA39C;
+  color: #3E352D;
 }
 .cov-pill.primary {
-  background: #6D28D9;
-  border-color: #6D28D9;
+  background: #159CAE;
+  border-color: #159CAE;
   color: #FFFFFF;
 }
 .cov-toc {
   background: #FFFFFF;
-  border: 1px solid #E6E3DB;
+  border: 1px solid #DED8D5;
   border-radius: 10px;
   padding: 14px 18px;
 }
 .cov-toc-title {
   font-size: 10pt;
   font-weight: 800;
-  color: #6D28D9;
+  color: #159CAE;
   margin: 0 0 8px;
   letter-spacing: 0.04em;
 }
@@ -122,7 +122,7 @@ html, body {
   justify-content: space-between;
   align-items: baseline;
   padding: 5px 0;
-  border-bottom: 1px dashed #E6E3DB;
+  border-bottom: 1px dashed #DED8D5;
   font-size: 9.6pt;
 }
 .cov-toc-list li:last-child { border-bottom: none; }
@@ -130,19 +130,19 @@ html, body {
   display: inline-block;
   min-width: 52px;
   font-weight: 700;
-  color: #5B21B6;
+  color: #0C6C7A;
 }
 .cov-toc-dur {
   font-size: 8.6pt;
-  color: #57534E;
+  color: #6E655E;
 }
 .cov-footer {
-  border-top: 1px solid #D6D3CB;
+  border-top: 1px solid #ACA39C;
   padding-top: 8mm;
   display: flex;
   justify-content: space-between;
   font-size: 8.8pt;
-  color: #57534E;
+  color: #6E655E;
 }
 
 /* Unit Panels */
@@ -164,8 +164,8 @@ html, body {
 
 /* Blueprint Download Summary Box */
 .bp-section {
-  background: #F7F5FF;
-  border: 1px solid #DDD6FE;
+  background: #E8F8FA;
+  border: 1px solid #9CE4ED;
   border-radius: 8px;
   padding: 12px 14px;
   margin-bottom: 16px;
@@ -174,14 +174,14 @@ html, body {
 .bp-header h2 {
   margin: 0 0 4px !important;
   font-size: 12pt !important;
-  color: #5B21B6 !important;
+  color: #0C6C7A !important;
   border: none !important;
   padding: 0 !important;
 }
 .bp-sub {
   margin: 0 0 10px;
   font-size: 8.8pt;
-  color: #57534E;
+  color: #6E655E;
 }
 .bp-grid {
   display: grid;
@@ -190,19 +190,19 @@ html, body {
 }
 .bp-card {
   background: #FFFFFF;
-  border: 1px solid #E6E3DB;
+  border: 1px solid #DED8D5;
   border-radius: 6px;
   padding: 8px 10px;
   break-inside: avoid;
 }
-.bp-tag { font-size: 7.8pt; font-weight: 700; color: #6D28D9; }
-.bp-title { font-size: 9.2pt; font-weight: 700; color: #1C1917; margin: 2px 0; }
-.bp-desc { font-size: 8.2pt; line-height: 1.45; color: #57534E; margin: 0 0 4px; }
+.bp-tag { font-size: 7.8pt; font-weight: 700; color: #159CAE; }
+.bp-title { font-size: 9.2pt; font-weight: 700; color: #3E352D; margin: 2px 0; }
+.bp-desc { font-size: 8.2pt; line-height: 1.45; color: #6E655E; margin: 0 0 4px; }
 .bp-file-note {
   font-family: "JetBrains Mono", Menlo, monospace;
   font-size: 7.0pt;
-  color: #5B21B6;
-  background: #F3EEFE;
+  color: #0C6C7A;
+  background: #E8F8FA;
   padding: 2px 6px;
   border-radius: 4px;
   display: inline-block;
@@ -215,8 +215,8 @@ html, body {
   line-height: 1.3;
   margin: 0 0 10px;
   padding-bottom: 6px;
-  border-bottom: 2px solid #6D28D9;
-  color: #1C1917;
+  border-bottom: 2px solid #159CAE;
+  color: #3E352D;
   break-after: avoid;
 }
 .prose h2 {
@@ -224,52 +224,52 @@ html, body {
   line-height: 1.35;
   margin: 18px 0 8px;
   padding-bottom: 4px;
-  border-bottom: 1.5px solid #EDE9FE;
-  color: #1C1917;
+  border-bottom: 1.5px solid #9CE4ED;
+  color: #3E352D;
   break-after: avoid;
 }
 .prose h3 {
   font-size: 10.8pt;
   line-height: 1.4;
   margin: 13px 0 6px;
-  color: #5B21B6;
+  color: #0C6C7A;
   break-after: avoid;
 }
 .prose h4 {
   font-size: 10pt;
   line-height: 1.4;
   margin: 10px 0 4px;
-  color: #1C1917;
+  color: #3E352D;
   break-after: avoid;
 }
 .prose p { margin: 0 0 8px; }
 .prose ul, .prose ol { margin: 0 0 10px; padding-left: 20px; }
 .prose li { margin-bottom: 3px; }
-.prose hr { border: none; border-top: 1px solid #E6E3DB; margin: 14px 0; }
+.prose hr { border: none; border-top: 1px solid #DED8D5; margin: 14px 0; }
 .prose code {
   font-family: "JetBrains Mono", Menlo, Consolas, monospace;
   font-size: 8.4pt;
-  background: #F3F1EC;
-  color: #5B21B6;
+  background: #EDE9E9;
+  color: #0C6C7A;
   padding: 1px 4px;
   border-radius: 3px;
   word-break: break-word;
 }
-.prose strong { color: #111827; }
+.prose strong { color: #3E352D; }
 
 /* Callouts */
 .callout {
   margin: 10px 0;
   padding: 9px 12px;
   border-radius: 6px;
-  border-left: 3.5px solid #6D28D9;
-  background: #F5F2FF;
+  border-left: 3.5px solid #159CAE;
+  background: #E8F8FA;
   font-size: 9.2pt;
   break-inside: avoid;
 }
 .callout.warn {
   border-left-color: #B45309;
-  background: #FFFBEB;
+  background: #FDF7EA;
 }
 .callout p:last-child { margin-bottom: 0; }
 
@@ -278,7 +278,7 @@ html, body {
   width: 100%;
   overflow: visible !important;
   margin: 10px 0 12px;
-  border: 1px solid #D6D3CB;
+  border: 1px solid #ACA39C;
   border-radius: 6px;
 }
 .prose table {
@@ -292,18 +292,18 @@ html, body {
 .prose thead { display: table-header-group; }
 .prose tr { break-inside: avoid; }
 .prose thead th {
-  background: #F4F2EC;
-  color: #1C1917;
+  background: #EDE9E9;
+  color: #3E352D;
   font-weight: 700;
   padding: 6px 8px;
-  border-bottom: 1px solid #D6D3CB;
+  border-bottom: 1px solid #ACA39C;
   text-align: left;
   white-space: normal !important;
   word-break: break-word;
 }
 .prose tbody td {
   padding: 6px 8px;
-  border-bottom: 1px solid #ECE9E1;
+  border-bottom: 1px solid #EDE9E9;
   vertical-align: top;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -313,24 +313,24 @@ html, body {
   min-width: 68px;
 }
 .prose tbody tr:last-child td { border-bottom: none; }
-.prose tbody tr:nth-child(even) { background: #FAF9F6; }
+.prose tbody tr:nth-child(even) { background: #FAF8F8; }
 
 /* Code Cards - crisp light print theme, wrap cleanly */
 .code-card {
   margin: 10px 0 12px;
   border-radius: 6px;
-  border: 1px solid #D6D3CB;
-  background: #FAF9F6;
+  border: 1px solid #ACA39C;
+  background: #FAF8F8;
   overflow: visible;
 }
 .code-card.short-card { break-inside: avoid; }
 .code-card-head {
   padding: 4px 10px;
-  background: #EFECE6;
-  border-bottom: 1px solid #D6D3CB;
+  background: #EDE9E9;
+  border-bottom: 1px solid #ACA39C;
   font-size: 8pt;
   font-weight: 700;
-  color: #44403C;
+  color: #5A4F45;
   break-after: avoid;
 }
 .code-card pre {
@@ -343,7 +343,7 @@ html, body {
 }
 .code-card pre code {
   background: transparent;
-  color: #1C1917;
+  color: #3E352D;
   padding: 0;
   font-size: 8.1pt;
   white-space: pre-wrap !important;
@@ -358,22 +358,22 @@ html, body {
 .svg-diagram-card {
   margin: 10px 0 12px;
   border-radius: 6px;
-  border: 1px solid #D6D3CB;
-  background: #FAF9F6;
+  border: 1px solid #ACA39C;
+  background: #FAF8F8;
   overflow: hidden;
   break-inside: avoid;
 }
 .svg-diagram-head {
   padding: 4px 10px;
-  background: #EFECE6;
-  border-bottom: 1px solid #D6D3CB;
+  background: #EDE9E9;
+  border-bottom: 1px solid #ACA39C;
   font-size: 8pt;
   font-weight: 700;
-  color: #44403C;
+  color: #5A4F45;
 }
 .svg-diagram-body {
   padding: 8px 8px;
-  background: #FAF9F6;
+  background: #FAF8F8;
 }
 .svg-diagram-body svg {
   display: block;
@@ -390,8 +390,8 @@ html, body {
 }
 .task-item {
   margin-bottom: 5px;
-  background: #FAF9F6;
-  border: 1px solid #E6E3DB;
+  background: #FAF8F8;
+  border: 1px solid #DED8D5;
   border-radius: 6px;
   padding: 6px 10px;
   break-inside: avoid;
@@ -405,7 +405,7 @@ html, body {
   display: inline-block;
   width: 11px;
   height: 11px;
-  border: 1.4px solid #6D28D9;
+  border: 1.4px solid #159CAE;
   border-radius: 2px;
   margin-top: 3px;
   flex-shrink: 0;
@@ -602,13 +602,13 @@ def main():
         all_html.write_text(combined_doc, encoding="utf-8")
 
         header_tpl = """
-        <div style="width:100%; font-size:7.5pt; color:#78716C; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
+        <div style="width:100%; font-size:7.5pt; color:#6E655E; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
           <span>Make 6 小時實戰班｜AI 行政自動化工作流學員講義</span>
           <span>Make × Gemini 3.5 Flash-Lite × Google Workspace</span>
         </div>
         """
         footer_tpl = """
-        <div style="width:100%; font-size:7.5pt; color:#78716C; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
+        <div style="width:100%; font-size:7.5pt; color:#6E655E; padding:0 14mm; display:flex; justify-content:space-between; font-family:'Noto Sans TC','PingFang TC',sans-serif;">
           <span>免費版練習・商用上線綁 Paid Tier・機密個資不亂餵</span>
           <span>第 <span class="pageNumber"></span> 頁 / 共 <span class="totalPages"></span> 頁</span>
         </div>
