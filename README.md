@@ -33,12 +33,12 @@ Make-6hrs/
 │   └── 04_行政信件處理中樞_批次進階版.blueprint.json # 單元 6 進階變體 B2（10 顆球批次 Aggregator＋Transform to JSON＋Iterator）
 ├── web/
 │   ├── index.html                                  # 互動式學員網頁講義（含 5 張向量 SVG 圖解、26 個一鍵複製鈕、25 項檢核、4 套藍圖直載、簡報與 PDF 入口）
-│   ├── slides.html                                 # 28 頁精準 16:9 課堂簡報（學員公開版，含可點擊 PDF 頁碼、單元跳轉、總覽網格與全螢幕；講師版於 docs/slides-instructor.html）
+│   ├── slides.html                                 # 48 頁精準 16:9 課堂簡報（學員公開版，含 5 種頁型標籤、實作看板、可點擊 PDF 頁碼、單元跳轉與全螢幕；講師版於 docs/slides-instructor.html）
 │   ├── Make-6hrs-學員講義.pdf                       # 53 頁 A4 完整列印版 PDF 講義（封面目錄含頁碼、實體頁碼＝印刷頁碼）
 │   └── blueprints/                                 # 由 build_web.py 自動同步之 4 套藍圖（供 GitHub Pages 直接下載）
 ├── scripts/
 │   ├── build_web.py                                # 從 Markdown 一鍵重建 web/index.html 並同步藍圖
-│   ├── build_slides.py                             # 重建 28 頁課堂互動簡報 web/slides.html
+│   ├── build_slides.py                             # 重建 48 頁課堂互動簡報 web/slides.html 與 docs/slides-instructor.html
 │   ├── build_pdf.py                                # 依 web/index.html 轉製 A4 完整列印版 PDF
 │   └── deploy_gh_pages.sh                          # 一鍵重建全套交付物並推送 web/ 至 gh-pages 分支
 └── 線上講義網址：https://skypai0326.github.io/Make-6hrs/
